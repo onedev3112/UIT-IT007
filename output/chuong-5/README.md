@@ -1,6 +1,8 @@
 # Chương 5 — Đồng bộ hóa tiến trình
 
-Nguồn: **W06-1** (`#Week06-Chapter5-1 2024.pdf`, 67 trang) và **W06-2** (`#Week06-Chapter5-2 2024.pdf`, 72 trang) trong `Lý thuyết/`. Số trang dưới đây tính theo trang PDF từ 1.
+Nguồn: **W06-1** (`#Week06-Chapter5-1 2024.pdf`, 67 trang) và **W06-2** (`#Week06-Chapter5-2 2024.pdf`, 72 trang) trong `Lý thuyết/`. Số trang dưới đây tính theo trang PDF từ 1. Ảnh mục LMS: [Phần 1](../../memory/anh-cau-truc/chuong-5-phan-1.png) · [Phần 2](../../memory/anh-cau-truc/chuong-5-phan-2.png) · [Phần 3](../../memory/anh-cau-truc/chuong-5-phan-3.png) · [Câu đề cuối kỳ Ch5](<../../Cuối Kỳ/Đề thi/theo-chuong/chuong-5.md>).
+
+Lưu ý lệch đánh số mục giữa ảnh LMS và PDF: trên LMS, **Liveness** đánh là `5.A`, còn 3 bài toán kinh điển là `5.9` (Bounded-Buffer), `5.10` (Readers-Writers), `5.11` (Dining-Philosopher); trong PDF `W06-2`, bốn mục này lần lượt đánh là `5.9`, `5.10`, `5.11`, `5.12`.
 
 Mỗi bài gồm định nghĩa ngắn tiếng Việt kèm thuật ngữ tiếng Anh, dấu hiệu nhận diện, cơ chế/mã giả cốt lõi, cặp dễ nhầm và nguồn trang PDF. Đây là bản ôn đã soạn, không phải đáp án chính thức hay bằng chứng đã học/thành thạo. Tên chuẩn nhiều từ phải học đủ; chỉ điền 1–2 từ theo đúng yêu cầu đề.
 

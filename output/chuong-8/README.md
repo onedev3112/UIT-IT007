@@ -1,6 +1,6 @@
 # Chương 8 — Bộ nhớ ảo (Virtual Memory)
 
-Nguồn: **W10** (`#Week10-Chapter8 2024.pdf`, 50 trang) trong `Lý thuyết/`. Số trang dưới đây tính theo trang PDF từ 1. Đã kiểm tra trực tiếp hình vẽ ở trang 14 (6 bước xử lý lỗi trang), 33 (so sánh LRU và FIFO), và 37 (công thức cấp phát tĩnh theo tỉ lệ).
+Nguồn: **W10** (`#Week10-Chapter8 2024.pdf`, 50 trang) trong `Lý thuyết/`. Số trang dưới đây tính theo trang PDF từ 1. Đã kiểm tra trực tiếp hình vẽ ở trang 14 (6 bước xử lý lỗi trang), 33 (so sánh LRU và FIFO), và 37 (công thức cấp phát tĩnh theo tỉ lệ). Ảnh mục LMS: [Chương 8](../../memory/anh-cau-truc/chuong-8.png) · [Câu đề cuối kỳ Ch8](<../../Cuối Kỳ/Đề thi/theo-chuong/chuong-8.md>).
 
 Mỗi bài gồm định nghĩa ngắn tiếng Việt kèm thuật ngữ tiếng Anh, công thức, dấu hiệu nhận diện, điểm dễ nhầm và nguồn trang PDF. Đây là bản ôn đã soạn, không phải đáp án chính thức hay bằng chứng đã học/thành thạo.
 

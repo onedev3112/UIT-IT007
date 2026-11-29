@@ -1,6 +1,6 @@
 # Chương 7 — Quản lý bộ nhớ
 
-Nguồn: **W09** (`#Week09-Chapter7 2024.pdf`, 72 trang) trong `Lý thuyết/`. Số trang dưới đây tính theo trang PDF từ 1. Đã kiểm tra trực tiếp hình vẽ ở trang 7–8 (base/limit, layout vùng nhớ), 30 (phân vùng), 45–46 (chuyển đổi địa chỉ paging), 57–58 (phân trang 2 cấp & bảng trang nghịch đảo), 62 (chia sẻ trang).
+Nguồn: **W09** (`#Week09-Chapter7 2024.pdf`, 72 trang) trong `Lý thuyết/`. Số trang dưới đây tính theo trang PDF từ 1. Đã kiểm tra trực tiếp hình vẽ ở trang 7–8 (base/limit, layout vùng nhớ), 30 (phân vùng), 45–46 (chuyển đổi địa chỉ paging), 57–58 (phân trang 2 cấp & bảng trang nghịch đảo), 62 (chia sẻ trang). Ảnh mục LMS: [Chương 7](../../memory/anh-cau-truc/chuong-7.png) · [Câu đề cuối kỳ Ch7](<../../Cuối Kỳ/Đề thi/theo-chuong/chuong-7.md>).
 
 Mỗi bài gồm định nghĩa ngắn tiếng Việt kèm thuật ngữ tiếng Anh, công thức tính toán, dấu hiệu nhận diện, điểm dễ nhầm và nguồn trang PDF. Đây là bản ôn đã soạn, không phải đáp án chính thức hay bằng chứng đã học/thành thạo.
 

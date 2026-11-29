@@ -1,6 +1,6 @@
 # Chương 6 — Tắc nghẽn (Deadlock)
 
-Nguồn: **W08** (`#Week08-Chapter6 2024.pdf`, 67 trang) trong `Lý thuyết/`. Số trang dưới đây tính theo trang PDF từ 1. Đã kiểm tra trực tiếp hình vẽ sơ đồ ở trang 39 (RAG avoidance) và trang 53 (RAG → wait-for graph).
+Nguồn: **W08** (`#Week08-Chapter6 2024.pdf`, 67 trang) trong `Lý thuyết/`. Số trang dưới đây tính theo trang PDF từ 1. Đã kiểm tra trực tiếp hình vẽ sơ đồ ở trang 39 (RAG avoidance) và trang 53 (RAG → wait-for graph). Ảnh mục LMS: [Chương 6](../../memory/anh-cau-truc/chuong-6.png) · [Câu đề cuối kỳ Ch6](<../../Cuối Kỳ/Đề thi/theo-chuong/chuong-6.md>).
 
 Mỗi bài gồm định nghĩa ngắn tiếng Việt kèm thuật ngữ tiếng Anh, dấu hiệu nhận diện, giải thuật/công thức, điểm dễ nhầm và nguồn trang PDF. Đây là bản ôn đã soạn, không phải đáp án chính thức hay bằng chứng đã học/thành thạo.
 

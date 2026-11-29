@@ -21,7 +21,11 @@ W01 là Chương 0 giới thiệu môn, không thay Chương 1. C01 được ng�
 
 ## Cấu trúc người dùng chỉ định
 
-Ảnh giữ tại `memory/anh-cau-truc/`: `chuong-1.png`, `chuong-2.png`, `chuong-3-tong-quan.png`, `chuong-3-phan-1.png`, `chuong-3-phan-2.png`, `chuong-4.png`. Danh mục đã ghi lại ở `output/THU_TU_HOC_HDH.md` và README từng chương, không cần đọc lại ảnh mỗi lần.
+Ảnh giữ tại `memory/anh-cau-truc/`:
+- Giữa kỳ (Ch1–4): `chuong-1.png`, `chuong-2.png`, `chuong-3-tong-quan.png`, `chuong-3-phan-1.png`, `chuong-3-phan-2.png`, `chuong-4.png`.
+- Cuối kỳ (Ch5–9, bổ sung ngày 29/11/2026 từ đối chiếu repo `lewisnguyen32/UIT-IT007`): `chuong-5-phan-1.png`, `chuong-5-phan-2.png`, `chuong-5-phan-3.png`, `chuong-6.png`, `chuong-7.png`, `chuong-8.png`, `chuong-9.png`.
+
+Danh mục đã ghi lại ở `output/THU_TU_HOC_HDH.md` và README từng chương, không cần đọc lại ảnh mỗi lần. Lưu ý ở Ch5: trên ảnh LMS mục Liveness đánh là `5.A` và 3 bài toán kinh điển là `5.9–5.11`, còn trong PDF `W06-2` đánh là `5.9–5.12`.
 
 Ch3 dùng ảnh chi tiết: 3.1–3.4, 3.5.1–3.5.3, 3.6 IPC, 3.7 tiểu trình; phần cộng tác nằm cùng ngữ cảnh IPC, không tự đánh thành mục 3.6 rồi đẩy số IPC/tiểu trình lên. Nhãn Done/To do trên ảnh không phải kết quả tự kiểm tại đây.
 
@@ -56,3 +60,6 @@ Extraction do GPT‑6.1 Terra thực hiện. PPTX có `index.md` và `manifest.j
 - Phạm vi cuối kỳ: 6 đề cũ phủ dày đặc **Ch5–Ch8** và 1–2 câu **Ch9** từ năm 2023–2024; chưa thấy câu trực tiếp thuộc Ch4 trong 6 đề cũ nhưng người học lưu ý cuối kỳ có thể thi một phần Ch4 (giữ giới hạn tạm W05 đến slide 28, chỉ mở rộng khi có xác nhận).
 - Một số điểm lỗi đánh máy / bổ trợ đã đối chiếu ở nguồn gốc: `W06-1` trang 33 (nhãn nhầm "vô hiệu hóa ngắt"), trang 56 (`test_and_set`/`compare_and_swap`/`atomic` ghi tự nghiên cứu, đã bổ trợ rõ nguồn ngoài slide cho câu đề cũ), trang 63 (thừa `;` sau `if (!available);`); `W08` trang 47 (`Need 1` chữ vs bảng), trang 61–62 (lỗi in "Lấy tại tài nguyên" / nhãn chân trang 62); `W09` trang 62 (hình Process 3 lặp `ed 2`); `W11` trang 9 (nhãn `9.1.3` nằm giữa `9.1.1`), trang 18 (`conflict-resolutio`), trang 26 (**6 vùng** bộ nhớ vật lý Linux theo slide 2024 — lưu ý khác phương án 2–5 ở đề cũ `2023–2024 CK1` câu 17), trang 49 (thiếu dấu phẩy giữa `free` và `standby`).
 - Đã soạn xong và rà soát độc lập bằng subagent toàn bộ hệ thống bài tóm tắt Ch5–9 tại `output/chuong-5/` đến `output/chuong-9/` (22 tệp gồm 5 README + 17 bài học; đã kiểm 82 liên kết nội bộ và 307 trích dẫn trang PDF, sửa lỗi bảng Markdown/đếm mục/ký hiệu `TL`). Đây là bản ôn đã soạn, chưa phải bằng chứng đã học, tự kiểm hay thành thạo.
+- Bổ sung ngày 29/11/2026 (từ đối chiếu `lewisnguyen32/UIT-IT007` và mở rộng đủ 6 đề của repo hiện tại):
+  - Tích hợp chỉ mục đề cuối kỳ theo chương tại `Cuối Kỳ/Đề thi/README.md`, `Cuối Kỳ/Đề thi/theo-chuong/` và bản cache tra nhanh tại `Cuối Kỳ/Đề thi/cache/` (đủ 6 đề gồm `CK-2021-1` đến `CK-2425-1`: **125 câu trắc nghiệm + 24 ý tự luận**).
+  - Bổ sung lưu ý lỗi/chi tiết nguồn vào bài học: `W06-1` trang 55 (vị trí `memory_barrier()` trong ví dụ giả mã và phân biệt `Atomicity` vs `Memory ordering`), `W08` trang 19 (chữ `R4 (4)` nhưng hình vẽ 3 chấm), `W08` trang 49 (bảng quên cộng dồn `Allocation[P1]` từ yêu cầu trước), `TLB miss` vs `Page fault` ở Ch7, và mốc đếm lỗi trang `FIFO = 15 / OPT = 9 / LRU = 12` kèm lưu ý chữ `F` đánh dấu không đều ở `W10` trang 33.

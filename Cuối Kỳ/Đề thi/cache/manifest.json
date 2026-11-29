@@ -1,0 +1,55 @@
+{
+  "CK-2021-1": {
+    "source": "[BHTCNPM] HDH 2020-2021 CK1.pdf",
+    "sha256": "09a4e70f2e3a5b902e49361b477d61f815b638c30829f0d0f00b7df6279b3c70",
+    "pages": 4,
+    "pages_with_little_or_no_text": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "extraction": "scanned PDF; rendered page PNGs via PyMuPDF (ignore handwritten pen marks)"
+  },
+  "CK-2223-1": {
+    "source": "[BHTCNPM] HDH 2022-2023 CK1.pdf",
+    "sha256": "c3dff7fe57e301012f4e672b63a39516bb74c8231899c0b9a0fe3b6a961d1039",
+    "pages": 6,
+    "pages_with_little_or_no_text": [],
+    "extraction": "pdfplumber layout=True; images and layout require original PDF"
+  },
+  "CK-2223-2": {
+    "source": "[BHTCNPM] HDH 2022-2023 CK2.pdf",
+    "sha256": "5889950e6e72b103bef08d263817d11a205e1d4b4bec83485f18bffbec87c1f2",
+    "pages": 5,
+    "pages_with_little_or_no_text": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "extraction": "pdfplumber layout=True; images and layout require original PDF"
+  },
+  "CK-2324-1": {
+    "source": "[BHTCNPM] HDH 2023-2024 CK1.pdf",
+    "sha256": "7157316e9fcf9987b883b017106ce6b861bcc4e5ebda79740e600f4d29725d65",
+    "pages": 6,
+    "pages_with_little_or_no_text": [],
+    "extraction": "pdfplumber layout=True; images and layout require original PDF"
+  },
+  "CK-2324-2": {
+    "source": "[BHTCNPM] HDH 2023-2024 CK2.pdf",
+    "sha256": "9bbd5768595b27a69105d797bd7dc9901406e580d6d7115d43fecdb5bf00a551",
+    "pages": 6,
+    "pages_with_little_or_no_text": [],
+    "extraction": "pdfplumber layout=True; images and layout require original PDF"
+  },
+  "CK-2425-1": {
+    "source": "[BHTCNPM] HDH 2024-2025 CK1.pdf",
+    "sha256": "b302b3ad4ca64b236b7fa4e1c436fc7e061c6abc3023fff999e25030aa24c95b",
+    "pages": 5,
+    "pages_with_little_or_no_text": [],
+    "extraction": "pdfplumber layout=True; images and layout require original PDF"
+  }
+}

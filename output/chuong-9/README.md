@@ -1,6 +1,6 @@
 # Chương 9 — Hệ điều hành Linux và Hệ điều hành Windows
 
-Nguồn: **W11** (`Week11-Chapter9 2024.pdf`, 57 trang) trong `Lý thuyết/`. Số trang dưới đây tính theo trang PDF từ 1. Đã kiểm tra trực tiếp hình kiến trúc Windows 10 ở trang 40 và sơ đồ chuyển đổi địa chỉ/paging Windows 10 ở trang 50–51.
+Nguồn: **W11** (`Week11-Chapter9 2024.pdf`, 57 trang) trong `Lý thuyết/`. Số trang dưới đây tính theo trang PDF từ 1. Đã kiểm tra trực tiếp hình kiến trúc Windows 10 ở trang 40 và sơ đồ chuyển đổi địa chỉ/paging Windows 10 ở trang 50–51. Ảnh mục LMS: [Chương 9](../../memory/anh-cau-truc/chuong-9.png) · [Câu đề cuối kỳ Ch9](<../../Cuối Kỳ/Đề thi/theo-chuong/chuong-9.md>).
 
 Mỗi bài tóm tắt ngắn các ý chính, con số dễ bị hỏi trắc nghiệm và thuật ngữ tiếng Anh kèm đối chiếu trang PDF. Đây là bản ôn đã soạn, không phải đáp án chính thức hay bằng chứng đã học/thành thạo.
 

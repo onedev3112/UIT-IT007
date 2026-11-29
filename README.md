@@ -22,14 +22,17 @@ Mở [mục lục học](output/THU_TU_HOC_HDH.md) để chọn phần. Bài so�
 | `Lý thuyết/` | PDF/PPTX gốc, giữ nguyên |
 | `Lý thuyết/pdf/` | Cache chữ theo slide/trang, chỉ mục và manifest |
 | [output/KE_HOACH_ON_HDH.md](output/KE_HOACH_ON_HDH.md) | Cách ôn từ khóa và khuôn đáp án ngắn |
+| [Cuối Kỳ/Đề thi/README.md](<Cuối Kỳ/Đề thi/README.md>) | Chỉ mục 6 đề cuối kỳ (2020–2025), cache đọc nhanh và vị trí bài tập trong slide |
+| [Cuối Kỳ/Đề thi/theo-chuong/README.md](<Cuối Kỳ/Đề thi/theo-chuong/README.md>) | Bảng tra 125 câu trắc nghiệm và 24 ý tự luận cuối kỳ phân loại theo Ch5–Ch9 |
 | `Giữa Kỳ/User/` | Ảnh ví dụ cách hỏi, chưa phải bộ đề đầy đủ |
 | `tools/` | Công cụ trích xuất lại có kiểm nguồn thay đổi |
 | `tmp/study_audit/` | Đối chiếu tạm, không lưu tiến độ |
 
-Giữ tên `Lý thuyết/pdf/` theo yêu cầu để gom bản đọc; hiện dùng **Markdown theo slide/trang**, không phải PDF chuyển đổi. Nguồn Ch1 đã là PDF nên không tạo thêm PDF trùng. Hình/sơ đồ/bố cục công thức vẫn tra nguồn gốc khi cần. Không extraction lại mỗi lần học.
+Giữ tên `Lý thuyết/pdf/` theo yêu cầu để gom bản đọc; hiện dùng **Markdown theo slide/trang**, không phải PDF chuyển đổi. Nguồn Ch1 và Ch5–Ch9 đã là PDF nên không tạo thêm PDF trùng. Hình/sơ đồ/bố cục công thức vẫn tra nguồn gốc khi cần. Không extraction lại mỗi lần học.
 
-## Câu hỏi tự luận ngắn
+## Tự kiểm: Điền khuyết & Trắc nghiệm
 
-Có thể yêu cầu câu tự soạn từ bài đã soạn của chương hoặc mục muốn ôn, không cần theo thứ tự hay tiến độ. Mặc định một lượt gồm ba ý; có thể yêu cầu số lượng khác. Mỗi ý trả lời bằng một từ tiếng Anh hoặc một số theo khuôn câu hỏi; nếu tên đầy đủ có nhiều từ thì cần học đủ tên.
+- **Điền khuyết / Tự luận ngắn**: Có thể yêu cầu câu tự soạn từ bài đã soạn của chương hoặc mục muốn ôn, không cần theo thứ tự hay tiến độ. Mặc định một lượt gồm ba ý; có thể yêu cầu số lượng khác. Mỗi ý điền thuật ngữ tiếng Anh đầy đủ (1–3 từ, hoặc đúng 1 từ nếu theo khuôn giữa kỳ) hoặc một số theo yêu cầu đề.
+- **Trắc nghiệm (tự soạn hoặc trích đề cuối kỳ)**: Có thể chọn theo chương, mục, chủ đề hoặc mã đề cụ thể; tra nhanh câu đề cũ qua [chỉ mục đề theo chương](<Cuối Kỳ/Đề thi/theo-chuong/README.md>). Đáp án được giữ kín đến khi bạn trả lời.
 
 Sau khi trả lời, câu được chữa kèm giải thích ngắn, phân biệt hiểu khái niệm với đúng thuật ngữ và định dạng. Câu trả lời sai hoặc chưa nhớ được lưu trong [chỉ mục câu sai](memory/cau-sai.md) để có thể ôn lại; câu đúng khi đoán cũng được ghi nhận là chưa chắc. Các câu đang chờ và điểm cần chú ý nằm trong [memory.md](memory.md). Không tự báo phần trăm tiến độ trước bài mới.
