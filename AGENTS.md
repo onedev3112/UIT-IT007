@@ -10,7 +10,7 @@
 
 ## Phạm vi và mục tiêu
 
-- Ưu tiên hiện tại: lý thuyết ngắn và luyện đề phạm vi cuối kỳ (Ch5–9 và phần Ch4 nếu người dùng chọn) để nhận diện định nghĩa, trả lời thuật ngữ tiếng Anh và làm trắc nghiệm/tự luận. Đã có bài tóm tắt Ch1–9 trong `output/chuong-1/` đến `output/chuong-9/`; W01 là Ch0 giới thiệu môn.
+- Ưu tiên hiện tại: lý thuyết ngắn và luyện đề phạm vi cuối kỳ (**Ch5–8** và phần **Ch4** nếu người dùng chọn) để nhận diện định nghĩa, trả lời thuật ngữ tiếng Anh và làm trắc nghiệm/tự luận. **Không đưa Chương 9 vào câu hỏi ôn tập hay ra đề ôn tập** (xác nhận ngày 03/12/2026; giữ `output/chuong-9/` để tra cứu khi cần). Đã có bài tóm tắt Ch1–9 trong `output/chuong-1/` đến `output/chuong-9/`; W01 là Ch0 giới thiệu môn.
 - W05 chỉ đến **slide 28** trong lộ trình cơ sở; từ 29 lưu để tra đọc thêm, không tự đưa vào giảng/tự kiểm/% dù ảnh mục lục có phần đó. Slide 29 có chữ “ĐỌC THÊM”; phạm vi thi đến 28 vẫn tạm theo lời “hình như” của người dùng. Mục 1.2 mở rộng Ch1 giữ riêng, chưa được xác nhận loại khỏi thi.
 - Giảng tiếng Việt, chia nhỏ; định nghĩa kèm tiếng Anh trong ngoặc. Luyện hai chiều: dấu hiệu → thuật ngữ, thuật ngữ → chức năng. Giữ chính tả/tên chuẩn theo nguồn và ghi rõ chỗ nguồn mơ hồ.
 - Phân biệt đã soạn, đã giảng, đã trả lời, đã chữa và thành thạo. Không tự nâng tiến độ, chấm câu chưa trả lời hoặc coi nhãn Done trong ảnh là bằng chứng đã làm/chữa tại đây. Ôn và chọn câu linh hoạt theo yêu cầu, không cần bám thứ tự hay tiến độ từng mục; không tự báo % trước bài mới. Khi được hỏi tiến độ, chỉ báo theo bằng chứng đã ghi và giải thích cách tính nếu dùng %. Tôn trọng điểm dừng và điều hướng, không ép đúng hết mới chuyển mục.
