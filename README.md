@@ -1,6 +1,6 @@
 # Ôn tập Hệ điều hành — UIT
 
-Mở [mục lục học](output/THU_TU_HOC_HDH.md) để chọn phần. Bài soạn ưu tiên **nhận diện định nghĩa → đúng thuật ngữ tiếng Anh** ở Chương 1–2, chia theo mục LMS người dùng gửi.
+Mở **[Tổng hợp kiến thức thi cuối kỳ (Ch5–Ch8 + nền tảng Ch1–Ch4)](output/TONG_HOP_CUOI_KY_HDH.md)** để đọc trọn gói trên laptop và điện thoại, hoặc mở [mục lục học theo LMS](output/THU_TU_HOC_HDH.md) để tra từng bài chi tiết.
 
 - [Chương 1 — 1.1–1.4 và 1.2 mở rộng](output/chuong-1/README.md).
 - [Chương 2 — 2.1–2.5](output/chuong-2/README.md).

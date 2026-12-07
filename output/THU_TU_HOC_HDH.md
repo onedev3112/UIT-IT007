@@ -1,5 +1,7 @@
 # Mục lục ôn Hệ điều hành theo LMS
 
+> **Đọc nhanh trọn gói cho cuối kỳ (Laptop & Điện thoại):** [Tổng hợp kiến thức thi cuối kỳ Ch5–Ch8 + nền tảng Ch1–Ch4](TONG_HOP_CUOI_KY_HDH.md) *(không gồm Ch9 theo phạm vi xác nhận ngày 03/12/2026)*.
+
 Chia theo ảnh người dùng cung cấp (Ch1–4) và cấu trúc đề mục trong PDF lý thuyết (Ch5–9). Số trang/slide tính từ 1 trong tệp gốc, không phải số mục in trên slide. Đã soạn terms/lý thuyết ngắn Ch1–9; Ch4 giữ W05 đến slide 28. Không ấn định thời hạn/quỹ học.
 
 ## Chương 1 — Tổng quan về hệ điều hành
