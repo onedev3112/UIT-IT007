@@ -1,0 +1,1425 @@
+{
+  "meta": {
+    "course": "IT007 — Hệ điều hành (UIT)",
+    "playlistUrl": "https://www.youtube.com/playlist?list=PLb62OySGqC9zLvu_AuN_sYXnmzOZ9mUp_",
+    "scopeNote": "Trọng tâm cuối kỳ Ch5–Ch8 (45 video) + Ch4 Định thời CPU (17 video, đến W05 sl.28) + Nền tảng Ch1–Ch3 (3 bài cầu nối). Loại Chương 9 theo xác nhận ngày 03/12/2026.",
+    "totalLessons": 65,
+    "totalVideos": 65
+  },
+  "chapters": [
+    {
+      "id": "ch0",
+      "code": "Nền tảng",
+      "title": "Nền tảng Ch1–Ch3 (Cầu nối)",
+      "shortTitle": "Nền tảng Ch1–3",
+      "badge": "Đọc trước",
+      "description": "Các khái niệm gốc về Ngắt, Dual-mode, PCB, Trạng thái tiến trình, IPC và Tiểu trình để đọc phát hiểu ngay Chương 5–8.",
+      "source": "C01 · W03"
+    },
+    {
+      "id": "ch4",
+      "code": "Chương 4",
+      "title": "Định thời CPU (CPU Scheduling)",
+      "shortTitle": "Ch4 · Định thời CPU",
+      "badge": "Bổ trợ CK",
+      "description": "Trọn bộ 17 video định thời CPU (FCFS, SJF, SRTF, Priority, Round Robin, HRRN, MLQ, MLFQ) + ghi chú phần 3 đến hết W05 slide 28.",
+      "source": "W04 · W05 (sl.1–28)"
+    },
+    {
+      "id": "ch5",
+      "code": "Chương 5",
+      "title": "Đồng bộ hóa tiến trình",
+      "shortTitle": "Ch5 · Đồng bộ hóa",
+      "badge": "Trọng tâm CK",
+      "description": "25 video phủ kín Race condition, Critical Section, Cấm ngắt, Peterson & Memory barrier, Mutex, Semaphore, Monitor, Liveness và 3 bài toán kinh điển.",
+      "source": "W06-1 · W06-2"
+    },
+    {
+      "id": "ch6",
+      "code": "Chương 6",
+      "title": "Tắc nghẽn (Deadlock)",
+      "shortTitle": "Ch6 · Deadlock",
+      "badge": "Trọng tâm CK",
+      "description": "8 video về 4 điều kiện cần, Đồ thị RAG, Ngăn/Tránh deadlock (Safe/Unsafe, Banker), Phát hiện (Wait-for, O(m·n²)) và Phục hồi.",
+      "source": "W08"
+    },
+    {
+      "id": "ch7",
+      "code": "Chương 7",
+      "title": "Quản lý bộ nhớ",
+      "shortTitle": "Ch7 · Quản lý bộ nhớ",
+      "badge": "Trọng tâm CK",
+      "description": "7 video về kiểu địa chỉ, 3 thời điểm binding, Dynamic linking vs loading, Phân mảnh & Compaction, First/Next/Best/Worst-fit, Paging, TLBs & EAT, Swapping.",
+      "source": "W09"
+    },
+    {
+      "id": "ch8",
+      "code": "Chương 8",
+      "title": "Bộ nhớ ảo (Virtual Memory)",
+      "shortTitle": "Ch8 · Bộ nhớ ảo",
+      "badge": "Trọng tâm CK",
+      "description": "5 video về Demand Paging, PFSR, giải thuật thay trang (FIFO, Nghịch lý Belady, OPT, LRU), cấp phát Frames, Thrashing, Locality và Working-Set.",
+      "source": "W10"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "ch0-1",
+      "chapter": "ch0",
+      "code": "0.1",
+      "title": "Ngắt, Bẫy (Trap), Dual-mode & Tháp lưu trữ",
+      "youtubeId": "ePyfQHRfCxk",
+      "duration": "11:25",
+      "durationSec": 685,
+      "slideRef": "C01 tr.15–23, 46–55",
+      "bigPicture": "Nắm vững cách CPU chuyển giữa chế độ người dùng và nhân qua ngắt/bẫy để hiểu cấm ngắt (Ch5) và page-fault trap (Ch8).",
+      "keyPoints": [
+        "**Đa chương (`multiprogramming`)** vs **Đa nhiệm (`multitasking`)**: Đa chương nạp nhiều tiến trình vào RAM để tăng hiệu suất CPU; đa nhiệm chuyển CPU thường xuyên tạo cảm giác tương tác đồng thời.",
+        "**Ngắt (`interrupt`)** (phần cứng báo xong I/O, `timer` hết giờ) và **Bẫy (`trap` / `exception`)** (do phần mềm: lỗi, `system call`, `page-fault trap`). Khi ngắt xảy ra: lưu `PC` & thanh ghi → tra **vectơ ngắt (`interrupt vector`)** → chạy **ISR** → tiếp tục.",
+        "**Hai chế độ hoạt động:** `user mode` (`mode bit = 1`) bị giới hạn quyền; `kernel mode` (`mode bit = 0`) được chạy **lệnh đặc quyền (`privileged instruction`)** như cấm ngắt, đặt `timer`, sửa bảng trang.",
+        "**Tháp lưu trữ (`storage hierarchy`):** `Registers` → `Cache` (`TLB` ở Ch7) → `Main memory (RAM, volatile)` → `Secondary storage (đĩa, nonvolatile, swap space Ch8)`."
+      ],
+      "formulas": [],
+      "traps": [
+        "`timer` (phát ngắt theo bộ đếm clock) khác `scheduler` (chọn tiến trình chạy).",
+        "`device controller` là phần cứng; `device driver` là phần mềm."
+      ]
+    },
+    {
+      "id": "ch0-2",
+      "chapter": "ch0",
+      "code": "0.2",
+      "title": "Trạng thái tiến trình, PCB & Context Switch",
+      "youtubeId": "7dFKz0buw-A",
+      "duration": "9:39",
+      "durationSec": 579,
+      "slideRef": "W03 sl.5–6, 8, 11–16, 27",
+      "bigPicture": "Hiểu vòng đời 5 trạng thái và hồ sơ PCB để hiểu vì sao `block()`/`wakeup()` (Ch5) và `PFSR` (Ch8) đều đưa tiến trình về `ready` chứ chưa chắc `running` ngay.",
+      "keyPoints": [
+        "**Tiến trình (`process`)** là chương trình đang thực thi. Bố cục vùng nhớ (liên hệ Ch7 `W09 tr.8`): `Text` → `Data` → `BSS` → `Heap` (tăng lên) ← trống → `Stack` (giảm xuống).",
+        "**5 trạng thái tiến trình:** `New` —(`admit`)→ `Ready` ⇄(`dispatch`/`interrupt`) `Running` —(`exit`)→ `Terminated`; `Running` —(`I/O or event wait`)→ `Waiting/Blocked` —(`I/O/event done`)→ `Ready`.",
+        "**`PCB` (Process Control Block)** (`W03 sl.16`, xem thêm video 3.3 `cimxgJohQCs`): lưu trạng thái, `PID`, `PC`, thanh ghi, thông tin định thời, **thông tin quản lý bộ nhớ**, danh sách file mở. Hàng đợi của **Semaphore** (Ch5) chính là danh sách liên kết các **PCB** bị block.",
+        "**Chuyển ngữ cảnh (`context switch`)**: lưu trạng thái PCB cũ, nạp trạng thái PCB mới → tạo phí tổn hệ thống (**OS overhead**)."
+      ],
+      "formulas": [],
+      "traps": [
+        "`Ready` là đợi CPU; `Waiting/Blocked` là đợi I/O hoặc sự kiện. I/O xong về `Ready`, KHÔNG nhảy thẳng sang `Running`.",
+        "`PCB` là khối cấu trúc quản lý; `PID` mới là mã định danh tiến trình."
+      ]
+    },
+    {
+      "id": "ch0-3",
+      "chapter": "ch0",
+      "code": "0.3",
+      "title": "IPC (Shared Memory) & Tiểu trình (Thread)",
+      "youtubeId": "5oATX7IsumQ",
+      "duration": "10:39",
+      "durationSec": 639,
+      "slideRef": "W03 sl.42–59",
+      "bigPicture": "Biết điểm giống/khác giữa tiến trình và tiểu trình để hiểu gốc rễ vì sao đa tiểu trình rất dễ xảy ra `race condition` ở Chương 5.",
+      "keyPoints": [
+        "**Giao tiếp liên tiến trình (`IPC`)** gồm 2 mô hình: **Bộ nhớ chia sẻ (`shared memory`)** *(dẫn thẳng sang bài toán đồng bộ Ch5)* và **Truyền thông điệp (`message passing`)**.",
+        "**Tiểu trình (`thread`)** là đơn vị cơ bản dùng CPU trong tiến trình. **Riêng từng thread:** `TID`, `PC`, `registers`, `stack`. **Dùng chung giữa các thread cùng process:** `code`, `data`, tài nguyên (`files`).",
+        "**Ba mô hình ánh xạ (`user thread → kernel thread`):** `Many-to-One` (1 luồng gọi chặn mức nhân có thể chặn cả nhóm, không chạy song song nhiều lõi), `One-to-One` (khai thác đa lõi, tốn chi phí tạo kernel thread), `Many-to-Many`.",
+        "**Đồng thời (`concurrency`)** là nhiều luồng cùng tiến triển (có thể luân phiên); **Song song (`parallelism`)** là chạy cùng lúc thật sự trên nhiều lõi."
+      ],
+      "formulas": [],
+      "traps": [
+        "Các thread cùng tiến trình **KHÔNG** dùng chung `stack` hay `PC`.",
+        "`Many-to-One` / `One-to-One` / `Many-to-Many` là mô hình ánh xạ, khác với phạm vi định thời `PCS` / `SCS` ở Ch4."
+      ]
+    },
+    {
+      "id": "ch4-0",
+      "chapter": "ch4",
+      "code": "4.0",
+      "title": "Giới thiệu Chương 4 — Định thời CPU",
+      "youtubeId": "22cpo5_S8mk",
+      "duration": "3:52",
+      "durationSec": 232,
+      "slideRef": "W04 sl.1–4",
+      "bigPicture": "Tổng quan bài toán chia sẻ CPU hiệu quả giữa nhiều tiến trình trong hệ thống đa chương.",
+      "keyPoints": [
+        "Mục tiêu chương: nắm các loại bộ định thời, 6 tiêu chuẩn đánh giá, chế độ trưng dụng/không trưng dụng, và cách chạy các giải thuật định thời CPU cơ bản.",
+        "**Phạm vi cơ sở đang dùng:** học trọn `W04` và `W05` đến hết **slide 28** (không gồm Real-time từ slide 29 'ĐỌC THÊM')."
+      ],
+      "formulas": [],
+      "traps": []
+    },
+    {
+      "id": "ch4-1",
+      "chapter": "ch4",
+      "code": "4.1",
+      "title": "Các khái niệm cơ bản về định thời",
+      "youtubeId": "YUZa8NcjYMI",
+      "duration": "9:36",
+      "durationSec": 576,
+      "slideRef": "W04 sl.5–8",
+      "bigPicture": "Mọi tiến trình thực thi theo chuỗi xen kẽ giữa đợt dùng CPU (`CPU burst`) và đợt chờ I/O (`I/O burst`).",
+      "keyPoints": [
+        "**Định thời (`scheduling`)**: chiến lược chọn công việc/tiến trình thực thi theo mục tiêu hệ thống.",
+        "**Chu kỳ CPU–I/O (`CPU–I/O burst cycle`)**: thực thi xen kẽ các đợt dùng CPU (**`CPU burst`** / `service time`) và chờ I/O.",
+        "**Tiến trình hướng CPU (`CPU-bound`)**: nặng tính toán, `CPU burst` dài.",
+        "**Tiến trình hướng I/O (`I/O-bound`)**: nặng nhập/xuất, dành nhiều thời gian chờ I/O, các `CPU burst` ngắn."
+      ],
+      "formulas": [],
+      "traps": [
+        "`CPU burst` / `service time` chỉ đo thời lượng CPU của 1 đợt, KHÔNG phải tổng thời gian từ lúc đến đến lúc xong (`turnaround time`)."
+      ]
+    },
+    {
+      "id": "ch4-2",
+      "chapter": "ch4",
+      "code": "4.2",
+      "title": "Các loại định thời & Dispatcher",
+      "youtubeId": "nmR5gnO9TuQ",
+      "duration": "6:38",
+      "durationSec": 398,
+      "slideRef": "W04 sl.10–18",
+      "bigPicture": "Phân biệt 3 cấp độ định thời (Dài – Vừa – Ngắn) theo việc nó quyết định, và tách biệt `scheduler` với `dispatcher`.",
+      "keyPoints": [
+        "**Định thời dài (`long-term` / `job scheduler`)**: chọn công việc nạp vào hệ thống; điều khiển **mức độ đa chương (`degree of multiprogramming`)**, phối hợp CPU-bound và I/O-bound.",
+        "**Định thời vừa (`medium-term`)**: quyết định `swap out` / `swap in` tiến trình giữa RAM và đĩa *(liên hệ Swapping Ch7)*.",
+        "**Định thời ngắn (`short-term` / `CPU scheduler`)**: chọn tiến trình trong `ready queue` chạy CPU kế tiếp (trong nhân đa luồng là chọn `kernel thread`).",
+        "**Bộ điều phối (`dispatcher`)**: trao quyền CPU cho tiến trình đã chọn (`context switch` → chuyển về `user mode` → nhảy đúng `PC`). Thời gian tốn gọi là **độ trễ điều phối (`dispatch latency`)**."
+      ],
+      "formulas": [],
+      "traps": [
+        "**Scheduler chọn**, **Dispatcher trao quyền CPU**. `Dispatch latency` là phí chuyển quyền, KHÔNG phải `waiting time`."
+      ]
+    },
+    {
+      "id": "ch4-3",
+      "chapter": "ch4",
+      "code": "4.3",
+      "title": "Các tiêu chuẩn định thời CPU",
+      "youtubeId": "iMFXiqbR_os",
+      "duration": "9:41",
+      "durationSec": 581,
+      "slideRef": "W04 sl.20–22",
+      "bigPicture": "Sáu thước đo (3 hướng người dùng muốn GIẢM, 3 hướng hệ thống muốn TĂNG/bảo đảm) và 3 công thức tính thời gian cốt lõi.",
+      "keyPoints": [
+        "**Hướng người dùng (`user-oriented` — muốn GIẢM):** Thời gian đáp ứng (`response time` $R$), Thời gian hoàn thành (`turnaround time` $F$), Thời gian đợi (`waiting time` $W$ — tổng thời gian ở `ready queue`).",
+        "**Hướng hệ thống (`system-oriented`):** Hiệu suất CPU (`CPU utilization` — muốn tăng), Thông lượng (`throughput` — số tiến trình xong/đơn vị thời gian, muốn tăng), Công bằng (`fairness`).",
+        "**Ký hiệu mốc thời gian (`W04 sl.21`):** $r$ = thời điểm đến (`arrival time`), $t_0$ = thời điểm chạy lần đầu, $f$ = thời điểm kết thúc (`finishing time`), $E$ = tổng CPU burst."
+      ],
+      "formulas": [
+        "$R = t_0 - r$ (Response time)",
+        "$F = f - r$ (Turnaround time)",
+        "$W = F - E = f - r - E$ (Waiting time — chỉ đúng khi không có khoảng blocked chờ I/O)"
+      ],
+      "traps": [
+        "`Finishing time` ($f$) là một **mốc**; `Turnaround time` ($F$) là một **khoảng**.",
+        "`Response time` dừng ở lần đầu chạy; `Turnaround time` kéo đến lúc hoàn tất."
+      ]
+    },
+    {
+      "id": "ch4-4-1",
+      "chapter": "ch4",
+      "code": "4.4.1",
+      "title": "Các thành phần trong giải thuật định thời CPU",
+      "youtubeId": "_eLkh8WHSYE",
+      "duration": "6:31",
+      "durationSec": 391,
+      "slideRef": "W04 sl.24–27",
+      "bigPicture": "Mọi giải thuật định thời đều trả lời 2 câu hỏi: chọn ai (`selection function`) và lúc nào chọn lại (`decision mode`).",
+      "keyPoints": [
+        "**Hàm chọn lựa (`selection function`)**: căn cứ chọn ai (độ ưu tiên, CPU burst, thứ tự đến...).",
+        "**Chế độ quyết định (`decision mode`)**: trả lời lúc nào xét chọn lại CPU:",
+        "• **Không trưng dụng (`non-preemptive`)**: tiến trình giữ CPU đến khi tự kết thúc hoặc tự bị `blocked` (chờ I/O).",
+        "• **Trưng dụng (`preemptive`)**: HĐH có thể lấy lại CPU của tiến trình đang chạy và đưa nó về `ready`."
+      ],
+      "formulas": [],
+      "traps": [
+        "`Preemption` đưa tiến trình đang chạy về `ready`; `blocking` đưa nó sang `waiting/blocked`.",
+        "\"Ưu tiên cao nhất\" chỉ là `selection function`, chưa đủ kết luận là trưng dụng hay không trưng dụng."
+      ]
+    },
+    {
+      "id": "ch4-4-2-1",
+      "chapter": "ch4",
+      "code": "4.4.2.1",
+      "title": "Giải thuật FCFS (First-Come, First-Served)",
+      "youtubeId": "1gSJMTW3fTI",
+      "duration": "13:49",
+      "durationSec": 829,
+      "slideRef": "W04 sl.29–33",
+      "bigPicture": "Xếp hàng công bằng kiểu ai đến trước phục vụ trước, cài bằng hàng đợi FIFO và không trưng dụng.",
+      "keyPoints": [
+        "**FCFS (`First-Come, First-Served`)**: tiến trình yêu cầu CPU trước được phục vụ trước.",
+        "Cài đặt bằng hàng đợi **FIFO** (thêm ở `tail`, lấy ở `head`), chế độ **không trưng dụng (`non-preemptive`)**.",
+        "Dùng **giản đồ Gantt (`Gantt chart`)** biểu diễn tiến trình nào chạy trên từng khoảng thời gian."
+      ],
+      "formulas": [],
+      "traps": [
+        "`FCFS` là tên giải thuật định thời; `FIFO` là nguyên tắc hàng đợi mà nó sử dụng.",
+        "Trong FCFS không trưng dụng, tiến trình mới đến (dù burst rất ngắn) KHÔNG đoạt CPU."
+      ]
+    },
+    {
+      "id": "ch4-4-2-2",
+      "chapter": "ch4",
+      "code": "4.4.2.2",
+      "title": "Giải bài tập giải thuật FCFS",
+      "youtubeId": "YU6vRrRcm30",
+      "duration": "10:02",
+      "durationSec": 602,
+      "slideRef": "W04 sl.30–33",
+      "bigPicture": "Thực hành vẽ giản đồ Gantt và tính $R, F, W$ trung bình cho FCFS — chú ý thứ tự đến ảnh hưởng mạnh tới thời gian đợi.",
+      "keyPoints": [
+        "Các bước giải chuẩn: sắp xếp tiến trình theo thời điểm đến `r` → vẽ trục Gantt liên tiếp (nếu CPU rỗi giữa chừng thì để khoảng trống) → ghi $t_0, f$ → tính $W = F - E$ và trung bình.",
+        "Hiệu ứng đoàn xe: một tiến trình burst rất dài đến trước làm loạt tiến trình ngắn phía sau phải đợi lâu."
+      ],
+      "formulas": [],
+      "traps": []
+    },
+    {
+      "id": "ch4-4-3-1",
+      "chapter": "ch4",
+      "code": "4.4.3.1",
+      "title": "Giải thuật SJF không trưng dụng",
+      "youtubeId": "KX-AQzpsB0o",
+      "duration": "12:06",
+      "durationSec": 726,
+      "slideRef": "W04 sl.35–39",
+      "bigPicture": "Khi CPU rảnh, chọn ngay tiến trình đã sẵn sàng có đợt CPU kế tiếp ngắn nhất và chạy hết đợt đó.",
+      "keyPoints": [
+        "**SJF (`Shortest-Job-First`) không trưng dụng**: tại thời điểm CPU rảnh, trong tập tiến trình **đã đến và sẵn sàng**, chọn tiến trình có `CPU burst` nhỏ nhất.",
+        "Khi đã chọn, tiến trình giữ CPU đến hết burst (không bị tiến trình ngắn hơn mới đến đoạt CPU)."
+      ],
+      "formulas": [],
+      "traps": [
+        "Chỉ chọn trong tập **đã đến và sẵn sàng**, KHÔNG chạy tiến trình chưa tới chỉ vì nó có burst nhỏ."
+      ]
+    },
+    {
+      "id": "ch4-4-3-2",
+      "chapter": "ch4",
+      "code": "4.4.3.2",
+      "title": "Giải thuật SJF có trưng dụng (SRTF)",
+      "youtubeId": "ErueoAmt4VE",
+      "duration": "9:33",
+      "durationSec": 573,
+      "slideRef": "W04 sl.40–43",
+      "bigPicture": "Biến thể trưng dụng của SJF: mỗi khi có tiến trình mới đến, so burst của nó với thời gian còn lại của tiến trình đang chạy.",
+      "keyPoints": [
+        "**SRTF (`Shortest-Remaining-Time-First` / `preemptive SJF`)**: luôn chọn tiến trình có **thời gian còn lại (`remaining time`)** nhỏ nhất trong tập đã đến và còn chạy được.",
+        "Nếu tiến trình mới đến có burst **nhỏ hơn** phần còn lại của tiến trình đang chạy → xảy ra `preemption` (đưa tiến trình cũ về `ready`)."
+      ],
+      "formulas": [],
+      "traps": [
+        "Phải so **thời gian còn lại** (đã trừ phần vừa chạy), KHÔNG so mãi burst ban đầu!",
+        "Tiến trình mới đến có burst **bằng** phần còn lại thì xem quy ước xử lý hòa của đề (thường không cần cắt ngang)."
+      ]
+    },
+    {
+      "id": "ch4-4-3-3",
+      "chapter": "ch4",
+      "code": "4.4.3.3",
+      "title": "Các đặc điểm của giải thuật SJF & Dự đoán burst",
+      "youtubeId": "GPDW1lWdMT8",
+      "duration": "7:06",
+      "durationSec": 426,
+      "slideRef": "W04 sl.44–47",
+      "bigPicture": "SJF tối ưu thời gian đợi trung bình trong giả thiết chuẩn, nhưng dễ gây đói tài nguyên và phải ước lượng độ dài burst kế tiếp.",
+      "keyPoints": [
+        "**Đói tài nguyên (`starvation`)**: tiến trình có burst dài có thể bị trì hoãn vô hạn nếu tiến trình ngắn cứ liên tục đến.",
+        "**Dự đoán CPU burst (`exponential averaging`)**: thực tế không biết trước độ dài burst tiếp theo nên phải ước lượng từ lịch sử bằng trung bình hàm mũ."
+      ],
+      "formulas": [
+        "$\\tau_{n+1} = \\alpha t_n + (1 - \\alpha)\\tau_n$ với $0 \\le \\alpha \\le 1$",
+        "Trong đó $t_n$: burst vừa đo thực tế; $\\tau_n$: dự đoán lần trước; $\\alpha$: trọng số số đo mới (khi $\\alpha = 1/2$, hai phần bằng nhau)."
+      ],
+      "traps": [
+        "$t_n$ ở đây là **thời lượng CPU burst**, không nhầm với $t_0$ (thời điểm chạy lần đầu).",
+        "`Exponential averaging` là kỹ thuật dự đoán burst, không phải tên một giải thuật định thời thay thế SJF."
+      ]
+    },
+    {
+      "id": "ch4-4-4",
+      "chapter": "ch4",
+      "code": "4.4.4",
+      "title": "Giải thuật Priority Scheduling & Aging",
+      "youtubeId": "Og_EnJXBgoc",
+      "duration": "9:05",
+      "durationSec": 545,
+      "slideRef": "W04 sl.49–52",
+      "bigPicture": "Mỗi tiến trình có một độ ưu tiên; chọn tiến trình ưu tiên cao nhất và dùng kỹ thuật `aging` để chống đói tài nguyên.",
+      "keyPoints": [
+        "**Priority Scheduling**: chọn tiến trình sẵn sàng có độ ưu tiên cao nhất; có cả hai chế độ **trưng dụng** và **không trưng dụng**.",
+        "SJF có thể xem là trường hợp riêng của Priority với độ ưu tiên tỉ lệ nghịch CPU burst dự đoán.",
+        "**Starvation / indefinite blocking**: tiến trình ưu tiên thấp có thể không bao giờ được chạy.",
+        "**Làm mới (`aging`)**: tăng dần độ ưu tiên của tiến trình chờ lâu để khắc phục `starvation`."
+      ],
+      "formulas": [],
+      "traps": [
+        "Số nhỏ = ưu tiên cao HAY số lớn = ưu tiên cao phụ thuộc **quy ước của từng đề**, không được mặc định!",
+        "`Aging` chống `starvation` (Priority/MLFQ); khác với `priority inheritance protocol` chống `priority inversion` (Ch5)."
+      ]
+    },
+    {
+      "id": "ch4-4-5-1",
+      "chapter": "ch4",
+      "code": "4.4.5.1",
+      "title": "Giải thuật Round Robin (RR)",
+      "youtubeId": "b9sI2aNUczs",
+      "duration": "13:12",
+      "durationSec": 792,
+      "slideRef": "W04 sl.54–59",
+      "bigPicture": "Chia CPU thành từng lát thời gian (`quantum` $q$) xoay vòng công bằng cho tất cả tiến trình trong `ready queue`.",
+      "keyPoints": [
+        "**Round Robin (`RR`)**: chế độ **trưng dụng (`preemptive`)**; mỗi lượt tiến trình chạy tối đa 1 **`time quantum` (`q`)** (hay `time slice`).",
+        "Nếu hết `q` mà chưa xong → bị trưng dụng và đẩy về **cuối `ready queue`**.",
+        "Nếu tiến trình xong hoặc chờ I/O **trước khi hết `q`** → nhường CPU ngay, không lãng phí phần dư của quantum."
+      ],
+      "formulas": [],
+      "traps": [
+        "Hết `quantum` thì tiến trình về trạng thái **`ready`**, KHÔNG phải `waiting`!"
+      ]
+    },
+    {
+      "id": "ch4-4-5-2",
+      "chapter": "ch4",
+      "code": "4.4.5.2",
+      "title": "Phân tích giải thuật Round Robin",
+      "youtubeId": "hJTHaQ_IZ0I",
+      "duration": "7:47",
+      "durationSec": 467,
+      "slideRef": "W04 sl.58–63",
+      "bigPicture": "Chọn độ dài `quantum` $q$ là bài toán đánh đổi giữa tốc độ đáp ứng tương tác và chi phí chuyển ngữ cảnh (`OS overhead`).",
+      "keyPoints": [
+        "`q` **rất lớn** (lớn hơn mọi burst) $\\implies$ RR hoạt động như **FCFS**.",
+        "`q` **quá nhỏ** so với chi phí `context switch` $\\implies$ chuyển ngữ cảnh liên tục, tăng **OS overhead**.",
+        "*Ví dụ slide (`W04 sl.63`):* quantum 20 ms, context switch 5 ms $\\implies$ tỉ lệ overhead trong 1 chu kỳ đầy $= 5/(20+5) = 20\\%$."
+      ],
+      "formulas": [],
+      "traps": [
+        "`q` lớn hơn KHÔNG bảo đảm turnaround trung bình luôn nhỏ hơn (`W04 sl.60`)."
+      ]
+    },
+    {
+      "id": "ch4-4-6",
+      "chapter": "ch4",
+      "code": "4.4.6",
+      "title": "Giải thuật Highest-Response-Ratio-Next (HRRN)",
+      "youtubeId": "JvxIpoG9Oto",
+      "duration": "3:56",
+      "durationSec": 236,
+      "slideRef": "W05 sl.4",
+      "bigPicture": "Cân bằng ưu tiên công việc ngắn nhưng vẫn tự động 'cứu' công việc dài nhờ cộng thêm thời gian đã chờ vào tử số.",
+      "keyPoints": [
+        "**HRRN (`Highest Response Ratio Next`)**: chọn tiến trình sẵn sàng có **tỉ số đáp ứng (`response ratio`) lớn nhất**.",
+        "Công việc đợi càng lâu thì tỉ số càng tăng → giảm nguy cơ `starvation` tương tự ý tưởng `aging`."
+      ],
+      "formulas": [
+        "$RR = \\dfrac{w + s}{s} = 1 + \\dfrac{w}{s}$ (`w`: thời gian đã đợi, `s`: thời gian phục vụ dự kiến)"
+      ],
+      "traps": [
+        "Chọn tỉ số **LỚN NHẤT** (không phải nhỏ nhất).",
+        "`RR` ở đây là **response ratio** (tỉ số), khác `RR` = Round Robin và khác `response time` (khoảng thời gian)!"
+      ]
+    },
+    {
+      "id": "ch4-4-7",
+      "chapter": "ch4",
+      "code": "4.4.7",
+      "title": "Giải thuật Multilevel Queue (Hàng đợi đa mức)",
+      "youtubeId": "08Eq8IYklDg",
+      "duration": "5:31",
+      "durationSec": 331,
+      "slideRef": "W05 sl.6–9",
+      "bigPicture": "Tách `ready queue` thành nhiều hàng cố định theo loại tiến trình (tương tác / nền), mỗi hàng dùng giải thuật riêng.",
+      "keyPoints": [
+        "**Multilevel Queue**: tiến trình được **gán cố định** vào một hàng đợi (VD `foreground` tương tác dùng RR, `background` chạy nền dùng FCFS).",
+        "Cần chính sách định thời ở **2 cấp**: trong từng hàng đợi VÀ **giữa các hàng đợi** (`fixed-priority scheduling` dễ gây `starvation` cho hàng thấp, hoặc chia `time slice` VD 80% / 20%)."
+      ],
+      "formulas": [],
+      "traps": [
+        "Dấu hiệu phân biệt: `Multilevel Queue` **KHÔNG chuyển hàng**; `80/20` chỉ là ví dụ minh họa của slide, không phải tỉ lệ bắt buộc."
+      ]
+    },
+    {
+      "id": "ch4-4-8",
+      "chapter": "ch4",
+      "code": "4.4.8",
+      "title": "Giải thuật Multilevel Feedback Queue (MLFQ)",
+      "youtubeId": "CfUxBmdzgaY",
+      "duration": "3:27",
+      "durationSec": 207,
+      "slideRef": "W05 sl.11–13",
+      "bigPicture": "Nâng cấp của Multilevel Queue: cho phép tiến trình di chuyển lên/xuống giữa các hàng dựa trên hành vi thực thi.",
+      "keyPoints": [
+        "**MLFQ (`Multilevel Feedback Queue`)**: chế độ **trưng dụng (`preemptive`)**, cho phép tiến trình **chuyển hàng** (`feedback`): tiến trình tương tác/I/O ở hàng cao, CPU-bound dùng nhiều CPU dần xuống hàng thấp.",
+        "Dùng **`aging`** để nâng tiến trình chờ quá lâu ở hàng thấp lên hàng cao hơn.",
+        "Để cấu hình hoàn chỉnh MLFQ cần xác định: số hàng, giải thuật từng hàng, điều kiện chuyển lên/xuống và hàng ban đầu."
+      ],
+      "formulas": [],
+      "traps": [
+        "Có nhiều hàng đợi chưa đủ thành MLFQ; phải có cơ chế **chuyển tiến trình giữa các hàng**."
+      ]
+    },
+    {
+      "id": "ch4-4-9",
+      "chapter": "ch4",
+      "code": "4.4.9",
+      "title": "So sánh giải thuật + Định thời Tiểu trình & Đa bộ xử lý",
+      "youtubeId": "da9155FcuuU",
+      "duration": "2:56",
+      "durationSec": 176,
+      "slideRef": "W05 sl.15, 17, 19–28",
+      "bigPicture": "Không có giải thuật nào tốt nhất cho mọi tải; kèm kiến thức định thời tiểu trình (`PCS`/`SCS`) và đa bộ xử lý đến hết slide 28.",
+      "keyPoints": [
+        "**So sánh giải thuật (`W05 sl.15`)**: phụ thuộc tải hệ thống (`system workload`), hỗ trợ phần cứng cho `dispatcher` và trọng số các tiêu chuẩn.",
+        "**Định thời tiểu trình (`W05 sl.17`)**: **`PCS` (Process-Contention Scope)** — thư viện luồng định thời `user thread` trong cùng 1 tiến trình; **`SCS` (System-Contention Scope)** — nhân định thời `kernel thread` trên toàn hệ thống.",
+        "**Đa bộ xử lý (`W05 sl.19–28`, dừng hết sl.28):** **Bất đối xứng (`asymmetric`)** dùng 1 `master server` dễ **nghẽn cổ chai (`bottleneck`)**; **Đối xứng (`SMP`)** mỗi CPU tự định thời (queue chung cần `lock`).",
+        "**Cân bằng tải (`load balancing`)**: `push migration` (đẩy việc từ CPU quá tải) và `pull migration` (CPU rỗi kéo việc về).",
+        "**Liên kết bộ xử lý (`processor affinity`)**: giữ tác vụ trên CPU cũ để tận dụng cache (`soft affinity` cố giữ vs `hard affinity` ràng buộc tập CPU cho phép)."
+      ],
+      "formulas": [],
+      "traps": [
+        "Từ chuẩn là **`contention`** (`PCS`/`SCS`), KHÔNG phải `content` hay `context`.",
+        "`Load balancing` và `processor affinity` có xu hướng ngược chiều nhau; `hard affinity` có thể chọn 1 hoặc nhiều CPU trong tập cho phép (`W05 sl.28`).",
+        "*(Giới hạn cơ sở dừng hết `W05 sl.28`; Real-time từ sl.29 là đọc thêm.)*"
+      ]
+    },
+    {
+      "id": "ch5-0",
+      "chapter": "ch5",
+      "code": "5.0",
+      "title": "Giới thiệu Chương 5 — Phần 1",
+      "youtubeId": "dur3ZmCwtYc",
+      "duration": "5:41",
+      "durationSec": 341,
+      "slideRef": "W06-1 tr.1–3",
+      "bigPicture": "Mở đầu chương quan trọng nhất của cuối kỳ: vì sao các tiến trình dùng chung dữ liệu cần đồng bộ hóa.",
+      "keyPoints": [
+        "Phần 1 bao gồm: bài toán Producer–Consumer, Race condition, Vùng tranh chấp (Critical Section), 3 yêu cầu bắt buộc, giải pháp Cấm ngắt, giải pháp Phần mềm (Peterson) và hỗ trợ Phần cứng (`memory barrier`).",
+        "Lưu ý lệch đánh số mục giữa ảnh/video LMS và PDF `W06-2`: trên LMS, **Liveness** là `5.A` còn 3 bài toán kinh điển là `5.9–5.11`; trong PDF `W06-2`, bốn mục này đánh là `5.9–5.12`."
+      ],
+      "formulas": [],
+      "traps": []
+    },
+    {
+      "id": "ch5-1-1",
+      "chapter": "ch5",
+      "code": "5.1.1",
+      "title": "Bài toán Producer vs. Consumer",
+      "youtubeId": "2QHiU6PZ1YQ",
+      "duration": "9:21",
+      "durationSec": 561,
+      "slideRef": "W06-1 tr.4–7",
+      "bigPicture": "Mô hình kinh điển minh họa hai tiến trình chạy song hành cùng cập nhật một biến đếm chung `count`.",
+      "keyPoints": [
+        "**Producer** liên tục sinh dữ liệu bỏ vào `buffer` và tăng `count++`.",
+        "**Consumer** liên tục lấy dữ liệu từ `buffer` và giảm `count--`.",
+        "Về logic nếu chạy tuần tự thì `count` luôn đúng, nhưng khi chạy đồng thời có thể sinh sai lệch."
+      ],
+      "formulas": [],
+      "traps": []
+    },
+    {
+      "id": "ch5-1-2",
+      "chapter": "ch5",
+      "code": "5.1.2",
+      "title": "Phân tích bài toán Producer vs. Consumer",
+      "youtubeId": "1E0AW7TR9C4",
+      "duration": "6:17",
+      "durationSec": 377,
+      "slideRef": "W06-1 tr.8–13",
+      "bigPicture": "Một dòng code C như `count++` thực chất dịch ra 3 lệnh mức máy nên có thể bị cắt ngang giữa chừng khi hết quantum.",
+      "keyPoints": [
+        "`count++` dịch thành: `reg1 = count` (`Load`) → `reg1 = reg1 + 1` (`Inc`) → `count = reg1` (`Store`). Tương tự cho `count--`.",
+        "Nếu `count = 5` ban đầu và 2 chuỗi lệnh đan xen nhau, kết quả cuối cùng có thể ra **`4` hoặc `6`** thay vì `5` → **dữ liệu không nhất quán (`data inconsistency`)**.",
+        "Ví dụ tương tự trong nhân: 2 tiến trình cùng gọi `fork()` đọc chung biến `next_available_pid` có thể cấp **trùng PID** (`W06-1 tr.12–13`)."
+      ],
+      "formulas": [],
+      "traps": []
+    },
+    {
+      "id": "ch5-1-3",
+      "chapter": "ch5",
+      "code": "5.1.3",
+      "title": "Race Condition là gì?",
+      "youtubeId": "B8ryLLEJ6ec",
+      "duration": "5:44",
+      "durationSec": 344,
+      "slideRef": "W06-1 tr.14–16",
+      "bigPicture": "Gọi tên chính xác hiện tượng truy cập đồng thời làm kết quả phụ thuộc thứ tự thực thi đan xen.",
+      "keyPoints": [
+        "**Tranh chấp điều kiện / điều kiện đua (`race condition`)**: xảy ra khi nhiều tiến trình cùng truy cập đồng thời vào dữ liệu chia sẻ và kết quả phụ thuộc thứ tự thực thi đan xen.",
+        "**Đồng bộ hóa tiến trình (`process synchronization`)**: đảm bảo tại mỗi thời điểm chỉ 1 tiến trình thao tác lên dữ liệu chia sẻ để tránh `data inconsistency`."
+      ],
+      "formulas": [],
+      "traps": [
+        "Phân biệt 3 thuật ngữ hay bị tráo ở đề (`CK-2324-1` c.14): `race condition` = hiện tượng truy cập chung lỗi; `critical section` = đoạn mã truy cập dữ liệu chia sẻ; `mutual exclusion` = tính chất chỉ 1 tiến trình trong CS."
+      ]
+    },
+    {
+      "id": "ch5-2-3",
+      "chapter": "ch5",
+      "code": "5.2–5.3",
+      "title": "Vấn đề vùng tranh chấp, 3 yêu cầu & Phân loại",
+      "youtubeId": "aQehm8bz_b4",
+      "duration": "8:58",
+      "durationSec": 538,
+      "slideRef": "W06-1 tr.17–28",
+      "bigPicture": "Nắm chắc 4 phần cấu trúc tiến trình, 3 yêu cầu bắt buộc của lời giải CS, và 2 cách phân loại giải pháp đồng bộ.",
+      "keyPoints": [
+        "**Vùng tranh chấp (`critical section` / `CS`)**: đoạn mã thao tác trên dữ liệu chia sẻ. Cấu trúc tiến trình: `entry section` → `critical section` → `exit section` → `remainder section (RS)`.",
+        "**Ba yêu cầu bắt buộc (`tr.21–25`):** (1) **Loại trừ tương hỗ (`mutual exclusion`)**; (2) **Tiến triển (`progress`)** — dừng ngoài CS không cản tiến trình khác vào CS; (3) **Chờ đợi giới hạn (`bounded waiting`)** — thời gian chờ hữu hạn, tránh `starvation`.",
+        "**Phân loại theo phần cứng (`tr.27`):** phần mềm (`Peterson`, `Bakery`, `Dekker`) vs hỗ trợ phần cứng (`Test & Set`, `Compare & Swap`).",
+        "**Phân loại theo hệ điều hành (`tr.28`):** **Chờ bận (`busy waiting`)** — KHÔNG cần HĐH hỗ trợ (cấm ngắt, Peterson, Bakery, spinlock) vs **Ngủ & đánh thức (`sleep & wakeup`)** — CẦN HĐH hỗ trợ `block()`/`wakeup()` (Mutex không busy waiting, Semaphore, Monitor, Critical Region)."
+      ],
+      "formulas": [],
+      "traps": [
+        "`Busy waiting` và `Sleep & Wakeup` khác nhau ở **sự hỗ trợ của hệ điều hành** (`CK-2425-1` c.2).",
+        "Lời giải CS **KHÔNG** yêu cầu từ bỏ CPU khi vào CS, **KHÔNG** yêu cầu liên tục kiểm tra điều kiện (`CK-2425-1` c.20), và **KHÔNG** yêu cầu dừng ngoài CS phải nhả mọi tài nguyên (`CK-2223-1` c.25)."
+      ]
+    },
+    {
+      "id": "ch5-4-1",
+      "chapter": "ch5",
+      "code": "5.4.1",
+      "title": "Cấm ngắt & Giải pháp phần mềm số 1, số 2",
+      "youtubeId": "YoPmWjz-3pI",
+      "duration": "10:13",
+      "durationSec": 613,
+      "slideRef": "W06-1 tr.29–40",
+      "bigPicture": "Hiểu vì sao Cấm ngắt hỏng trên đa CPU, còn 2 giải pháp phần mềm đầu dùng riêng `turn` hoặc `flag` đều thất bại ở `progress`.",
+      "keyPoints": [
+        "**Cấm ngắt (`disable interrupts` · `tr.29–30`)**: nhóm `busy waiting`, phụ thuộc phần cứng (ngắt). **Hạn chế chí mạng trên đa CPU:** chỉ tắt ngắt ở CPU chạy lệnh đó, CPU khác vẫn vào CS đồng thời → **KHÔNG đảm bảo loại trừ tương hỗ** (`CK-2223-1` c.18).",
+        "**GP Phần mềm 1 (`int turn` · `tr.31–36`)**: luân phiên nghiêm ngặt `while (turn == j);`. Đạt Mutual exclusion, nhưng **vi phạm Progress & Bounded waiting** (P1 ở RS lâu cản P0).",
+        "**GP Phần mềm 2 (`boolean flag[2]` · `tr.37–40`)**: `flag[i]=true; while (flag[j]);`. Đạt Mutual exclusion, nhưng **vi phạm Progress & Bounded waiting** (cả 2 cùng đặt `true` → deadlock!)."
+      ],
+      "formulas": [],
+      "traps": [
+        "Lỗi in slide `W06-1 tr.33`: ghi nhầm chữ 'vô hiệu hóa ngắt' bên cạnh mã biến `turn` — bản chất GP 1 không dùng cấm ngắt."
+      ]
+    },
+    {
+      "id": "ch5-4-2",
+      "chapter": "ch5",
+      "code": "5.4.2",
+      "title": "Giải pháp Peterson (Peterson's Solution)",
+      "youtubeId": "QuboMWOPCBU",
+      "duration": "7:46",
+      "durationSec": 466,
+      "slideRef": "W06-1 tr.41–46",
+      "bigPicture": "Kết hợp cả `flag[2]` và `turn` để thỏa mãn trọn vẹn cả 3 yêu cầu CS cho 2 tiến trình (với giả thiết `load`/`store` đơn nguyên).",
+      "keyPoints": [
+        "**Mã cốt lõi:** `flag[i] = true; turn = j; while (flag[j] && turn == j); /* CS */ flag[i] = false;`.",
+        "**Đạt cả 3 yêu cầu:** Mutual exclusion ✅, Progress ✅, Bounded waiting ✅ (chờ tối đa 1 lượt).",
+        "`[Bổ trợ giáo trình — đề cũ CK-2021-1, CK-2223-2]`: **Giải thuật Bakery** cũng là giải pháp **phần mềm** nhóm `busy waiting` cho **$n$ tiến trình** (mỗi tiến trình lấy số thứ tự trước khi vào CS)."
+      ],
+      "formulas": [],
+      "traps": [
+        "**Peterson là giải pháp PHẦN MỀM** (nhóm `busy waiting`, không cần HĐH), KHÔNG phải giải pháp phần cứng (`CK-2425-1` TL c.1a)!"
+      ]
+    },
+    {
+      "id": "ch5-4-3",
+      "chapter": "ch5",
+      "code": "5.4.3",
+      "title": "Peterson trên kiến trúc hiện đại & Memory Barrier",
+      "youtubeId": "PpL-bv0nUUU",
+      "duration": "8:01",
+      "durationSec": 481,
+      "slideRef": "W06-1 tr.47–55",
+      "bigPicture": "CPU/compiler hiện đại tự đảo thứ tự lệnh độc lập làm Peterson sai trên đa luồng — khắc phục bằng `memory barrier`.",
+      "keyPoints": [
+        "**Sắp xếp lại lệnh (`instruction reordering`)**: CPU/compiler đảo thứ tự các lệnh đọc/ghi độc lập để tối ưu tốc độ; không ảnh hưởng đơn luồng nhưng làm **đa tiểu trình** ra kết quả sai (đổi thứ tự `flag` và `turn` khiến 2 tiến trình cùng vào CS).",
+        "**Hai mô hình bộ nhớ (`memory model` · `tr.53`):** **sắp xếp mạnh (`strongly ordered`)** — thay đổi bộ nhớ thấy ngay lập tức ở các CPU khác; **sắp xếp yếu (`weakly ordered`)** — có thể không thấy ngay lập tức.",
+        "**Lớp bảo vệ / rào chắn bộ nhớ (`memory barrier`)**: chỉ thị (`instruction`) bắt buộc mọi thay đổi bộ nhớ phải hoàn thành và truyền tải tới tất cả bộ xử lý khác trước khi thực thi các lệnh `load`/`store` phía sau."
+      ],
+      "formulas": [],
+      "traps": [
+        "Lý do Peterson sai là **`instruction reordering`** (`CK-2324-1` c.15), công cụ sửa là **`memory barrier`** (`CK-2324-1` c.13, `CK-2324-2` c.15).",
+        "Lưu ý mã giả `W06-1 tr.55`: slide đặt `memory_barrier()` trong vòng `while (!flag)`; nguyên tắc đúng đặt sau vòng lặp, trước `print x`. Phân biệt: `Atomicity` (1 thao tác không bị cắt ngang) vs `Memory ordering` (thứ tự giữa nhiều thao tác)."
+      ]
+    },
+    {
+      "id": "ch5-5-1",
+      "chapter": "ch5",
+      "code": "5.5.1",
+      "title": "Các giải pháp hỗ trợ phần cứng",
+      "youtubeId": "7JVztV5kJbs",
+      "duration": "5:02",
+      "durationSec": 302,
+      "slideRef": "W06-1 tr.51–56",
+      "bigPicture": "Tổng hợp các công cụ phần cứng: `memory barrier` (trọng tâm slide) và 3 mục tự nghiên cứu `test_and_set`, `compare_and_swap`, `atomic variable`.",
+      "keyPoints": [
+        "Slide `W06-1 tr.56` liệt kê 3 mục tự nghiên cứu: `test_and_set`, `compare_and_swap`, `biến đơn nguyên (atomic variable)`.",
+        "`[Bổ trợ giáo trình — đề cũ CK-2223-2 c.8]` **`test_and_set(&lock)`**: đọc giá trị cũ của `lock`, đặt `lock = true`, trả về giá trị cũ trong 1 thao tác **đơn nguyên**. Dạng đơn giản `while (test_and_set(&lock));` đảm bảo **Mutual exclusion** nhưng **KHÔNG đảm bảo Bounded waiting** (dễ `starvation`).",
+        "`[Bổ trợ giáo trình]` **`compare_and_swap(val, expected, new_val)`**: nếu `val == expected` thì gán `new_val` và trả giá trị cũ (đơn nguyên); dùng xây dựng `mutex` và **biến đơn nguyên (`atomic variable`)**."
+      ],
+      "formulas": [],
+      "traps": [
+        "`TestAndSet(&lock)` cơ bản: đạt Mutual exclusion nhưng **có thể gây `starvation`**."
+      ]
+    },
+    {
+      "id": "ch5-5-2",
+      "chapter": "ch5",
+      "code": "5.5.2",
+      "title": "Tóm tắt Chương 5 — Phần 1",
+      "youtubeId": "d7RQdIih1Dk",
+      "duration": "1:58",
+      "durationSec": 118,
+      "slideRef": "W06-1 tr.4–56",
+      "bigPicture": "Ôn gọn mạch nối từ Race Condition → 3 yêu cầu CS → Busy waiting (Cấm ngắt, Peterson, Phần cứng) trước khi sang công cụ bậc cao có HĐH hỗ trợ.",
+      "keyPoints": [
+        "Chuỗi logic cần nhớ: Dữ liệu chia sẻ → `race condition` → cần bảo vệ `critical section` thỏa 3 yêu cầu (`mutual exclusion`, `progress`, `bounded waiting`).",
+        "Các giải pháp phần 1 đều thuộc nhóm **`busy waiting`** (không cần HĐH hỗ trợ, tốn CPU khi chờ lâu) → động lực chuyển sang Mutex & Semaphore ở Phần 2."
+      ],
+      "formulas": [],
+      "traps": []
+    },
+    {
+      "id": "ch5-6-1",
+      "chapter": "ch5",
+      "code": "5.6.1",
+      "title": "Giới thiệu Chương 5 — Phần 2",
+      "youtubeId": "6U5dfwuqK7A",
+      "duration": "5:17",
+      "durationSec": 317,
+      "slideRef": "W06-1 tr.57; W06-2 tr.1–3",
+      "bigPicture": "Mở đầu nhóm giải pháp đồng bộ bậc cao do hệ điều hành / ngôn ngữ hỗ trợ: Mutex Locks, Semaphore và Monitor.",
+      "keyPoints": [
+        "Phần 2 giải quyết bài toán **tốn CPU do `busy waiting`** bằng cơ chế ngủ & đánh thức (`block()`/`wakeup()`) và giảm lỗi lập trình bằng kiểu dữ liệu trừu tượng (`Monitor`)."
+      ],
+      "formulas": [],
+      "traps": []
+    },
+    {
+      "id": "ch5-6-2",
+      "chapter": "ch5",
+      "code": "5.6.2",
+      "title": "Khóa Mutex (Mutex Locks)",
+      "youtubeId": "sFDyTL_Umh0",
+      "duration": "9:52",
+      "durationSec": 592,
+      "slideRef": "W06-1 tr.57–65",
+      "bigPicture": "Ổ khóa đơn giản nhất bảo vệ CS: khóa bằng `acquire()`, mở bằng `release()`, có 2 cách cài (spinlock vs block/wakeup).",
+      "keyPoints": [
+        "**Mutex lock** (*Mutual exclusion lock*): gọi **`acquire()`** trước CS và **`release()`** sau CS; cả 2 thao tác đều phải **đơn nguyên (`atomic`)**.",
+        "**Khóa xoay (`spinlock`)**: cài mutex kiểu `busy waiting` (`while (!available); available = false;`) → gây lãng phí CPU.",
+        "**Mutex không busy waiting**: dùng lời gọi HĐH `block()` (ngủ vào hàng đợi) và `wakeup(Q)` (đưa về `ready queue`).",
+        "Quy trình dùng (`tr.65`): khai báo & khởi tạo → `acquire()` → CS → `release()` → hủy khóa."
+      ],
+      "formulas": [],
+      "traps": [
+        "Mutex lock **có thể** gây `busy waiting` nếu cài theo kiểu `spinlock` (`CK-2324-1` c.4A là ĐÚNG!).",
+        "Lỗi in slide `W06-1 tr.63`: thừa dấu `;` sau `if (!available); block();` — thực tế `block()` chỉ gọi khi `!available`."
+      ]
+    },
+    {
+      "id": "ch5-7-1",
+      "chapter": "ch5",
+      "code": "5.7.1",
+      "title": "Semaphores — Khái niệm & Phân loại",
+      "youtubeId": "N5QMXmCTvNA",
+      "duration": "8:00",
+      "durationSec": 480,
+      "slideRef": "W06-2 tr.4–17",
+      "bigPicture": "Công cụ đồng bộ linh hoạt hơn Mutex: là một biến số nguyên chỉ thao tác qua `wait()` (`P`) và `signal()` (`V`).",
+      "keyPoints": [
+        "**Semaphore (`S`)** bản chất là **biến số nguyên** (KHÔNG phải số thực!), chỉ truy cập qua 2 thao tác đơn nguyên:",
+        "• **`wait(S)` / `P(S)`**: dùng khi **muốn sử dụng / xin tài nguyên** (giảm `S` đi 1).",
+        "• **`signal(S)` / `V(S)`**: dùng khi **trả / giải phóng tài nguyên** (tăng `S` lên 1).",
+        "**Hai loại (`tr.16–17`):** **`counting semaphore`** (giá trị nguyên không giới hạn, quản lý nhiều thực thể tài nguyên) và **`binary semaphore`** (chỉ nhận `0` hoặc `1`, tác dụng tương tự khóa mutex)."
+      ],
+      "formulas": [],
+      "traps": [
+        "Đề cực hay gài: *'`signal()` làm giảm giá trị đi 1'* hoặc *'`signal()` dùng khi muốn sử dụng tài nguyên'* → **SAI**! (`CK-2425-1` c.8, `CK-2324-2` c.3, `CK-2324-1` c.4)."
+      ]
+    },
+    {
+      "id": "ch5-7-2",
+      "chapter": "ch5",
+      "code": "5.7.2",
+      "title": "Hiện thực Semaphore không Busy Waiting",
+      "youtubeId": "nI8BIikbCNE",
+      "duration": "10:41",
+      "durationSec": 641,
+      "slideRef": "W06-2 tr.18–23, 28–29",
+      "bigPicture": "Gắn thêm hàng đợi PCB (`S->list`) và dùng `block()`/`wakeup()` để tiến trình chờ không đốt CPU.",
+      "keyPoints": [
+        "Cấu trúc gồm biến nguyên `value` và con trỏ danh sách liên kết `list` chứa **PCB** của các tiến trình bị block.",
+        "`wait(S)`: `S->value--; if (S->value < 0) { add to S->list; block(); }`.",
+        "`signal(S)`: `S->value++; if (S->value <= 0) { remove P from S->list; wakeup(P); }`.",
+        "**Ý nghĩa giá trị (`tr.28`):** `S->value >= 0` = số lần gọi `wait(S)` mà **không bị block**; `S->value < 0` = có đúng $|S\\text{->value}|$ tiến trình đang bị block trong hàng đợi (VD `S = -4` → 4 tiến trình đợi)."
+      ],
+      "formulas": [],
+      "traps": [
+        "**Bẫy siêu kinh điển (`CK-2223-1` c.21D):** Trong `wait(S)` không busy waiting, giảm đi 1 rồi chỉ block khi giá trị **âm (`< 0`)**, KHÔNG phải không dương (`<= 0`)! Còn nếu xét **trước** khi giảm (`S <= 0` lúc gọi `wait`) thì mới phải chờ (`CK-2324-2` c.3C là ĐÚNG).",
+        "Thân hàm `wait()` và `signal()` **CÓ** là vùng tranh chấp (~10 lệnh; đơn CPU cấm ngắt, đa CPU dùng phần mềm/phần cứng)."
+      ]
+    },
+    {
+      "id": "ch5-7-3",
+      "chapter": "ch5",
+      "code": "5.7.3",
+      "title": "Ứng dụng Semaphores (Loại trừ & Ép thứ tự)",
+      "youtubeId": "wg9zBo8jiik",
+      "duration": "12:52",
+      "durationSec": 772,
+      "slideRef": "W06-2 tr.24–27",
+      "bigPicture": "Ba khuôn vàng dùng Semaphore: loại trừ tương hỗ (`S = 1`), ép thứ tự chạy (`synch = 0`), và đảm bảo điều kiện tài nguyên.",
+      "keyPoints": [
+        "**Ứng dụng 1 — Loại trừ tương hỗ:** Khởi tạo `S = 1`, đặt CS giữa `wait(S)` và `signal(S)`.",
+        "**Ứng dụng 2 — Ép thứ tự `S1` chạy trước `S2`:** Khởi tạo **`synch = 0`**. P1: `S1; signal(synch);` | P2: `wait(synch); S2;`.",
+        "**Ứng dụng 3 — Đảm bảo điều kiện (VD `sells <= products`):** (1) Xác định tài nguyên → (2) Số semaphore → (3) Đặt `wait`/`signal` → (4) Khởi tạo theo trạng thái đầu (`sem = 0`)."
+      ],
+      "formulas": [],
+      "traps": [
+        "Dạng tự luận ép 2 luồng in `12345678` (`CK-2324-2`): mỗi mũi tên ràng buộc thứ tự dùng **1 semaphore khởi tạo = 0**, cuối đoạn trước `signal(s)`, đầu đoạn sau `wait(s)`."
+      ]
+    },
+    {
+      "id": "ch5-7-4",
+      "chapter": "ch5",
+      "code": "5.7.4",
+      "title": "Lưu ý & Lỗi Deadlock khi sử dụng Semaphore",
+      "youtubeId": "F2p4lnG5EeM",
+      "duration": "8:25",
+      "durationSec": 505,
+      "slideRef": "W06-2 tr.30–32",
+      "bigPicture": "Đặt sai thứ tự `wait()` hoặc khởi tạo sai giá trị rất dễ làm chương trình mất loại trừ tương hỗ hoặc chết cứng (deadlock).",
+      "keyPoints": [
+        "**Ví dụ kinh điển (`tr.30`):** Với `S = 1, Q = 1`, nếu `P0` gọi `wait(S); wait(Q);` còn `P1` gọi `wait(Q); wait(S);` → khi đan xen sẽ xảy ra **deadlock**.",
+        "**Nguyên tắc nhớ (`CK-2324-1` c.25B):** Thứ tự gọi `wait()`/`signal()` và giá trị khởi tạo ảnh hưởng trực tiếp đến **tính đúng đắn** và **hiệu suất** chương trình."
+      ],
+      "formulas": [],
+      "traps": []
+    },
+    {
+      "id": "ch5-8",
+      "chapter": "ch5",
+      "code": "5.8",
+      "title": "Monitor & Biến điều kiện (Condition Variable)",
+      "youtubeId": "h4i9_TjJyYI",
+      "duration": "8:17",
+      "durationSec": 497,
+      "slideRef": "W06-2 tr.33–39",
+      "bigPicture": "Kiểu dữ liệu trừu tượng bậc cao tự động bảo đảm loại trừ tương hỗ, dùng `condition variable` để tiến trình chờ bên trong monitor.",
+      "keyPoints": [
+        "**Monitor**: kiểu dữ liệu trừu tượng (`abstract data type`) gồm 3 phần: *biến nội bộ*, *các thủ tục* và *mã khởi tạo*. Biến nội bộ **chỉ** truy cập được qua thủ tục bên trong; tại 1 thời điểm **chỉ 1 tiến trình** hoạt động trong monitor.",
+        "**Biến điều kiện (`condition variable`)**: khai báo bên trong monitor giúp tiến trình đợi \"trong monitor\"; chỉ thao tác qua `x.wait()` và `x.signal()`.",
+        "**Khác biệt chí mạng:** `x.signal()` đánh thức 1 tiến trình đang đợi trên `x`; nếu **không có ai đợi** thì **`x.signal()` không có tác dụng** (khác `signal(S)` của Semaphore vốn luôn tăng `S`).",
+        "**Ba hàng đợi:** `entry queue` (chờ vào monitor), `condition queue x` (chờ trên `x.wait()`), `urgent queue` (tiến trình vừa gọi `x.signal()` bị tạm block vào đây để giữ loại trừ tương hỗ).",
+        "`[Bổ trợ giáo trình — đề cũ CK-2223-2 c.6]`: **Critical Region** (`region v when B do S;`) đảm bảo trong khi `S` đang chạy không có tiến trình nào khác truy xuất biến chia sẻ `v`."
+      ],
+      "formulas": [],
+      "traps": [
+        "**Bẫy lặp lại ở `CK-2324-1` c.7 & `CK-2425-1` c.14:** Biến điều kiện **KHÔNG thể truy cập từ bên ngoài monitor**!"
+      ]
+    },
+    {
+      "id": "ch5-9-0",
+      "chapter": "ch5",
+      "code": "5.9.0",
+      "title": "Giới thiệu Chương 5 — Phần 3 (3 bài toán kinh điển)",
+      "youtubeId": "MtgJyNmgycI",
+      "duration": "3:26",
+      "durationSec": 206,
+      "slideRef": "W06-2 tr.44",
+      "bigPicture": "Tổng quan 3 bài toán đồng bộ kinh điển thường xuất hiện trong các câu đọc mã và trắc nghiệm cuối kỳ.",
+      "keyPoints": [
+        "Ba bài toán: **Bounded-Buffer** (`5.9` LMS / `5.10` PDF), **Readers–Writers** (`5.10` LMS / `5.11` PDF), và **Dining-Philosopher** (`5.11` LMS / `5.12` PDF)."
+      ],
+      "formulas": [],
+      "traps": []
+    },
+    {
+      "id": "ch5-9-1",
+      "chapter": "ch5",
+      "code": "5.9.1",
+      "title": "Bài toán Bounded-Buffer (Bộ đệm hữu hạn)",
+      "youtubeId": "Yz4m4E2a5YU",
+      "duration": "11:57",
+      "durationSec": 717,
+      "slideRef": "W06-2 tr.44–50",
+      "bigPicture": "Dùng đúng 3 semaphore `empty = n`, `full = 0`, `mutex = 1` để giải quyết bài toán Producer–Consumer không busy waiting.",
+      "keyPoints": [
+        "**Ba yêu cầu (`tr.46`):** (1) Producer & Consumer không thao tác buffer cùng lúc; (2) Producer không thêm khi đầy; (3) Consumer không lấy khi rỗng.",
+        "**Khởi tạo:** `empty = n`, `full = 0`, `mutex = 1`.",
+        "**Producer:** `wait(empty); wait(mutex); /* add */ signal(mutex); signal(full);`",
+        "**Consumer:** `wait(full); wait(mutex); /* remove */ signal(mutex); signal(empty);`"
+      ],
+      "formulas": [],
+      "traps": [
+        "KHÔNG có yêu cầu 'luôn phải có ít nhất 1 Producer hoặc Consumer thao tác trên buffer tại mọi thời điểm' (`CK-2324-2` c.12)."
+      ]
+    },
+    {
+      "id": "ch5-9-2",
+      "chapter": "ch5",
+      "code": "5.9.2",
+      "title": "Các lỗi thường gặp trong bài toán Bounded-Buffer",
+      "youtubeId": "QZCLorO5HAQ",
+      "duration": "7:30",
+      "durationSec": 450,
+      "slideRef": "W06-2 tr.51–53",
+      "bigPicture": "Nhận diện ngay 3 lỗi kinh điển khi sinh viên tự viết lời giải Bounded-Buffer (hay ra câu đọc mã!).",
+      "keyPoints": [
+        "**Lỗi 1:** Dùng `while`/`if` kiểm tra `count` kết hợp `mutex` → vẫn gây **`busy waiting`**.",
+        "**Lỗi 2 (`CK-2324-1` c.16):** Chỉ dùng `empty` và `full`, **bỏ qua `mutex`** → bỏ qua vùng tranh chấp, **không đảm bảo loại trừ tương hỗ** (gây dữ liệu không nhất quán).",
+        "**Lỗi 3:** Đảo `wait(mutex)` lên trước `wait(empty)` hoặc `wait(full)` → có thể gây **deadlock** khi buffer đầy/rỗng mà vẫn ôm `mutex`."
+      ],
+      "formulas": [],
+      "traps": []
+    },
+    {
+      "id": "ch5-10-1",
+      "chapter": "ch5",
+      "code": "5.10.1",
+      "title": "Giới thiệu bài toán Readers – Writers",
+      "youtubeId": "EbH7F0RpMK8",
+      "duration": "9:22",
+      "durationSec": 562,
+      "slideRef": "W06-2 tr.54–57",
+      "bigPicture": "Nhiều người đọc được phép đọc cùng lúc, nhưng người ghi phải giữ quyền độc quyền — dẫn tới 2 biến thể ưu tiên.",
+      "keyPoints": [
+        "**Readers** (chỉ đọc) được truy cập CSDL đồng thời; **Writer** (đọc & ghi) phải loại trừ với mọi Writer khác và mọi Reader.",
+        "**Biến thể 1 (Ưu tiên Readers):** Không Reader nào phải đợi nếu đã có Reader đang đọc → **Writers có thể bị `starvation`**.",
+        "**Biến thể 2 (Ưu tiên Writers):** Có Writer đang đợi thì không Reader mới nào được vào → **Readers có thể bị `starvation`**."
+      ],
+      "formulas": [],
+      "traps": []
+    },
+    {
+      "id": "ch5-10-2",
+      "chapter": "ch5",
+      "code": "5.10.2",
+      "title": "Giải pháp cho bài toán Readers – Writers",
+      "youtubeId": "5kk_pA8esQA",
+      "duration": "10:22",
+      "durationSec": 622,
+      "slideRef": "W06-2 tr.58–60",
+      "bigPicture": "Phân vai rạch ròi 2 semaphore `rw_mutex` (hay `wrt`) và `mutex` — cùng 2 nhận xét cực hay ra trắc nghiệm!",
+      "keyPoints": [
+        "**`rw_mutex = 1`** *(đề cũ viết `wrt`)*: bảo vệ CSDL (đảm bảo loại trừ tương hỗ giữa các Writer, và giữa Writer với nhóm Reader).",
+        "**`mutex = 1`**: **CHỈ bảo vệ biến chia sẻ `read_count`** (`read_count++` và `read_count--` đều là vùng tranh chấp).",
+        "Reader đầu tiên (`read_count == 1`) gọi `wait(rw_mutex)`; Reader cuối cùng (`read_count == 0`) gọi `signal(rw_mutex)`.",
+        "**Hai nhận xét vàng (`tr.60`):** (1) Khi 1 Writer đang trong CS và có $n$ Readers chờ thì **1 Reader** ở hàng đợi `rw_mutex` và **$n-1$ Readers** ở hàng đợi `mutex`; (2) Khi Writer gọi `signal(rw_mutex)`, hệ thống có thể đánh thức **một Reader hoặc một Writer đang đợi**."
+      ],
+      "formulas": [],
+      "traps": [
+        "`mutex` KHÔNG dùng để loại trừ giữa các Writer (`CK-2324-2` c.8D là SAI — đó là việc của `rw_mutex`!).",
+        "Đề rất hay đảo ngược `1 Reader ở rw_mutex` với `n-1 Reader ở mutex`."
+      ]
+    },
+    {
+      "id": "ch5-11",
+      "chapter": "ch5",
+      "code": "5.11",
+      "title": "Bài toán Dining-Philosopher (Các triết gia ăn tối)",
+      "youtubeId": "dS8xwmgW4z0",
+      "duration": "11:11",
+      "durationSec": 671,
+      "slideRef": "W06-2 tr.61–70",
+      "bigPicture": "5 triết gia, 5 chiếc đũa — nắm chắc 3 cách tránh deadlock bằng semaphore, cách dùng Monitor, và sự thật 'vẫn có thể starvation'.",
+      "keyPoints": [
+        "**Lời giải cơ bản (`chopstick[5] = {1..1}`):** ai cũng `wait(chopstick[i]); wait(chopstick[(i+1)%5]);` → **có thể gây deadlock** nếu cả 5 cùng cầm đũa trái (`CK-2223-1` c.6, `CK-2425-1` c.12).",
+        "**Ba cách tránh deadlock bằng semaphore (`tr.67`):** (1) Tối đa **4 triết gia** ngồi vào bàn; (2) Chỉ cầm khi **cả 2 chiếc đũa đều sẵn sàng** (trong CS); (3) **Bất đối xứng (`asymmetric`)**: vị trí lẻ cầm trái→phải, vị trí chẵn cầm phải→trái.",
+        "**Giải pháp Monitor (`tr.68–70`):** `state[5] ∈ {THINKING, HUNGRY, EATING}`, `condition self[5]`, `pickup(i)`, `putdown(i)`, `test(i)`."
+      ],
+      "formulas": [],
+      "traps": [
+        "**Bẫy kinh điển (`CK-2324-1` c.24):** Cả 3 cách semaphore cải tiến lẫn Monitor đều **tránh được deadlock**, nhưng **VẪN CÓ THỂ xảy ra `starvation`**!"
+      ]
+    },
+    {
+      "id": "ch5-12",
+      "chapter": "ch5",
+      "code": "5.12",
+      "title": "Tổng kết Chương 5 — Phần 3",
+      "youtubeId": "dJmjQUmBBSg",
+      "duration": "1:23",
+      "durationSec": 83,
+      "slideRef": "W06-2 tr.44–70",
+      "bigPicture": "Hệ thống lại nhanh vai trò của từng semaphore trong 3 bài toán kinh điển để đọc code đề thi không bị nhầm.",
+      "keyPoints": [
+        "**Bounded-Buffer:** `empty = n`, `full = 0`, `mutex = 1` (đặt `wait(empty/full)` TRƯỚC `wait(mutex)`).",
+        "**Readers–Writers:** `rw_mutex = 1` (CSDL), `mutex = 1` (`read_count`), `read_count = 0`.",
+        "**Dining-Philosopher:** `chopstick[5] = {1..1}` (tránh deadlock không tự động tránh starvation)."
+      ],
+      "formulas": [],
+      "traps": []
+    },
+    {
+      "id": "ch5-A",
+      "chapter": "ch5",
+      "code": "5.A",
+      "title": "Liveness (Deadlock, Starvation & Priority Inversion)",
+      "youtubeId": "fb1x4Xh8uPQ",
+      "duration": "5:09",
+      "durationSec": 309,
+      "slideRef": "W06-2 tr.41–43",
+      "bigPicture": "Video ngắn nhưng hay ra câu điền từ tiếng Anh (1 từ) nhất Chương 5: định nghĩa `liveness` và 3 thất bại về liveness.",
+      "keyPoints": [
+        "**`Liveness`** *(từng ra điền khuyết `CK-2425-1` TL c.2a!)*: **tập các đặc điểm mà hệ thống phải thỏa mãn để đảm bảo tiến trình thực sự chạy**.",
+        "**Tắc nghẽn (`deadlock`)**: 2 hay nhiều tiến trình chờ vô hạn sự kiện mà chỉ chính các tiến trình đang chờ đó tạo ra được.",
+        "**Đói tài nguyên (`starvation`)**: tiến trình không bao giờ thoát khỏi hàng đợi (VD hàng đợi semaphore).",
+        "**Nghịch đảo ưu tiên (`priority inversion`)**: tiến trình ưu tiên thấp giữ khóa mà tiến trình ưu tiên cao cần → khắc phục bằng **giao thức kế thừa ưu tiên (`priority inheritance protocol`)**."
+      ],
+      "formulas": [],
+      "traps": [
+        "Phân biệt cặp giải pháp: `priority inversion` → **`priority inheritance protocol`**; `starvation` trong định thời ưu tiên → **`aging`**."
+      ]
+    },
+    {
+      "id": "ch6-1",
+      "chapter": "ch6",
+      "code": "6.1",
+      "title": "Vấn đề Deadlock & 4 điều kiện cần",
+      "youtubeId": "2nPEl57UVRg",
+      "duration": "11:54",
+      "durationSec": 714,
+      "slideRef": "W08 tr.4–12",
+      "bigPicture": "Hiểu bản chất deadlock khác starvation thế nào, và thuộc lòng chính xác định nghĩa cả 4 điều kiện cần.",
+      "keyPoints": [
+        "**Tắc nghẽn (`deadlock`)**: tiến trình đang đợi một sự kiện **sẽ không bao giờ xảy ra**. Khác **trì hoãn vô hạn (`starvation`)**: bị trì hoãn lâu lặp lại trong khi hệ thống vẫn phục vụ tiến trình khác.",
+        "**Bốn điều kiện cần (phải CÙNG thỏa mãn đồng thời — `tr.11–12`):**",
+        "1. **Loại trừ tương hỗ (`mutual exclusion`)**: ít nhất 1 tài nguyên ở chế độ không chia sẻ (`nonsharable`, VD máy in).",
+        "2. **Giữ và chờ (`hold and wait`)**: đang giữ ít nhất 1 tài nguyên và đợi thêm tài nguyên do tiến trình khác giữ.",
+        "3. **Không trưng dụng (`no preemption`)**: tài nguyên không thể bị thu hồi cưỡng bức, chỉ được trả tự nguyện.",
+        "4. **Chu trình đợi (`circular wait`)**: $P_0$ đợi $P_1$, ..., $P_n$ đợi $P_0$."
+      ],
+      "formulas": [],
+      "traps": [
+        "Đề hay tráo định nghĩa giữa 3 điều kiện đầu (`CK-2324-1` c.1), hoặc bỏ thiếu 1 điều kiện (`CK-2223-2` c.5).",
+        "'Yêu cầu tài nguyên theo thứ tự tăng dần' là **biện pháp NGĂN** chu trình đợi, KHÔNG phải điều kiện cần gây deadlock (`CK-2324-2` c.4D)!"
+      ]
+    },
+    {
+      "id": "ch6-2",
+      "chapter": "ch6",
+      "code": "6.2",
+      "title": "Mô hình hóa hệ thống & Đồ thị cấp phát tài nguyên (RAG)",
+      "youtubeId": "2pB-0d9rJBo",
+      "duration": "13:52",
+      "durationSec": 832,
+      "slideRef": "W08 tr.13–24",
+      "bigPicture": "Vẽ và đọc đồ thị RAG chuẩn xác — quy tắc chu trình của RAG là câu trắc nghiệm xuất hiện ở gần như mọi đề cuối kỳ.",
+      "keyPoints": [
+        "**Chu kỳ dùng tài nguyên (`tr.14`):** `Request` (yêu cầu) → `Use` (sử dụng) → `Release` (hoàn trả).",
+        "**Đồ thị RAG (`Resource-Allocation Graph`)**: **đồ thị có hướng**, gồm đúng **2 loại đỉnh**: tập tiến trình $P$ (hình tròn) và tập loại tài nguyên $R$ (hình chữ nhật, số chấm = số thực thể).",
+        "**Hai loại cạnh:** **Cạnh yêu cầu (`request edge`)** $P_i \\to R_j$; **Cạnh cấp phát (`assignment edge`)** $R_j \\to P_i$.",
+        "**Quy tắc vàng (`tr.23`):** Không chu trình $\\implies$ **chắc chắn KHÔNG deadlock**; Có chu trình + mỗi loại **1 thực thể** $\\implies$ **chắc chắn CÓ deadlock**; Có chu trình + **nhiều thực thể** $\\implies$ **CÓ THỂ** có deadlock."
+      ],
+      "formulas": [],
+      "traps": [
+        "Phát biểu *'RAG có chu trình thì có deadlock'* là **SAI** vì thiếu điều kiện *'mỗi loại tài nguyên chỉ có 1 thực thể'* (`CK-2425-1` c.9, `CK-2223-1` c.4)!",
+        "Chiều cạnh yêu cầu là $P_i \\to R_j$ (KHÔNG phải $R_j \\to P_i$, bẫy `CK-2324-1` c.18C).",
+        "**Mẹo xét câu 3 hệ thống `(1),(2),(3)`:** luôn tìm tiến trình không xin thêm hoặc chỉ xin tài nguyên còn rảnh để nó chạy xong trả tài nguyên trước; chỉ deadlock nếu phần còn lại khóa chặt toàn bộ thực thể trong chu trình."
+      ]
+    },
+    {
+      "id": "ch6-3",
+      "chapter": "ch6",
+      "code": "6.3",
+      "title": "Các phương pháp giải quyết & Ngăn Deadlock (Prevention)",
+      "youtubeId": "5uFowIICQQ8",
+      "duration": "8:33",
+      "durationSec": 513,
+      "slideRef": "W08 tr.25–31",
+      "bigPicture": "Nắm 4 hướng xử lý deadlock và cách phá từng điều kiện trong 4 điều kiện cần (Ngăn deadlock).",
+      "keyPoints": [
+        "**4 phương pháp (`tr.26`):** Ngăn (`prevention`), Tránh (`avoidance`), Phát hiện & phục hồi (`detection & recovery`), Bỏ qua (`ignore`).",
+        "**Ngăn deadlock (`prevention`)**: không cho phép xảy ra **ít nhất 1** trong 4 điều kiện cần:",
+        "• Phá `hold and wait`: xin toàn bộ 1 lần trước khi chạy, HOẶC chỉ xin mới khi không giữ gì → hiệu suất dùng tài nguyên **thấp**, dễ `starvation`.",
+        "• Phá `no preemption`: thu hồi tài nguyên đang giữ khi xin thêm không có → chỉ dễ với tài nguyên lưu/khôi phục được (CPU, bộ nhớ).",
+        "• Phá `circular wait` *(phổ biến nhất)*: gán thứ tự $F: R \\to \\mathbb{N}$, chỉ được xin theo **thứ tự tăng dần** của $F$."
+      ],
+      "formulas": [],
+      "traps": [
+        "**Ngăn deadlock** KHÔNG kiểm tra trạng thái an toàn và KHÔNG tối đa hóa hiệu suất dùng tài nguyên (`CK-2223-1` c.22, `CK-2324-2` TL c.1b)."
+      ]
+    },
+    {
+      "id": "ch6-4",
+      "chapter": "ch6",
+      "code": "6.4",
+      "title": "Tránh Deadlock (Avoidance) & Trạng thái an toàn",
+      "youtubeId": "eNGMEPqeJlo",
+      "duration": "10:09",
+      "durationSec": 609,
+      "slideRef": "W08 tr.32–40",
+      "bigPicture": "Thay vì cấm cứng như Prevention, Avoidance yêu cầu khai báo nhu cầu tối đa (`Max`) và luôn giữ hệ thống ở trạng thái `safe`.",
+      "keyPoints": [
+        "**Trạng thái cấp phát tài nguyên** xác định bởi **3 yếu tố:** `Available`, `Allocation`, và **`Max`** (nhu cầu **tối đa** — KHÔNG phải tối thiểu!).",
+        "**Trạng thái an toàn (`safe state`)**: tồn tại ít nhất 1 **chuỗi an toàn (`safe sequence`)** để mọi tiến trình hoàn thành được.",
+        "**Quan hệ `safe`/`unsafe` và `deadlock` (`tr.37`):** `safe` $\\implies$ KHÔNG deadlock; `unsafe` $\\implies$ **CÓ THỂ** dẫn đến deadlock (KHÔNG đồng nghĩa đã deadlock!). Mục tiêu Avoidance: không đi vào `unsafe`.",
+        "**Hai giải thuật Avoidance:** 1 thực thể/loại → **RAG có `claim edge` nét đứt** ($P_i \\dashrightarrow R_j$, không sinh chu trình); nhiều thực thể/loại → **Giải thuật Banker**."
+      ],
+      "formulas": [],
+      "traps": [
+        "**Bẫy Đúng/Sai kinh điển (`CK-2425-1` TL c.1b):** *'Nếu hệ thống ở trạng thái không an toàn thì có deadlock xảy ra'* là **SAI** (chỉ là *có thể* xảy ra)!"
+      ]
+    },
+    {
+      "id": "ch6-5",
+      "chapter": "ch6",
+      "code": "6.5",
+      "title": "Giải thuật Banker — Kiểm tra an toàn (Safety Algorithm)",
+      "youtubeId": "FgG9Oks-AGw",
+      "duration": "12:41",
+      "durationSec": 761,
+      "slideRef": "W08 tr.41–44",
+      "bigPicture": "Dạng bài tập ăn điểm chắc nhất Chương 6: tính `Need = Max - Allocation` rồi chạy vòng lặp cập nhật `Work` tìm chuỗi an toàn.",
+      "keyPoints": [
+        "Bước 0: Tính bảng `Need[i, j] = Max[i, j] - Allocation[i, j]`.",
+        "Bước 1: Khởi tạo `Work = Available` và tất cả `Finish[i] = false`.",
+        "Bước 2–3: Tìm $P_i$ có `Finish[i] == false` và `Need[i] <= Work` (so từng cột!) → giả sử $P_i$ xong: `Work = Work + Allocation[i]`, `Finish[i] = true`.",
+        "Bước 4: Tất cả `Finish[i] == true` $\\implies$ hệ thống **safe** và thứ tự chọn là một **chuỗi an toàn**."
+      ],
+      "formulas": [
+        "$\\text{Need}[i, j] = \\text{Max}[i, j] - \\text{Allocation}[i, j]$",
+        "$\\text{Work} \\leftarrow \\text{Work} + \\text{Allocation}_i$"
+      ],
+      "traps": [
+        "Một hệ thống có thể có **nhiều chuỗi an toàn** khác nhau; khi làm trắc nghiệm hỏi *'KHÔNG phải chuỗi an toàn'*, hãy thử kiểm từng tiến trình ngay từ đầu chuỗi!"
+      ]
+    },
+    {
+      "id": "ch6-6",
+      "chapter": "ch6",
+      "code": "6.6",
+      "title": "Giải thuật yêu cầu tài nguyên (Resource-Request)",
+      "youtubeId": "u1qZVDy0mKw",
+      "duration": "7:56",
+      "durationSec": 476,
+      "slideRef": "W08 tr.45–49",
+      "bigPicture": "Xét xem hệ thống có nên đáp ứng ngay một yêu cầu $\\text{Request}_i$ của tiến trình $P_i$ hay bắt $P_i$ chờ.",
+      "keyPoints": [
+        "Bước 1: Kiểm $\\text{Request}_i \\le \\text{Need}_i$ (sai → lỗi vượt `Max`).",
+        "Bước 2: Kiểm $\\text{Request}_i \\le \\text{Available}$ (sai → $P_i$ phải chờ).",
+        "Bước 3 (Giả định cấp phát): `Available -= Req_i`, `Allocation_i += Req_i`, `Need_i -= Req_i`.",
+        "Bước 4: Chạy **Safety Algorithm** trên trạng thái mới → **Safe** thì cấp phát thật; **Unsafe** thì bắt $P_i$ đợi và **phục hồi trạng thái cũ**."
+      ],
+      "formulas": [
+        "$\\text{Request}_i \\le \\text{Need}_i$ và $\\text{Request}_i \\le \\text{Available}$",
+        "$\\text{Available}' = \\text{Available} - \\text{Req}_i$; $\\text{Alloc}_i' = \\text{Alloc}_i + \\text{Req}_i$; $\\text{Need}_i' = \\text{Need}_i - \\text{Req}_i$"
+      ],
+      "traps": [
+        "Đừng bao giờ quên kiểm **cả 2 điều kiện đầu** (`<= Need` và `<= Available`) trước khi trừ giả định!",
+        "Lỗi in slide `W08 tr.47 & 49`: tr.47 chữ ghi `Need 1 = (1,1,2)` khác bảng `(1,2,2)`; tr.49 bảng giữ nhầm `Allocation[P1]=(3,0,2)` từ ví dụ trước."
+      ]
+    },
+    {
+      "id": "ch6-7",
+      "chapter": "ch6",
+      "code": "6.7",
+      "title": "Phát hiện Deadlock (Wait-for & O(m·n²))",
+      "youtubeId": "m7k6bOutsrQ",
+      "duration": "14:48",
+      "durationSec": 888,
+      "slideRef": "W08 tr.50–58",
+      "bigPicture": "Phân biệt 2 giải thuật phát hiện deadlock (1 thực thể vs nhiều thực thể) cùng 2 độ phức tạp cực hay bị gài bẫy.",
+      "keyPoints": [
+        "**1 thực thể / loại — Đồ thị chờ đợi (`wait-for graph` · `tr.52–53`):** tạo **từ RAG** bằng cách bỏ đỉnh tài nguyên; các đỉnh là **tiến trình**; cạnh $P_i \\to P_j$ nghĩa là $P_i$ đợi tài nguyên $P_j$ giữ. Có chu trình $\\iff$ deadlock. Độ phức tạp: **$O(n^2)$** ($n$ = số tiến trình).",
+        "**Nhiều thực thể / loại (`tr.54–58`):** dùng `Available`, `Allocation`, và ma trận **`Request`** (thay cho `Need`). Khởi tạo `Finish[i] = true` ngay nếu `Allocation_i == 0`. Khi kết thúc, các $P_i$ còn `Finish[i] == false` là các tiến trình bị deadlocked. Độ phức tạp: **$O(m \\cdot n^2)$** (**$m$ = số loại tài nguyên, $n$ = số tiến trình**)."
+      ],
+      "formulas": [
+        "Wait-for graph (1 thực thể): $O(n^2)$ ($n$ = số tiến trình)",
+        "Phát hiện nhiều thực thể: $O(m \\cdot n^2)$ ($m$ = số loại tài nguyên, $n$ = số tiến trình)"
+      ],
+      "traps": [
+        "Đề `CK-2324-1` c.23B gài sai wait-for thành $O(n^3)$; đề `CK-2223-1` c.20C gài sai 'đỉnh là loại tài nguyên'.",
+        "Đề `CK-2425-1` c.18 tráo vai trò $m$ và $n$ trong $O(m \\cdot n^2)$! Nhớ: **$n$ luôn là số tiến trình** (bình phương)."
+      ]
+    },
+    {
+      "id": "ch6-8",
+      "chapter": "ch6",
+      "code": "6.8",
+      "title": "Phục hồi Deadlock (Recovery)",
+      "youtubeId": "kjS_oNUr-mE",
+      "duration": "6:40",
+      "durationSec": 400,
+      "slideRef": "W08 tr.59–62",
+      "bigPicture": "Khi đã phát hiện deadlock, hệ thống tự bẻ gãy chu trình bằng chấm dứt tiến trình hoặc thu hồi tài nguyên.",
+      "keyPoints": [
+        "**Cách 1 — Chấm dứt tiến trình (`process termination`):** chấm dứt toàn bộ (tốn kém) hoặc hiệu quả hơn là **chấm dứt lần lượt từng tiến trình** đến khi hết deadlock (`CK-2324-1` c.19). Tiêu chí chọn: độ ưu tiên, thời gian đã chạy/còn lại, tài nguyên đã dùng/cần thêm, số tiến trình cần hủy, loại tiến trình (`interactive`/`batch`).",
+        "**Cách 2 — Thu hồi tài nguyên (`resource preemption`):** giải quyết **3 vấn đề**: (1) **Chọn nạn nhân (`victim selection`)** tối thiểu hóa chi phí; (2) **Quay lui (`rollback`)** về trạng thái `safe` trước đó; (3) **Chống `starvation`** (không để 1 tiến trình mãi bị chọn làm nạn nhân)."
+      ],
+      "formulas": [],
+      "traps": [
+        "Lỗi in slide `W08 tr.61–62`: in nhầm 'Lấy tại tài nguyên' và chân trang 62 ghi nhầm 'Chấm dứt tiến trình bị deadlock' trên slide nói về thu hồi tài nguyên."
+      ]
+    },
+    {
+      "id": "ch7-1",
+      "chapter": "ch7",
+      "code": "7.1",
+      "title": "Khái niệm cơ sở về quản lý bộ nhớ",
+      "youtubeId": "6PiPe10l9E4",
+      "duration": "13:55",
+      "durationSec": 835,
+      "slideRef": "W09 tr.5–10",
+      "bigPicture": "Mục tiêu nạp nhiều tiến trình nhất vào RAM, 5 yêu cầu quản lý bộ nhớ, và cơ chế bảo vệ bằng thanh ghi `base`/`limit`.",
+      "keyPoints": [
+        "**Hàng đợi vào (`input queue`)**: các tiến trình nằm trên đĩa chờ nạp vào RAM.",
+        "**Mục tiêu quản lý bộ nhớ**: nạp càng nhiều tiến trình vào RAM càng tốt (**tăng mức độ đa chương**).",
+        "**Năm yêu cầu (`tr.10`):** (1) Cấp phát; (2) Tái định vị (`relocation`); (3) Bảo vệ; (4) Chia sẻ; (5) Kết gán địa chỉ luận lý vào địa chỉ thực.",
+        "**Thanh ghi `base` và `limit` (`tr.7`)**: giới hạn miền địa chỉ hợp lệ `[base, base + limit)` để bảo vệ bộ nhớ.",
+        "**Bố cục vùng nhớ tiến trình Linux 32-bit (`tr.8`):** `Text` → `Data` → `BSS` → `Heap` ← trống → `Stack` (3 GB user space) + 1 GB `OS Kernel Space`."
+      ],
+      "formulas": [],
+      "traps": []
+    },
+    {
+      "id": "ch7-2",
+      "chapter": "ch7",
+      "code": "7.2",
+      "title": "Các kiểu địa chỉ nhớ, Linker & Loader",
+      "youtubeId": "Cy_G0zSfJLU",
+      "duration": "14:04",
+      "durationSec": 844,
+      "slideRef": "W09 tr.11–16",
+      "bigPicture": "Phân biệt 4 tên gọi địa chỉ nhớ hay bị hỏi trắc nghiệm và vai trò của `linker` vs `loader`.",
+      "keyPoints": [
+        "**Địa chỉ vật lý / thực (`physical address`) $\\equiv$ Địa chỉ tuyệt đối (`absolute address`)**: vị trí thực trong RAM.",
+        "**Địa chỉ luận lý / ảo (`logical / virtual address`)**: địa chỉ diễn tả trong chương trình / CPU sinh ra.",
+        "**Địa chỉ tương đối / khả tái định vị (`relative / relocatable address`)**: một kiểu **địa chỉ luận lý** tính tương đối so với một vị trí xác định trong chương trình.",
+        "**`Linker`** ghép các `object module` thành **`load module`**; **`Loader`** nạp `load module` vào RAM."
+      ],
+      "formulas": [],
+      "traps": [
+        "`Địa chỉ luận lý` $\\equiv$ `địa chỉ ảo` (`CK-2324-1` c.6); `Địa chỉ tuyệt đối` $\\equiv$ `địa chỉ thực` (`CK-2223-2` c.2)."
+      ]
+    },
+    {
+      "id": "ch7-3",
+      "chapter": "ch7",
+      "code": "7.3",
+      "title": "Chuyển đổi địa chỉ, Dynamic Linking & Dynamic Loading",
+      "youtubeId": "tf3qIcjKfz8",
+      "duration": "11:38",
+      "durationSec": 698,
+      "slideRef": "W09 tr.17–27",
+      "bigPicture": "Nắm 3 thời điểm Address Binding và bảng so sánh Dynamic Linking vs Dynamic Loading (từng ra câu tự luận 1đ!).",
+      "keyPoints": [
+        "**3 thời điểm chuyển đổi địa chỉ (`Address Binding`):**",
+        "• **Biên dịch (`compile time`)**: cần **biết trước địa chỉ nạp** → sinh địa chỉ tuyệt đối; đổi địa chỉ nạp $\\implies$ **phải biên dịch lại** (`CK-2223-1` c.24, `CK-2324-1` c.9).",
+        "• **Nạp (`load time`)**: cộng thêm địa chỉ nền lúc nạp; đổi địa chỉ nền $\\implies$ **phải nạp lại (`reload`)**.",
+        "• **Thực thi (`execution time`)**: cần **hỗ trợ phần cứng** (`base`/`limit`, MMU) khi tiến trình có thể di chuyển lúc chạy.",
+        "**`Dynamic linking`** (`.DLL`/`.so`, qua **`stub`**, thực hiện **sau khi tạo xong `load module`**, **CẦN HĐH hỗ trợ**, ưu điểm `code sharing`) vs **`Dynamic loading`** (chỉ nạp **thủ tục** khi cần gọi lúc `run-time`, **KHÔNG cần hỗ trợ đặc biệt từ HĐH**, lập trình viên tự thiết kế)."
+      ],
+      "formulas": [],
+      "traps": [
+        "Đổi địa chỉ nạp: `compile time` → **biên dịch lại**; `load time` → **nạp lại (`reload`)**.",
+        "Phân biệt nhanh: nhắc tới `external module` / `stub` / cần HĐH → **Dynamic linking**; nhắc tới thủ tục chỉ nạp khi gọi → **Dynamic loading** (`CK-2324-1` c.12)."
+      ]
+    },
+    {
+      "id": "ch7-4",
+      "chapter": "ch7",
+      "code": "7.4",
+      "title": "Mô hình quản lý bộ nhớ: Phân mảnh, Phân vùng & Placement",
+      "youtubeId": "sg7O2-XXJ_k",
+      "duration": "13:24",
+      "durationSec": 804,
+      "slideRef": "W09 tr.28–39",
+      "bigPicture": "Hiểu phân mảnh nội/ngoại, vai trò `compaction`, phân vùng cố định vs động và 4 chiến lược chọn vùng nhớ trống.",
+      "keyPoints": [
+        "**Phân mảnh ngoại (`external`)**: tổng RAM trống đủ nhưng **không liên tục** → khắc phục bằng **kết khối (`compaction`)** hoặc `paging`.",
+        "**Phân mảnh nội (`internal`)**: vùng nhớ cấp **lớn hơn** nhu cầu, phần dư bỏ phí → gặp ở `fixed partitioning`, `paging`. **KHÔNG xử lý được bằng `compaction`!**",
+        "**Phân vùng cố định (`Fixed Partitioning`)**: số lượng partition **cố định**, kích thước **bằng nhau hoặc khác nhau**, cần `overlay` nếu tiến trình quá lớn, gây **phân mảnh nội**.",
+        "**Phân vùng động (`Dynamic Partitioning`)**: số lượng không cố định, cấp đúng dung lượng cần, gây **phân mảnh ngoại**.",
+        "**4 chiến lược Placement:** **`First-fit`** (đầu tiên từ **đầu bộ nhớ**), **`Next-fit`** (đầu tiên từ **vị trí con trỏ cuối cùng**), **`Best-fit`** (phù hợp **nhỏ nhất**), **`Worst-fit`** (phù hợp **lớn nhất**)."
+      ],
+      "formulas": [],
+      "traps": [
+        "**Bẫy con trỏ kinh điển ở đề UIT (`CK-2223-1` c.8, `CK-2324-1` c.22):** Đề cho nhiễu *'con trỏ đang ở vùng 3...'* rồi hỏi **First-fit** → vẫn phải quét từ **vùng 1**! Chỉ **Next-fit** mới xuất phát từ con trỏ.",
+        "`Compaction` chỉ trị **phân mảnh ngoại**, KHÔNG trị phân mảnh nội (`CK-2324-2` TL c.1c, `CK-2425-1` TL c.3)."
+      ]
+    },
+    {
+      "id": "ch7-5-1",
+      "chapter": "ch7",
+      "code": "7.5.1",
+      "title": "Cơ chế phân trang (Paging) — Phần 1/2",
+      "youtubeId": "aJkxtT2qQ2c",
+      "duration": "10:54",
+      "durationSec": 654,
+      "slideRef": "W09 tr.40–47",
+      "bigPicture": "Cấp phát không liên tục bằng cách chia RAM thành `frame` và bộ nhớ luận lý thành `page` bằng nhau; thuộc trọn bộ công thức tính bit & đổi địa chỉ.",
+      "keyPoints": [
+        "**Phân trang (`paging`)**: cấp phát **không liên tục** → không phân mảnh ngoại, nhưng **vẫn có phân mảnh nội** ở khung cuối (`tr.61`).",
+        "**`Frame`** (bộ nhớ vật lý) và **`Page`** (bộ nhớ luận lý) có **kích thước bằng nhau** ($S = 2^n$).",
+        "**Bảng phân trang (`page table`)**: tạo **riêng cho từng tiến trình** để ánh xạ `p → f`."
+      ],
+      "formulas": [
+        "Offset $d$: $n = \\log_2(S)$ bit | Page $p$: $m - n$ bit | Frame $f$: $k = \\log_2(\\text{số khung})$ bit",
+        "Số mục bảng trang $= 2^{m-n} = \\dfrac{\\text{Không gian ảo}}{S} = \\dfrac{\\text{Size bảng trang}}{\\text{Size 1 mục}}$",
+        "Địa chỉ vật lý $= k + n$ bit | Size bảng trang $= (\\text{số mục}) \\times (\\text{size 1 mục})$ | 1 mục có valid bit: $k + 1$ bit",
+        "Xuôi: $p = \\lfloor L/S \\rfloor,\\ d = L \\bmod S \\Rightarrow P = f \\cdot S + d$ | Ngược: $f = \\lfloor P/S \\rfloor,\\ d = P \\bmod S \\Rightarrow L = p \\cdot S + d$"
+      ],
+      "traps": [
+        "**Quy ước đề thi UIT (`CK-2223-1` c.3, `CK-2425-1` c.5):** Giữ nguyên số hiệu trang/khung đề cho để nhân trực tiếp `index × S + d` (KHÔNG trừ đi 1)."
+      ]
+    },
+    {
+      "id": "ch7-5-2",
+      "chapter": "ch7",
+      "code": "7.5.2",
+      "title": "Cơ chế phân trang (Phần 2/2): PTBR/PTLR, TLBs, EAT & Tổ chức",
+      "youtubeId": "q1BQByNI1ks",
+      "duration": "15:00",
+      "durationSec": 900,
+      "slideRef": "W09 tr.48–62",
+      "bigPicture": "Học cách tăng tốc tra bảng trang bằng cache phần cứng TLBs, công thức EAT, phân trang đa cấp và bảng trang nghịch đảo.",
+      "keyPoints": [
+        "**`PTBR`** (*Base*) trỏ **vị trí** bảng trang trong RAM; **`PTLR`** (*Length*) lưu **kích thước** bảng trang.",
+        "Không dùng TLB: mỗi lần truy cập dữ liệu tốn **2 lần truy cập RAM** (1 tra bảng trang + 1 đọc dữ liệu).",
+        "**`TLBs`** (*Translation Look-Aside Buffers*): bộ nhớ đệm (`cache`) phần cứng tốc độ cao lưu các cặp `(p, f)` gần đây để giảm số lần truy cập RAM xuống còn 1 khi hit.",
+        "**Phân trang đa cấp (`2-level paging`)**: phân trang chính bảng trang (VD 32-bit, trang 4 KB, 4 B/mục → $2^{20} \\times 4\\text{ B} = 4\\text{ MB}$/tiến trình). Tổng số trang ảo chỉ phụ thuộc số bit offset.",
+        "**Bảng trang nghịch đảo (`inverted page table`)**: dùng **1 bảng chung duy nhất cho tất cả tiến trình**, địa chỉ logic `<IDP, p, d>` → tìm vị trí `i` → vật lý `<i, d>`.",
+        "**Bảo vệ & Chia sẻ:** `protection bits`, `valid/invalid bit`; **chia sẻ trang (`shared pages`)** dùng chung khung mã chỉ đọc (`reentrant code`), giữ khung dữ liệu riêng."
+      ],
+      "formulas": [
+        "$\\text{EAT} = \\alpha(\\varepsilon + x) + (1 - \\alpha)(\\varepsilon + 2x) = (2 - \\alpha)x + \\varepsilon$"
+      ],
+      "traps": [
+        "Đừng đảo `PTBR` (vị trí) và `PTLR` (kích thước) (`CK-2223-1` c.1)!",
+        "`TLB miss` chỉ là hụt cache TLB (phải tra bảng trang trong RAM), khác hẳn `Page fault` ở Ch8 (trang chưa có trong RAM phải đọc đĩa).",
+        "Lỗi in hình `W09 tr.62`: cột Process 3 lặp nhãn `ed 2` hai lần thay vì `ed 3`."
+      ]
+    },
+    {
+      "id": "ch7-6",
+      "chapter": "ch7",
+      "code": "7.6",
+      "title": "Cơ chế hoán vị (Swapping) & Ôn tập Chương 7",
+      "youtubeId": "uYdLBZN6rzg",
+      "duration": "3:08",
+      "durationSec": 188,
+      "slideRef": "W09 tr.63–65",
+      "bigPicture": "Đưa tạm tiến trình ra bộ nhớ phụ (`swap out`) rồi nạp lại (`swap in`) để nhường RAM cho tiến trình khác.",
+      "keyPoints": [
+        "**Hoán vị (`swapping`)**: `swap out` tiến trình ra đĩa (`backing store`), sau đó `swap in` về RAM chạy tiếp.",
+        "**Chính sách `Round-robin`**: `swap out` tiến trình hết quantum, `swap in` tiến trình kế tiếp.",
+        "**Chính sách `Roll out, roll in`**: dùng trong định thời **độ ưu tiên (`priority-based`)** — `swap out` tiến trình ưu tiên thấp nhường chỗ cho tiến trình ưu tiên cao hơn."
+      ],
+      "formulas": [],
+      "traps": []
+    },
+    {
+      "id": "ch8-1",
+      "chapter": "ch8",
+      "code": "8.1",
+      "title": "Tổng quan về bộ nhớ ảo (Virtual Memory)",
+      "youtubeId": "a9Zmp3e0BvU",
+      "duration": "12:21",
+      "durationSec": 741,
+      "slideRef": "W10 tr.5–11",
+      "bigPicture": "Cho phép chạy tiến trình không cần nạp toàn bộ vào RAM — chạy được chương trình lớn hơn cả bộ nhớ vật lý!",
+      "keyPoints": [
+        "**Bộ nhớ ảo (`virtual memory`)** *(từng ra điền khuyết `CK-2324-2` TL c.2a)*: kỹ thuật cho phép xử lý tiến trình **không được nạp toàn bộ vào bộ nhớ vật lý**.",
+        "**Ba ưu điểm (`tr.8`):** (1) **Nhiều tiến trình** hơn trong RAM (tăng đa chương); (2) Chạy được tiến trình **lớn hơn bộ nhớ thực**; (3) Giảm nhẹ công việc lập trình viên.",
+        "**Không gian tráo đổi (`swap space`)**: `swap partition` (Linux) hoặc tệp `pagefile.sys` (Windows).",
+        "**Hai kỹ thuật cài đặt (`tr.10`):** **Demand Paging** và **Demand Segmentation** *(KHÔNG phải `simple paging`!)*. ",
+        "**Hai điều kiện cần (`tr.10`):** (1) **Phần cứng** hỗ trợ `paging` và/hoặc `segmentation`; (2) **HĐH** quản lý di chuyển trang/đoạn giữa bộ nhớ chính và bộ nhớ thứ cấp."
+      ],
+      "formulas": [],
+      "traps": [
+        "Cài bộ nhớ ảo **KHÔNG** yêu cầu kích thước tiến trình cố định biết trước và **KHÔNG** yêu cầu nhỏ hơn RAM (`CK-2223-1` c.9, `CK-2223-2` c.1)."
+      ]
+    },
+    {
+      "id": "ch8-2",
+      "chapter": "ch8",
+      "code": "8.2",
+      "title": "Cài đặt bộ nhớ ảo: Demand Paging & PFSR",
+      "youtubeId": "pVdtFsBKB24",
+      "duration": "13:43",
+      "durationSec": 823,
+      "slideRef": "W10 tr.12–20",
+      "bigPicture": "Thuộc lòng thứ tự 3 bước xử lý lỗi trang `PFSR` (và sơ đồ 6 bước) — câu cực hay ra trắc nghiệm!",
+      "keyPoints": [
+        "**Phân trang theo yêu cầu (`demand paging`)**: các trang của tiến trình **chỉ nạp vào RAM khi được yêu cầu**.",
+        "**Thứ tự 3 bước của `PFSR` (`tr.13` — `CK-2425-1` c.17):** (1) Chuyển tiến trình sang **`blocked`** → (2) Phát yêu cầu đọc đĩa nạp trang vào frame trống, trong lúc đợi I/O cấp CPU cho tiến trình khác → (3) I/O xong đĩa phát ngắt, PFSR cập nhật `page table` và chuyển tiến trình về **`ready`**.",
+        "**Sơ đồ 6 bước (`tr.14`):** `reference` (thấy invalid) → `trap` tới HĐH → tìm trên `backing store` → nạp vào `free frame` → cập nhật `page table` → `restart instruction`.",
+        "**Trang hy sinh (`victim page`)**: khi hết frame trống, chọn 1 trang ghi xuống đĩa rồi nạp trang mới vào frame đó."
+      ],
+      "formulas": [],
+      "traps": [
+        "`Demand paging` nạp **trang** (kỹ thuật bộ nhớ ảo của HĐH); `Dynamic loading` nạp **thủ tục** (lập trình viên cài đặt — `CK-2223-1` c.11)."
+      ]
+    },
+    {
+      "id": "ch8-3",
+      "chapter": "ch8",
+      "code": "8.3",
+      "title": "Các giải thuật thay trang (FIFO, Belady, OPT, LRU)",
+      "youtubeId": "UiLPxEu1Plg",
+      "duration": "15:00",
+      "durationSec": 900,
+      "slideRef": "W10 tr.21–33",
+      "bigPicture": "Chủ đề tự luận 1.5 điểm & 2–3 câu trắc nghiệm gần như chắc chắn có mặt: chạy tay thành thạo FIFO, OPT, LRU và thuộc Nghịch lý Belady.",
+      "keyPoints": [
+        "**Mục tiêu giải thuật thay trang:** đạt **số lượng lỗi trang (`page fault`) nhỏ nhất** *(phân biệt với `frame allocation` là chọn số khung trang cấp cho tiến trình — `CK-2324-1` c.10)*.",
+        "**FIFO**: thay trang **nạp vào sớm nhất** (chạm lại không đổi tuổi!). Dễ cài nhưng **bị Nghịch lý Belady**.",
+        "**Nghịch lý Belady (`tr.26–28`):** cấp **NHIỀU frame hơn** nhưng số lỗi trang lại **TĂNG** (VD chuỗi `1,2,3,4,1,2,5,1,2,3,4,5`: 3 frames → 9 lỗi, 4 frames → 10 lỗi).",
+        "**OPT (Optimal)**: thay trang **sẽ tham chiếu trễ nhất trong tương lai** (hoặc không dùng nữa; nhiều trang cùng không xuất hiện lại thì ưu tiên đẩy trang vào sớm hơn). Tối ưu nhất, không bị Belady, nhưng **không cài thực tế được**.",
+        "**LRU (Least Recently Used)**: thay trang **lâu nhất chưa dùng** (mốc tham chiếu gần nhất nhỏ nhất; chạm lại phải làm mới mốc!). Không bị Belady nhưng **CẦN hỗ trợ phần cứng** và **ít CPU hỗ trợ đủ**.",
+        "**Mốc tự kiểm slide (`tr.24–33`):** chuỗi `7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1` (3 frames trống): **FIFO = 15**, **OPT = 9**, **LRU = 12**."
+      ],
+      "formulas": [],
+      "traps": [
+        "Đề `CK-2425-1` c.3D sửa ngược Nghịch lý Belady thành *'số lỗi trang giảm'* (SAI!); c.13A gán *'cần hỗ trợ phần cứng'* cho FIFO thay vì LRU (SAI!).",
+        "Lưu ý hình `W10 tr.33` chỉ đánh chữ `F` tại lượt thay trang, bỏ qua 3 lượt nạp đầu; khi đi thi luôn tính cả lượt nạp vào khung trống!"
+      ]
+    },
+    {
+      "id": "ch8-4",
+      "chapter": "ch8",
+      "code": "8.4",
+      "title": "Vấn đề cấp phát Frames (Tĩnh & Động)",
+      "youtubeId": "6AgN-w2XLAY",
+      "duration": "6:27",
+      "durationSec": 387,
+      "slideRef": "W10 tr.34–37",
+      "bigPicture": "Đánh đổi giữa số frame cấp cho mỗi tiến trình với mức độ đa chương, và 2 chiến lược cấp phát tĩnh/động.",
+      "keyPoints": [
+        "**Đánh đổi:** cấp **ít frame** $\\implies$ nhiều `page fault`; cấp **nhiều frame** $\\implies$ **giảm mức độ đa chương**.",
+        "**Cấp phát tĩnh (`fixed-allocation`)**: số frame không đổi, định lúc nạp; gồm 3 cách: *bằng nhau (`equal`)*, *theo tỉ lệ (`proportional`)*, và *theo độ ưu tiên (`priority`)*.",
+        "**Cấp phát động (`variable-allocation`)**: số frame thay đổi lúc chạy — tỉ lệ `page fault` **cao** $\\implies$ **cấp thêm frame**; tỉ lệ thấp $\\implies$ giảm bớt frame."
+      ],
+      "formulas": [
+        "Cấp phát theo tỉ lệ: $a_i = \\dfrac{s_i}{S} \\times m$ (VD `W10 tr.37`: $m=64, s_1=10, s_2=127 \\Rightarrow a_1 \\approx 5, a_2 \\approx 59$)"
+      ],
+      "traps": [
+        "Bẫy `CK-2324-2` c.11D: khi tỉ lệ lỗi trang cao trong cấp phát động, HĐH **cấp thêm** frame (KHÔNG phải giảm bớt!)."
+      ]
+    },
+    {
+      "id": "ch8-5",
+      "chapter": "ch8",
+      "code": "8.5",
+      "title": "Vấn đề Thrashing, Locality & Giải pháp Working-Set",
+      "youtubeId": "GMC1AO1VtlM",
+      "duration": "9:40",
+      "durationSec": 580,
+      "slideRef": "W10 tr.38–47",
+      "bigPicture": "Hiểu hiện tượng máy 'đơ vì chỉ lo tráo trang', khái niệm cục bộ (`locality`) và điều kiện $D > m$ của Working-Set.",
+      "keyPoints": [
+        "**Trì trệ (`thrashing`)** *(từng ra điền khuyết `CK-2425-1` TL c.2b!)*: hiện tượng **các trang nhớ của tiến trình bị hoán chuyển vào/ra liên tục** do thiếu frame.",
+        "**Cục bộ (`locality`)**: **tập các trang nhớ được tham chiếu gần nhau** (`CK-2324-1` c.21).",
+        "**Giải pháp tập làm việc (`Working-Set Model`)**: dựa trên `locality` để **xác định tiến trình thực sự cần bao nhiêu khung trang**.",
+        "**Cửa sổ $\\Delta$:** quá nhỏ → không bao phủ đủ locality; quá lớn → bao phủ nhiều locality; $\\Delta = \\infty$ → toàn bộ trang đã dùng.",
+        "**Quy tắc chống Thrashing (`tr.46–47`):** $WS_i$ = tập trang phân biệt trong $\\Delta$ tham chiếu gần nhất; $WSS_i = |WS_i|$; $D = \\sum WSS_i$. Nếu **$D > m$** ($m$ = tổng frame hệ thống) $\\implies$ **tạm dừng 1 tiến trình**. Hiệu quả: **loại trừ `thrashing` mà vẫn đảm bảo đa chương**."
+      ],
+      "formulas": [
+        "Điều kiện Thrashing: $\\sum \\text{size of locality} > \\text{memory size}$",
+        "Working-Set: $D = \\sum WSS_i$; nếu $D > m \\implies$ tạm dừng tiến trình"
+      ],
+      "traps": [
+        "**Bẫy chiều dấu (`CK-2223-1` c.17A):** Tạm dừng tiến trình khi $D$ **LỚN HƠN** $m$ ($D > m$), KHÔNG phải nhỏ hơn!",
+        "Đề hay tráo định nghĩa giữa **`Locality`** (nhóm trang tham chiếu gần nhau) và **`Working set`** (tập trang trong $\\Delta$ lần tham chiếu gần nhất)."
+      ]
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 # Ôn tập Hệ điều hành — UIT
 
-Mở **[Tổng hợp kiến thức thi cuối kỳ (Ch5–Ch8 + nền tảng Ch1–Ch4)](output/TONG_HOP_CUOI_KY_HDH.md)** để đọc trọn gói trên laptop và điện thoại, hoặc mở [mục lục học theo LMS](output/THU_TU_HOC_HDH.md) để tra từng bài chi tiết.
+> **Web App Ôn Thi Cuối Kỳ (Laptop & Điện thoại — PWA):** Mã nguồn tĩnh nằm tại [`docs/`](docs/index.html) (65 video bài giảng đồng bộ tóm tắt slide + 183 câu hỏi gồm 6 đề thật 2020–2025 đã lọc bỏ Ch9 và bộ bổ trợ Ch4–Ch8).
+> - Bật **GitHub Pages** tại `Settings → Pages → Branch: main / Folder: /docs` để mở trực tiếp tại https://onedev3112.github.io/UIT-IT007/ (hỗ trợ *Add to Home Screen* trên điện thoại).
+> - Hoặc đọc bản Markdown trọn gói: **[Tổng hợp kiến thức thi cuối kỳ (Ch5–Ch8 + nền tảng Ch1–Ch4)](output/TONG_HOP_CUOI_KY_HDH.md)** · [Mục lục học theo LMS](output/THU_TU_HOC_HDH.md).
 
 - [Chương 1 — 1.1–1.4 và 1.2 mở rộng](output/chuong-1/README.md).
 - [Chương 2 — 2.1–2.5](output/chuong-2/README.md).

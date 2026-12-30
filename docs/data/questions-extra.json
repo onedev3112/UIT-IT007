@@ -1,0 +1,589 @@
+{
+  "questions": [
+    {
+      "id": "EX-C4-MCQ-01",
+      "chapter": "ch4",
+      "type": "mcq",
+      "origin": "Tự soạn (Ch4)",
+      "sourceRef": "W04 sl.12, 14, 16",
+      "prompt": "Bộ định thời nào quyết định việc đưa tiến trình ra khỏi (`swap out`) hoặc đưa trở lại (`swap in`) bộ nhớ chính trong quá trình thực thi?",
+      "options": [
+        "A. Long-term scheduler (định thời dài).",
+        "B. Medium-term scheduler (định thời vừa).",
+        "C. Short-term scheduler (định thời ngắn).",
+        "D. Dispatcher (bộ điều phối)."
+      ],
+      "answer": "B",
+      "explanation": "**Medium-term scheduler** phụ trách hoán vị (`swap out`/`swap in`) giữa RAM và đĩa (`W04 sl.14`). Long-term chấp nhận công việc vào hệ thống; Short-term chọn tiến trình trong ready queue; Dispatcher trao quyền CPU sau khi đã chọn."
+    },
+    {
+      "id": "EX-C4-MCQ-02",
+      "chapter": "ch4",
+      "type": "mcq",
+      "origin": "Tự soạn (Ch4)",
+      "sourceRef": "W04 sl.25",
+      "prompt": "Đặc điểm của chế độ quyết định **không trưng dụng (`non-preemptive`)** là gì?",
+      "options": [
+        "A. Khi ở trạng thái `running`, tiến trình thực thi cho đến khi kết thúc hoặc bị `blocked` do yêu cầu I/O.",
+        "B. Tiến trình đang ở trạng thái `running` luôn có thể bị ngắt nửa chừng đưa về `ready` khi có tiến trình ưu tiên cao hơn đến.",
+        "C. Hệ điều hành lấy lại CPU sau mỗi `time quantum` cố định.",
+        "D. Chỉ áp dụng cho hệ thống đa bộ xử lý bất đối xứng."
+      ],
+      "answer": "A",
+      "explanation": "Trong chế độ **không trưng dụng** (`W04 sl.25`), tiến trình giữ CPU đến khi tự kết thúc hoặc tự chuyển sang `blocked`/chờ I/O. B và C là đặc điểm của chế độ trưng dụng (`preemptive`)."
+    },
+    {
+      "id": "EX-C4-MCQ-03",
+      "chapter": "ch4",
+      "type": "mcq",
+      "origin": "Tự soạn (Ch4)",
+      "sourceRef": "W04 sl.20–22",
+      "prompt": "Trong các tiêu chuẩn định thời CPU, tiêu chuẩn nào sau đây thuộc nhóm hướng hệ thống (`system-oriented`) và đo **số tiến trình hoàn tất trong một đơn vị thời gian**?",
+      "options": [
+        "A. Turnaround time.",
+        "B. Response time.",
+        "C. Throughput.",
+        "D. CPU utilization."
+      ],
+      "answer": "C",
+      "explanation": "**Throughput (thông lượng)** đo số tiến trình hoàn tất trên một đơn vị thời gian (`W04 sl.22`). CPU utilization đo mức độ CPU được giữ bận; Turnaround và Response time thuộc nhóm hướng người dùng (`user-oriented`)."
+    },
+    {
+      "id": "EX-C4-MCQ-04",
+      "chapter": "ch4",
+      "type": "mcq",
+      "origin": "Tự soạn (Ch4)",
+      "sourceRef": "W04 sl.40",
+      "prompt": "Điểm khác biệt cốt lõi giữa **SRTF** và **SJF không trưng dụng** là gì?",
+      "options": [
+        "A. SRTF luôn chọn tiến trình có thời điểm đến sớm nhất.",
+        "B. SRTF so sánh thời gian CPU **còn lại (`remaining time`)** và có thể trưng dụng CPU khi có tiến trình ngắn hơn trở nên sẵn sàng.",
+        "C. SRTF dùng hàng đợi FIFO theo lát thời gian `quantum`.",
+        "D. SRTF không bao giờ gây ra tình trạng đói tài nguyên (`starvation`)."
+      ],
+      "answer": "B",
+      "explanation": "**SRTF** là biến thể trưng dụng của SJF (`W04 sl.40`): luôn chọn tiến trình có `remaining time` nhỏ nhất trong tập đã đến và sẵn sàng, có thể đoạt CPU của tiến trình đang chạy. Cả SJF và SRTF đều có thể gây `starvation` cho tiến trình dài."
+    },
+    {
+      "id": "EX-C4-MCQ-05",
+      "chapter": "ch4",
+      "type": "mcq",
+      "origin": "Tự soạn (Ch4)",
+      "sourceRef": "W04 sl.51",
+      "prompt": "Kỹ thuật nào được sử dụng để khắc phục tình trạng đói tài nguyên (`starvation`) trong định thời theo độ ưu tiên (**Priority Scheduling**)?",
+      "options": [
+        "A. Aging (làm mới / tăng dần độ ưu tiên theo thời gian chờ).",
+        "B. Compaction (kết khối).",
+        "C. Priority inheritance protocol (giao thức kế thừa ưu tiên).",
+        "D. Processor affinity (liên kết bộ xử lý)."
+      ],
+      "answer": "A",
+      "explanation": "**Aging** tăng dần độ ưu tiên của tiến trình chờ lâu để chống `starvation` (`W04 sl.51`). Chú ý: `priority inheritance protocol` dùng để trị `priority inversion` (Ch5), không phải cơ chế chung trị starvation trong Priority Scheduling."
+    },
+    {
+      "id": "EX-C4-MCQ-06",
+      "chapter": "ch4",
+      "type": "mcq",
+      "origin": "Tự soạn (Ch4)",
+      "sourceRef": "W04 sl.54, 58, 62–63",
+      "prompt": "Chọn phát biểu **SAI** về giải thuật định thời **Round Robin (RR)**?",
+      "options": [
+        "A. Khi `quantum` rất lớn (lớn hơn mọi CPU burst), RR hoạt động giống FCFS.",
+        "B. Khi `quantum` quá nhỏ so với chi phí chuyển ngữ cảnh, OS overhead tăng cao.",
+        "C. Khi dùng hết 1 `quantum` mà chưa kết thúc, tiến trình được chuyển về trạng thái `waiting` (blocked).",
+        "D. Tiến trình có thể nhường CPU trước khi hết `quantum` nếu burst hoàn tất hoặc yêu cầu I/O."
+      ],
+      "answer": "C",
+      "explanation": "Khi hết `quantum` mà vẫn còn cần CPU, tiến trình bị trưng dụng và chuyển về cuối **`ready queue`** (trạng thái `ready`), KHÔNG phải `waiting` (`W04 sl.54`)."
+    },
+    {
+      "id": "EX-C4-MCQ-07",
+      "chapter": "ch4",
+      "type": "mcq",
+      "origin": "Tự soạn (Ch4)",
+      "sourceRef": "W05 sl.4",
+      "prompt": "Trong giải thuật **HRRN (`Highest Response Ratio Next`)**, nếu tiến trình $P_1$ đã đợi $w = 12$ và có burst dự kiến $s = 4$, còn $P_2$ đã đợi $w = 15$ và có burst dự kiến $s = 10$, tiến trình nào được chọn và tỉ số đáp ứng bằng bao nhiêu?",
+      "options": [
+        "A. Chọn $P_1$ với $RR = 4.0$.",
+        "B. Chọn $P_2$ với $RR = 2.5$.",
+        "C. Chọn $P_2$ với $RR = 1.5$.",
+        "D. Chọn $P_1$ với $RR = 3.0$."
+      ],
+      "answer": "A",
+      "explanation": "Công thức `W05 sl.4`: $RR = (w + s)/s = 1 + w/s$. Với $P_1$: $(12+4)/4 = 4.0$; với $P_2$: $(15+10)/10 = 2.5$. HRRN chọn tỉ số **lớn nhất** $\\implies$ chọn $P_1$ ($RR = 4.0$)."
+    },
+    {
+      "id": "EX-C4-MCQ-08",
+      "chapter": "ch4",
+      "type": "mcq",
+      "origin": "Tự soạn (Ch4)",
+      "sourceRef": "W05 sl.6–13",
+      "prompt": "Điểm khác biệt chính giữa **Multilevel Queue** và **Multilevel Feedback Queue (MLFQ)** là gì?",
+      "options": [
+        "A. Multilevel Queue chỉ dùng FCFS, còn MLFQ chỉ dùng Round Robin.",
+        "B. Multilevel Queue gán cố định tiến trình vào một hàng đợi, còn MLFQ cho phép tiến trình di chuyển giữa các hàng đợi dựa trên hành vi thực thi.",
+        "C. MLFQ chỉ có duy nhất một hàng đợi sẵn sàng.",
+        "D. Multilevel Queue không cần chính sách định thời giữa các hàng đợi."
+      ],
+      "answer": "B",
+      "explanation": "Theo `W05 sl.6–13`, dấu hiệu phân biệt trực tiếp là **Multilevel Queue** gán cố định tiến trình vào 1 hàng, còn **MLFQ** có cơ chế `feedback` cho phép tiến trình chuyển lên/xuống giữa các hàng."
+    },
+    {
+      "id": "EX-C4-MCQ-09",
+      "chapter": "ch4",
+      "type": "mcq",
+      "origin": "Tự soạn (Ch4)",
+      "sourceRef": "W05 sl.17",
+      "prompt": "Trong định thời tiểu trình (`thread scheduling`), phạm vi tranh chấp **PCS (`Process-Contention Scope`)** xảy ra ở đâu?",
+      "options": [
+        "A. Giữa tất cả các kernel thread trên toàn hệ thống để tranh CPU.",
+        "B. Giữa các user thread trong phạm vi cùng một tiến trình do thư viện luồng định thời.",
+        "C. Giữa các thiết bị I/O tranh chấp bus hệ thống.",
+        "D. Giữa các tiến trình trên nhiều bộ xử lý không đồng nhất."
+      ],
+      "answer": "B",
+      "explanation": "`PCS` (Process-Contention Scope) là phạm vi định thời các `user thread` trong cùng 1 tiến trình; còn `SCS` (System-Contention Scope) áp dụng cho các `kernel thread` trên toàn hệ thống (`W05 sl.17`)."
+    },
+    {
+      "id": "EX-C4-MCQ-10",
+      "chapter": "ch4",
+      "type": "mcq",
+      "origin": "Tự soạn (Ch4)",
+      "sourceRef": "W05 sl.21–28",
+      "prompt": "Trên hệ thống định thời theo cách tiếp cận **đa xử lý bất đối xứng (`asymmetric multiprocessing`)**, bộ xử lý chủ (`master server`) dễ gặp tình trạng nào làm giảm hiệu năng hệ thống?",
+      "options": [
+        "A. Nghẽn cổ chai (`bottleneck`).",
+        "B. Nghịch lý Belady (`Belady's anomaly`).",
+        "C. Phân mảnh ngoại (`external fragmentation`).",
+        "D. Trì trệ bộ nhớ (`thrashing`)."
+      ],
+      "answer": "A",
+      "explanation": "Trong đa xử lý bất đối xứng (`W05 sl.21`), mọi quyết định định thời/I/O tập trung vào một `master server` nên dễ gây **nghẽn cổ chai (`bottleneck`)**."
+    },
+    {
+      "id": "EX-C4-TF-01",
+      "chapter": "ch4",
+      "type": "tf",
+      "origin": "Tự soạn (Ch4)",
+      "sourceRef": "W05 sl.25–28",
+      "prompt": "Xác định phát biểu sau là ĐÚNG hay SAI:\n\n**Trong định thời đa bộ xử lý, cơ chế `hard affinity` luôn buộc một tiến trình chỉ được chạy trên duy nhất đúng 1 CPU cố định.**",
+      "answer": "Sai",
+      "explanation": "**SAI.** Theo `W05 sl.27–28`, `hard affinity` cho phép ràng buộc một **tập** CPU được phép chạy tiến trình — tập này có thể gồm **một hoặc nhiều CPU** (như cửa sổ Processor affinity trên Windows)."
+    },
+    {
+      "id": "EX-C4-TF-02",
+      "chapter": "ch4",
+      "type": "tf",
+      "origin": "Tự soạn (Ch4)",
+      "sourceRef": "W04 sl.60",
+      "prompt": "Xác định phát biểu sau là ĐÚNG hay SAI:\n\n**Trong giải thuật Round Robin, tăng kích thước `time quantum` lớn hơn luôn đảm bảo thời gian hoàn thành (`turnaround time`) trung bình nhỏ hơn.**",
+      "answer": "Sai",
+      "explanation": "**SAI.** `W04 sl.60` nhấn mạnh rằng `turnaround time` trung bình KHÔNG nhất thiết giảm khi tăng `quantum` (phụ thuộc vào độ dài các CPU burst cụ thể)."
+    },
+    {
+      "id": "EX-C5-TF-01",
+      "chapter": "ch5",
+      "type": "tf",
+      "origin": "Tự soạn (Ch5)",
+      "sourceRef": "W06-2 tr.38",
+      "prompt": "Xác định phát biểu sau là ĐÚNG hay SAI:\n\n**Trong Monitor, khi gọi `x.signal()` mà không có tiến trình nào đang đợi trên biến điều kiện `x`, giá trị trạng thái của `x` vẫn được tăng lên 1 để lần gọi `x.wait()` sau không bị block.**",
+      "answer": "Sai",
+      "explanation": "**SAI.** Trong Monitor (`W06-2 tr.38`), nếu không có tiến trình nào đang đợi trên `x` thì `x.signal()` **không có tác dụng gì** (khác hoàn toàn với `signal(S)` của Semaphore vốn luôn tăng `S` lên 1)."
+    },
+    {
+      "id": "EX-C5-TF-02",
+      "chapter": "ch5",
+      "type": "tf",
+      "origin": "Tự soạn (Ch5)",
+      "sourceRef": "W06-1 tr.30",
+      "prompt": "Xác định phát biểu sau là ĐÚNG hay SAI:\n\n**Giải pháp Cấm ngắt (`disable interrupts`) đảm bảo tính loại trừ tương hỗ trên cả hệ thống đơn bộ xử lý lẫn hệ thống đa bộ xử lý.**",
+      "answer": "Sai",
+      "explanation": "**SAI.** Trên hệ thống đa bộ xử lý (`W06-1 tr.30`), cấm ngắt chỉ có tác dụng tại CPU thực thi lệnh đó; các CPU khác vẫn có thể đồng thời truy cập dữ liệu chia sẻ."
+    },
+    {
+      "id": "EX-C6-TF-01",
+      "chapter": "ch6",
+      "type": "tf",
+      "origin": "Tự soạn (Ch6)",
+      "sourceRef": "W08 tr.23",
+      "prompt": "Xác định phát biểu sau là ĐÚNG hay SAI:\n\n**Nếu đồ thị cấp phát tài nguyên (RAG) không chứa chu trình nào thì chắc chắn không có deadlock xảy ra trong hệ thống, bất kể mỗi loại tài nguyên có một hay nhiều thực thể.**",
+      "answer": "Đúng",
+      "explanation": "**ĐÚNG.** Theo `W08 tr.23`, không có chu trình trong RAG là điều kiện đủ để kết luận chắc chắn **không có deadlock** (cả trường hợp 1 thực thể lẫn nhiều thực thể)."
+    },
+    {
+      "id": "EX-C6-TF-02",
+      "chapter": "ch6",
+      "type": "tf",
+      "origin": "Tự soạn (Ch6)",
+      "sourceRef": "W08 tr.35, 42",
+      "prompt": "Xác định phát biểu sau là ĐÚNG hay SAI:\n\n**Trong giải thuật tránh deadlock (`deadlock avoidance`), mỗi tiến trình phải khai báo trước số lượng tài nguyên tối thiểu mà nó cần sử dụng.**",
+      "answer": "Sai",
+      "explanation": "**SAI.** Tránh deadlock yêu cầu khai báo trước số lượng tài nguyên **tối đa (`Max`)** mỗi tiến trình cần (`W08 tr.34–35`), KHÔNG phải tối thiểu!"
+    },
+    {
+      "id": "EX-C7-TF-01",
+      "chapter": "ch7",
+      "type": "tf",
+      "origin": "Tự soạn (Ch7)",
+      "sourceRef": "W09 tr.58",
+      "prompt": "Xác định phát biểu sau là ĐÚNG hay SAI:\n\n**Trong kỹ thuật bảng trang nghịch đảo (`inverted page table`), hệ điều hành chỉ duy trì một bảng trang chung duy nhất cho tất cả các tiến trình trong hệ thống.**",
+      "answer": "Đúng",
+      "explanation": "**ĐÚNG.** Khác với paging chuẩn (mỗi tiến trình 1 bảng trang riêng), `inverted page table` dùng **1 bảng chung cho tất cả tiến trình** với địa chỉ logic `<IDP, p, d>` (`W09 tr.58`)."
+    },
+    {
+      "id": "EX-C7-TF-02",
+      "chapter": "ch7",
+      "type": "tf",
+      "origin": "Tự soạn (Ch7)",
+      "sourceRef": "W09 tr.39",
+      "prompt": "Xác định phát biểu sau là ĐÚNG hay SAI:\n\n**Chiến lược `First-fit` luôn bắt đầu tìm khối nhớ trống phù hợp từ vị trí con trỏ cấp phát gần nhất.**",
+      "answer": "Sai",
+      "explanation": "**SAI.** `First-fit` luôn quét **từ đầu bộ nhớ**; chỉ `Next-fit` mới bắt đầu từ vị trí cấp phát cuối cùng (`W09 tr.39`)."
+    },
+    {
+      "id": "EX-C8-TF-01",
+      "chapter": "ch8",
+      "type": "tf",
+      "origin": "Tự soạn (Ch8)",
+      "sourceRef": "W10 tr.26–32",
+      "prompt": "Xác định phát biểu sau là ĐÚNG hay SAI:\n\n**Giải thuật thay trang LRU có thể gặp Nghịch lý Belady khi tăng số khung trang cấp cho tiến trình.**",
+      "answer": "Sai",
+      "explanation": "**SAI.** Cả **OPT** và **LRU** đều là các giải thuật ngăn xếp (stack algorithms) nên **không bị Nghịch lý Belady**; trong 3 giải thuật học ở Ch8, chỉ **FIFO** bị Nghịch lý Belady (`W10 tr.26–32`)."
+    },
+    {
+      "id": "EX-C8-TF-02",
+      "chapter": "ch8",
+      "type": "tf",
+      "origin": "Tự soạn (Ch8)",
+      "sourceRef": "W10 tr.46",
+      "prompt": "Xác định phát biểu sau là ĐÚNG hay SAI:\n\n**Trong giải pháp tập làm việc (`Working-Set`), nếu tổng kích thước tập làm việc $D$ của tất cả tiến trình lớn hơn tổng số khung trang vật lý $m$ ($D > m$), hệ điều hành sẽ tạm dừng một trong các tiến trình để tránh `thrashing`.**",
+      "answer": "Đúng",
+      "explanation": "**ĐÚNG.** Khi $D = \\sum WSS_i > m$ thì sẽ xảy ra `thrashing`, nên HĐH tạm dừng một tiến trình, đưa các trang của nó ra đĩa và thu hồi frame cho các tiến trình còn lại (`W10 tr.46`)."
+    },
+    {
+      "id": "EX-C4-FILL-01",
+      "chapter": "ch4",
+      "type": "fill",
+      "origin": "Tự soạn (Ch4)",
+      "sourceRef": "W04 sl.18",
+      "prompt": "Điền **1 từ tiếng Anh**: Bộ phận trao quyền điều khiển CPU cho tiến trình đã được short-term scheduler chọn (thực hiện context switch, chuyển về user mode, nhảy tới đúng PC) gọi là gì?",
+      "acceptedAnswers": [
+        "dispatcher"
+      ],
+      "displayAnswer": "dispatcher",
+      "explanation": "**`dispatcher`** thực hiện việc trao quyền CPU sau khi `scheduler` chọn xong; thời gian nó cần gọi là `dispatch latency` (`W04 sl.18`)."
+    },
+    {
+      "id": "EX-C4-FILL-02",
+      "chapter": "ch4",
+      "type": "fill",
+      "origin": "Tự soạn (Ch4)",
+      "sourceRef": "W04 sl.51",
+      "prompt": "Điền **1 từ tiếng Anh**: Kỹ thuật tăng dần độ ưu tiên của tiến trình phải chờ lâu trong hàng đợi để khắc phục tình trạng `starvation` gọi là gì?",
+      "acceptedAnswers": [
+        "aging"
+      ],
+      "displayAnswer": "aging",
+      "explanation": "**`aging`** (slide gọi là 'làm mới') giúp tiến trình chờ lâu dần đạt ưu tiên cao hơn để được chạy (`W04 sl.51`, `W05 sl.11`)."
+    },
+    {
+      "id": "EX-C4-FILL-03",
+      "chapter": "ch4",
+      "type": "fill",
+      "origin": "Tự soạn (Ch4)",
+      "sourceRef": "W05 sl.26",
+      "prompt": "Điền **2 từ tiếng Anh**: Xu hướng giữ một tác vụ chạy trên bộ xử lý mà nó đã thực thi trước đó để tận dụng dữ liệu còn nằm trong cache gọi là gì?",
+      "acceptedAnswers": [
+        "processor affinity"
+      ],
+      "displayAnswer": "processor affinity",
+      "explanation": "**`processor affinity`** (tính liên kết với bộ xử lý) gồm hai mức: `soft affinity` và `hard affinity` (`W05 sl.26–28`)."
+    },
+    {
+      "id": "EX-C5-FILL-01",
+      "chapter": "ch5",
+      "type": "fill",
+      "origin": "Tự soạn (Ch5)",
+      "sourceRef": "W06-1 tr.15–16",
+      "prompt": "Điền **2 từ tiếng Anh**: Hiện tượng xảy ra khi nhiều tiến trình cùng truy cập đồng thời vào dữ liệu chia sẻ khiến kết quả phụ thuộc vào thứ tự thực thi đan xen được gọi là gì?",
+      "acceptedAnswers": [
+        "race condition"
+      ],
+      "displayAnswer": "race condition",
+      "explanation": "**`race condition`** (điều kiện đua / tranh chấp điều kiện) gây ra `data inconsistency` (`W06-1 tr.15–16`)."
+    },
+    {
+      "id": "EX-C5-FILL-02",
+      "chapter": "ch5",
+      "type": "fill",
+      "origin": "Tự soạn (Ch5)",
+      "sourceRef": "W06-1 tr.17–18",
+      "prompt": "Điền **2 từ tiếng Anh**: Đoạn mã bên trong tiến trình thực hiện thao tác truy cập/thay đổi dữ liệu chia sẻ (không cho phép nhiều tiến trình cùng thực thi đồng thời) gọi là gì?",
+      "acceptedAnswers": [
+        "critical section"
+      ],
+      "displayAnswer": "critical section",
+      "explanation": "**`critical section`** (vùng tranh chấp, viết tắt CS) được bao giữa `entry section` và `exit section` (`W06-1 tr.17–19`)."
+    },
+    {
+      "id": "EX-C5-FILL-03",
+      "chapter": "ch5",
+      "type": "fill",
+      "origin": "Tự soạn (Ch5)",
+      "sourceRef": "W06-1 tr.21–22",
+      "prompt": "Điền **2 từ tiếng Anh**: Yêu cầu đầu tiên của lời giải bài toán vùng tranh chấp — khi tiến trình `P` đang ở trong CS thì không có tiến trình `Q` nào khác được ở trong CS của nó — gọi là gì?",
+      "acceptedAnswers": [
+        "mutual exclusion"
+      ],
+      "displayAnswer": "mutual exclusion",
+      "explanation": "**`mutual exclusion`** (loại trừ tương hỗ) là yêu cầu 1/3 cùng với `progress` và `bounded waiting` (`W06-1 tr.21–25`)."
+    },
+    {
+      "id": "EX-C5-FILL-04",
+      "chapter": "ch5",
+      "type": "fill",
+      "origin": "Tự soạn (Ch5)",
+      "sourceRef": "W06-1 tr.51–55",
+      "prompt": "Điền **2 từ tiếng Anh**: Chỉ thị phần cứng bắt buộc mọi thay đổi trong bộ nhớ phải hoàn thành và truyền tải tới tất cả bộ xử lý khác trước khi các lệnh `load`/`store` phía sau được thực thi (dùng sửa Peterson trên kiến trúc hiện đại) gọi là gì?",
+      "acceptedAnswers": [
+        "memory barrier",
+        "memory barriers"
+      ],
+      "displayAnswer": "memory barrier",
+      "explanation": "**`memory barrier`** (lớp bảo vệ / rào chắn bộ nhớ) chống lại lỗi do `instruction reordering` trên CPU hiện đại (`W06-1 tr.51–55`)."
+    },
+    {
+      "id": "EX-C5-FILL-05",
+      "chapter": "ch5",
+      "type": "fill",
+      "origin": "Tự soạn (Ch5)",
+      "sourceRef": "W06-1 tr.59–60",
+      "prompt": "Điền **1 từ tiếng Anh**: Cách hiện thực khóa mutex cơ bản sử dụng cơ chế `busy waiting` (lặp liên tục kiểm tra khóa mở) có tên gọi là gì?",
+      "acceptedAnswers": [
+        "spinlock",
+        "spin lock"
+      ],
+      "displayAnswer": "spinlock",
+      "explanation": "**`spinlock`** (khóa xoay) là mutex cài kiểu `busy waiting`, gây tốn CPU nếu phải chờ lâu (`W06-1 tr.59–60`)."
+    },
+    {
+      "id": "EX-C5-FILL-06",
+      "chapter": "ch5",
+      "type": "fill",
+      "origin": "Tự soạn (Ch5)",
+      "sourceRef": "W06-2 tr.37–38",
+      "prompt": "Điền **2 từ tiếng Anh**: Loại biến khai báo bên trong Monitor cho phép tiến trình đợi 'trong monitor' thông qua hai thao tác `wait()` và `signal()` gọi là gì?",
+      "acceptedAnswers": [
+        "condition variable",
+        "condition variables"
+      ],
+      "displayAnswer": "condition variable",
+      "explanation": "**`condition variable`** (biến điều kiện) chỉ được truy cập bên trong monitor, không thể truy cập từ bên ngoài (`W06-2 tr.37–38`)."
+    },
+    {
+      "id": "EX-C5-FILL-07",
+      "chapter": "ch5",
+      "type": "fill",
+      "origin": "Tự soạn (Ch5)",
+      "sourceRef": "W06-2 tr.43",
+      "prompt": "Điền **2 từ tiếng Anh**: Vấn đề xảy ra khi một tiến trình độ ưu tiên thấp đang giữ khóa mà tiến trình độ ưu tiên cao cần (khắc phục bằng `priority inheritance protocol`) gọi là gì?",
+      "acceptedAnswers": [
+        "priority inversion"
+      ],
+      "displayAnswer": "priority inversion",
+      "explanation": "**`priority inversion`** (nghịch đảo ưu tiên) là một trong 3 dạng thất bại về `liveness` (`W06-2 tr.43`)."
+    },
+    {
+      "id": "EX-C6-FILL-01",
+      "chapter": "ch6",
+      "type": "fill",
+      "origin": "Tự soạn (Ch6)",
+      "sourceRef": "W08 tr.12",
+      "prompt": "Điền **2 từ tiếng Anh**: Điều kiện thứ 4 để xảy ra deadlock — tồn tại tập `{P0, ..., Pn}` sao cho `P0` đợi tài nguyên `P1` giữ, ..., `Pn` đợi tài nguyên `P0` giữ — gọi là gì?",
+      "acceptedAnswers": [
+        "circular wait"
+      ],
+      "displayAnswer": "circular wait",
+      "explanation": "**`circular wait`** (chu trình đợi) thường bị ngăn bằng cách gán thứ tự toàn phần $F: R \\to \\mathbb{N}$ và buộc xin theo thứ tự tăng dần (`W08 tr.12, 30`)."
+    },
+    {
+      "id": "EX-C6-FILL-02",
+      "chapter": "ch6",
+      "type": "fill",
+      "origin": "Tự soạn (Ch6)",
+      "sourceRef": "W08 tr.26, 32",
+      "prompt": "Điền **2 từ tiếng Anh**: Phương pháp xử lý deadlock yêu cầu tiến trình khai báo trước nhu cầu tài nguyên tối đa (`Max`) và kiểm tra trạng thái an toàn trước khi cấp phát gọi là gì?",
+      "acceptedAnswers": [
+        "deadlock avoidance",
+        "avoidance"
+      ],
+      "displayAnswer": "deadlock avoidance",
+      "explanation": "**`deadlock avoidance`** (tránh deadlock) giữ hệ thống luôn ở `safe state` bằng RAG (1 thực thể) hoặc Banker (nhiều thực thể) (`W08 tr.32–40`)."
+    },
+    {
+      "id": "EX-C6-FILL-03",
+      "chapter": "ch6",
+      "type": "fill",
+      "origin": "Tự soạn (Ch6)",
+      "sourceRef": "W08 tr.61–62",
+      "prompt": "Điền **1 từ tiếng Anh**: Trong phục hồi deadlock bằng thu hồi tài nguyên (`resource preemption`), thao tác đưa tiến trình bị lấy lại tài nguyên trở về trạng thái an toàn trước đó rồi chạy lại gọi là gì?",
+      "acceptedAnswers": [
+        "rollback",
+        "roll back"
+      ],
+      "displayAnswer": "rollback",
+      "explanation": "**`rollback`** (quay lui) là một trong 3 vấn đề của thu hồi tài nguyên cùng `victim selection` và `starvation` (`W08 tr.61–62`)."
+    },
+    {
+      "id": "EX-C7-FILL-01",
+      "chapter": "ch7",
+      "type": "fill",
+      "origin": "Tự soạn (Ch7)",
+      "sourceRef": "W09 tr.31",
+      "prompt": "Điền **1 từ tiếng Anh**: Cơ chế di chuyển nội dung bộ nhớ để gom các vùng nhớ trống rời rạc thành một khối trống liên tục lớn nhằm giải quyết phân mảnh ngoại gọi là gì?",
+      "acceptedAnswers": [
+        "compaction"
+      ],
+      "displayAnswer": "compaction",
+      "explanation": "**`compaction`** (kết khối) chỉ giải quyết **phân mảnh ngoại**, không giải quyết phân mảnh nội (`W09 tr.31`)."
+    },
+    {
+      "id": "EX-C7-FILL-02",
+      "chapter": "ch7",
+      "type": "fill",
+      "origin": "Tự soạn (Ch7)",
+      "sourceRef": "W09 tr.49, 51",
+      "prompt": "Điền **1 từ viết tắt tiếng Anh**: Bộ nhớ đệm (`cache`) phần cứng tốc độ cao lưu các cặp ánh xạ `(p, f)` dùng gần đây để tăng tốc tra bảng phân trang gọi là gì?",
+      "acceptedAnswers": [
+        "tlb",
+        "tlbs",
+        "translation look-aside buffer",
+        "translation look-aside buffers",
+        "translation lookaside buffer",
+        "translation lookaside buffers"
+      ],
+      "displayAnswer": "TLB / TLBs",
+      "explanation": "**`TLBs`** (*Translation Look-Aside Buffers*) giúp rút từ 2 lần truy cập RAM xuống 1 lần truy cập RAM khi hit (`W09 tr.49–53`)."
+    },
+    {
+      "id": "EX-C7-FILL-03",
+      "chapter": "ch7",
+      "type": "fill",
+      "origin": "Tự soạn (Ch7)",
+      "sourceRef": "W09 tr.64–65",
+      "prompt": "Điền **1 từ tiếng Anh**: Cơ chế tạm thời đưa tiến trình ra khỏi bộ nhớ chính lên bộ nhớ phụ (`swap out`) rồi nạp lại (`swap in`) để tiếp tục thực thi gọi là gì?",
+      "acceptedAnswers": [
+        "swapping"
+      ],
+      "displayAnswer": "swapping",
+      "explanation": "**`swapping`** (hoán vị) có hai chính sách phổ biến trong slide là `Round-robin` và `Roll out, roll in` (`W09 tr.64–65`)."
+    },
+    {
+      "id": "EX-C8-FILL-01",
+      "chapter": "ch8",
+      "type": "fill",
+      "origin": "Tự soạn (Ch8)",
+      "sourceRef": "W10 tr.13",
+      "prompt": "Điền **2 từ tiếng Anh**: Kỹ thuật cài đặt bộ nhớ ảo trong đó các trang của tiến trình chỉ được nạp vào bộ nhớ chính khi được yêu cầu gọi là gì?",
+      "acceptedAnswers": [
+        "demand paging"
+      ],
+      "displayAnswer": "demand paging",
+      "explanation": "**`demand paging`** (phân trang theo yêu cầu) là 1 trong 2 kỹ thuật cài đặt bộ nhớ ảo cùng `demand segmentation` (`W10 tr.10, 13`)."
+    },
+    {
+      "id": "EX-C8-FILL-02",
+      "chapter": "ch8",
+      "type": "fill",
+      "origin": "Tự soạn (Ch8)",
+      "sourceRef": "W10 tr.41",
+      "prompt": "Điền **1 từ tiếng Anh**: Tập các trang nhớ được tham chiếu gần nhau trong quá trình thực thi tiến trình (nền tảng thiết kế giải pháp Working-Set) gọi là gì?",
+      "acceptedAnswers": [
+        "locality"
+      ],
+      "displayAnswer": "locality",
+      "explanation": "**`locality`** (cục bộ): thrashing xảy ra khi $\\sum \\text{size of locality} > \\text{memory size}$ (`W10 tr.41`)."
+    },
+    {
+      "id": "EX-C4-ESSAY-01",
+      "chapter": "ch4",
+      "type": "essay",
+      "origin": "Tự soạn (Ch4)",
+      "sourceRef": "W04 sl.21, 40–43",
+      "prompt": "Cho 3 tiến trình đến hệ thống đơn CPU (không có I/O):\n\n| Tiến trình | Arrival time ($r$) | CPU burst ($E$) |\n|---|---:|---:|\n| P1 | 0 | 7 |\n| P2 | 2 | 4 |\n| P3 | 4 | 1 |\n\nSử dụng giải thuật **SRTF (SJF trưng dụng)**, hãy vẽ giản đồ Gantt và tính **thời gian đợi trung bình (`average waiting time`)** của 3 tiến trình.",
+      "autoFields": [
+        {
+          "label": "Thời gian đợi trung bình (ghi số, VD: 3 hoặc 3.0)",
+          "placeholder": "VD: 2",
+          "accepted": [
+            "2",
+            "2.0",
+            "2.00"
+          ]
+        }
+      ],
+      "solution": "**1. Giản đồ Gantt (SRTF):**\n- `[0–2]`: Chỉ có `P1` → `P1` chạy 2 đv (còn lại `5`).\n- Lúc `t = 2`: `P2` đến (burst `4 < 5`) → trưng dụng, `P2` chạy `[2–4]` (còn lại `2`).\n- Lúc `t = 4`: `P3` đến (burst `1 < 2`) → trưng dụng, `P3` chạy `[4–5]` xong.\n- Lúc `t = 5`: `P2` (còn `2`) < `P1` (còn `5`) → `P2` chạy `[5–7]` xong.\n- `[7–12]`: `P1` chạy nốt 5 đv, kết thúc tại `t = 12`.\n\n**2. Tính Waiting time ($W = f - r - E$):**\n- $W_{P1} = 12 - 0 - 7 = 5$\n- $W_{P2} = 7 - 2 - 4 = 1$\n- $W_{P3} = 5 - 4 - 1 = 0$\n- **Thời gian đợi trung bình:** $\\overline{W} = (5 + 1 + 0) / 3 = \\mathbf{2}$."
+    },
+    {
+      "id": "EX-C6-ESSAY-01",
+      "chapter": "ch6",
+      "type": "essay",
+      "origin": "Tự soạn (Ch6)",
+      "sourceRef": "W08 tr.42–46",
+      "prompt": "Cho hệ thống gồm 4 tiến trình $P_0, P_1, P_2, P_3$ và 3 loại tài nguyên $A, B, C$ tại thời điểm $t_0$:\n\n| Tiến trình | Allocation (A B C) | Max (A B C) | Available (A B C) |\n|---|---|---|---|\n| P0 | 1 0 1 | 3 2 2 | 2 1 1 |\n| P1 | 2 1 0 | 3 2 1 | |\n| P2 | 1 1 2 | 4 3 3 | |\n| P3 | 0 1 1 | 2 2 2 | |\n\na. Hệ thống có ở trạng thái an toàn không? Nếu có, nêu 1 chuỗi an toàn bắt đầu bằng $P_1$.\nb. Nếu $P_0$ yêu cầu thêm `(2, 1, 1)`, hệ thống có đáp ứng ngay không? Giải thích.",
+      "autoFields": [
+        {
+          "label": "Ý (a): Hệ thống Safe hay Unsafe? (ghi Safe hoặc Unsafe)",
+          "placeholder": "VD: Safe",
+          "accepted": [
+            "safe",
+            "an toan",
+            "an toàn",
+            "co",
+            "có"
+          ]
+        },
+        {
+          "label": "Ý (b): Đáp ứng yêu cầu P0 không? (ghi Co hoặc Khong)",
+          "placeholder": "VD: Khong",
+          "accepted": [
+            "khong",
+            "không",
+            "no",
+            "unsafe",
+            "khong dap ung",
+            "không đáp ứng"
+          ]
+        }
+      ],
+      "solution": "**Bước 0 — Ma trận `Need = Max - Allocation`:**\n- `Need[P0] = (2, 2, 1)` | `Need[P1] = (1, 1, 1)` | `Need[P2] = (3, 2, 1)` | `Need[P3] = (2, 1, 1)`.\n\n**Ý (a) — Kiểm tra an toàn với `Work = (2, 1, 1)`:**\n1. Chọn `P1` vì `Need[P1] = (1,1,1) <= (2,1,1)` → `Work = (2,1,1) + (2,1,0) = (4,2,1)`.\n2. Chọn `P3` vì `Need[P3] = (2,1,1) <= (4,2,1)` → `Work = (4,2,1) + (0,1,1) = (4,3,2)`.\n3. Chọn `P0` vì `Need[P0] = (2,2,1) <= (4,3,2)` → `Work = (4,3,2) + (1,0,1) = (5,3,3)`.\n4. Chọn `P2` vì `Need[P2] = (3,2,1) <= (5,3,3)` → `Work = (5,3,3) + (1,1,2) = (6,4,5)`.\n⇒ Hệ thống ở trạng thái **Safe**, chuỗi an toàn: $\\langle P_1, P_3, P_0, P_2 \\rangle$.\n\n**Ý (b) — Xét `Request[P0] = (2, 1, 1)`:**\n1. Kiểm `Request <= Need[P0]`: `(2,1,1) <= (2,2,1)` (thỏa).\n2. Kiểm `Request <= Available`: `(2,1,1) <= (2,1,1)` (thỏa).\n3. Giả định cấp phát: `Available' = (0, 0, 0)`, `Alloc'[P0] = (3, 1, 2)`, `Need'[P0] = (0, 1, 0)`.\n4. Chạy Safety Algorithm với `Work = (0, 0, 0)`: không có tiến trình nào thỏa `Need <= (0, 0, 0)` ⇒ trạng thái **Unsafe**.\n⇒ **Không đáp ứng**; $P_0$ phải chờ và hệ thống giữ nguyên trạng thái cũ."
+    },
+    {
+      "id": "EX-C7-ESSAY-01",
+      "chapter": "ch7",
+      "type": "essay",
+      "origin": "Tự soạn (Ch7)",
+      "sourceRef": "W09 tr.44–46, 53–54",
+      "prompt": "Xét hệ thống phân trang có kích thước trang $S = 4096$ byte. Bảng phân trang của tiến trình $P$ cho biết các trang `0, 1, 2, 3` lần lượt nạp vào khung `4, 7, 5, 2`.\n\na. Đổi địa chỉ luận lý $L = 9000$ sang địa chỉ vật lý $P$.\nb. Biết thời gian tìm TLB $\\varepsilon = 20\\text{ ns}$, chu kỳ truy xuất RAM $x = 100\\text{ ns}$, hit ratio $\\alpha = 0.8$. Tính thời gian truy xuất hiệu dụng `EAT` (đơn vị `ns`).",
+      "autoFields": [
+        {
+          "label": "Ý (a): Địa chỉ vật lý P",
+          "placeholder": "VD: 21288",
+          "accepted": [
+            "21288"
+          ]
+        },
+        {
+          "label": "Ý (b): EAT (ns)",
+          "placeholder": "VD: 140 hoặc 140ns",
+          "accepted": [
+            "140",
+            "140ns",
+            "140 ns"
+          ]
+        }
+      ],
+      "solution": "**Ý (a) — Đổi địa chỉ luận lý $L = 9000$:**\n- Số hiệu trang: $p = \\lfloor 9000 / 4096 \\rfloor = 2$.\n- Độ lệch trong trang: $d = 9000 \\bmod 4096 = 808$.\n- Tra bảng: trang `2` nằm ở khung `f = 5`.\n- Địa chỉ vật lý: $P = 5 \\times 4096 + 808 = \\mathbf{21288}$.\n\n**Ý (b) — Tính `EAT`:**\n$$\\text{EAT} = \\alpha(\\varepsilon + x) + (1 - \\alpha)(\\varepsilon + 2x) = 0.8(20 + 100) + 0.2(20 + 200) = 96 + 44 = \\mathbf{140\\text{ ns}}.$$"
+    }
+  ]
+}

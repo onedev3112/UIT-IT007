@@ -1,0 +1,2489 @@
+{
+  "exams": [
+    {
+      "code": "CK-2425-1",
+      "title": "Đề thi cuối HK1 (2024–2025) · Mã đề 1",
+      "durationMin": 75,
+      "excludedCh9": 2
+    },
+    {
+      "code": "CK-2324-2",
+      "title": "Đề thi cuối HK2 (2023–2024) · Mã đề 1",
+      "durationMin": 75,
+      "excludedCh9": 1
+    },
+    {
+      "code": "CK-2324-1",
+      "title": "Đề thi cuối HK1 (2023–2024) · Mã đề 1",
+      "durationMin": 75,
+      "excludedCh9": 2
+    },
+    {
+      "code": "CK-2223-2",
+      "title": "Đề thi cuối HK2 (2022–2023) · Mã đề 1",
+      "durationMin": 75,
+      "excludedCh9": 0,
+      "excludedAmbiguous": 2
+    },
+    {
+      "code": "CK-2223-1",
+      "title": "Đề thi cuối HK1 (2022–2023) · Mã đề 1",
+      "durationMin": 80,
+      "excludedCh9": 0
+    },
+    {
+      "code": "CK-2021-1",
+      "title": "Đề thi cuối HK1 (2020–2021) · Đề 1",
+      "durationMin": 80,
+      "excludedCh9": 0
+    }
+  ],
+  "questions": [
+    {
+      "id": "CK2425-1-Q02",
+      "examCode": "CK-2425-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2425-1 · Câu 2",
+      "sourceRef": "W06-1 tr.28",
+      "prompt": "Hai nhóm giải pháp đồng bộ `Busy waiting` và `Sleep & Wake up` khác nhau ở điểm nào?",
+      "options": [
+        "A. Sự hỗ trợ từ phần cứng.",
+        "B. Số lượng tiến trình có thể đồng bộ.",
+        "C. Sự hỗ trợ của hệ điều hành.",
+        "D. Sử dụng cấm ngắt để cài đặt."
+      ],
+      "answer": "C",
+      "explanation": "Theo `W06-1 tr.28`, `Busy waiting` **không cần** sự hỗ trợ của hệ điều hành, còn `Sleep & Wakeup` **cần** hệ điều hành hỗ trợ qua `block()` / `wakeup()`."
+    },
+    {
+      "id": "CK2425-1-Q03",
+      "examCode": "CK-2425-1",
+      "chapter": "ch8",
+      "type": "mcq",
+      "origin": "Đề CK-2425-1 · Câu 3",
+      "sourceRef": "W10 tr.7–13, 26",
+      "prompt": "Chọn phát biểu **SAI** trong các phát biểu sau đây.",
+      "options": [
+        "A. Phân trang theo yêu cầu là một kỹ thuật cài đặt bộ nhớ ảo.",
+        "B. Trong phân trang theo yêu cầu, các trang của tiến trình chỉ được nạp vào bộ nhớ chính khi được yêu cầu.",
+        "C. Ưu điểm của bộ nhớ ảo là cho phép một tiến trình có thể thực thi ngay cả khi kích thước của nó lớn hơn bộ nhớ thực.",
+        "D. Nghịch lý Belady là tình trạng số lỗi trang giảm mặc dù tiến trình đã được cấp nhiều khung trang hơn."
+      ],
+      "answer": "D",
+      "explanation": "**Nghịch lý Belady** (`W10 tr.26–28`) là tình trạng số lỗi trang **TĂNG** lên (KHÔNG phải giảm!) mặc dù tiến trình đã được cấp nhiều khung trang hơn."
+    },
+    {
+      "id": "CK2425-1-Q04",
+      "examCode": "CK-2425-1",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2425-1 · Câu 4",
+      "sourceRef": "W09 tr.39",
+      "prompt": "Chiến lược `worst-fit` sẽ chọn khối nhớ trống như thế nào?",
+      "options": [
+        "A. Chọn khối nhớ trống nhỏ nhất.",
+        "B. Chọn khối nhớ trống phù hợp đầu tiên kể từ đầu bộ nhớ.",
+        "C. Chọn khối nhớ trống phù hợp đầu tiên kể từ vị trí cấp phát cuối cùng.",
+        "D. Chọn khối nhớ trống lớn nhất."
+      ],
+      "answer": "D",
+      "explanation": "`Worst-fit` chọn khối nhớ trống phù hợp **lớn nhất** (`W09 tr.39`). A là `best-fit`, B là `first-fit`, C là `next-fit`."
+    },
+    {
+      "id": "CK2425-1-Q05",
+      "examCode": "CK-2425-1",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2425-1 · Câu 5",
+      "sourceRef": "W09 tr.44–46",
+      "prompt": "Xét một hệ thống có bộ nhớ được cấp phát theo cơ chế phân trang với kích thước trang và khung trang là $2048$. Biết các trang `1, 2, 3, 4` của bộ nhớ luận lý lần lượt được nạp vào khung trang `3, 2, 4, 1` của bộ nhớ vật lý. Hỏi địa chỉ vật lý `6854` được chuyển thành địa chỉ luận lý bao nhiêu?",
+      "options": [
+        "A. 8902",
+        "B. 4096",
+        "C. 710",
+        "D. 2758"
+      ],
+      "answer": "D",
+      "explanation": "Tính ngược với $S = 2048$: $f = \\lfloor 6854 / 2048 \\rfloor = 3$, $d = 6854 \\bmod 2048 = 710$. Tra bảng thấy khung `3` chứa trang `1`. Áp dụng quy ước chuẩn `index × S + d`: $L = 1 \\times 2048 + 710 = \\mathbf{2758}$."
+    },
+    {
+      "id": "CK2425-1-Q06",
+      "examCode": "CK-2425-1",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2425-1 · Câu 6",
+      "sourceRef": "W08 tr.42",
+      "prompt": "Xét hệ thống gồm 5 tiến trình $P_1..P_5$ và 4 loại tài nguyên $R_1..R_4$ tại thời điểm $t_0$:\n\n| Tiến trình | Allocation ($R_1..R_4$) | Max ($R_1..R_4$) | Available |\n|---|---|---|---|\n| P1 | 2 3 2 1 | 4 7 4 3 | 2 2 4 4 |\n| P2 | 3 2 4 1 | 7 2 4 2 | |\n| P3 | 5 2 1 3 | 7 6 5 7 | |\n| P4 | 3 2 3 2 | 3 4 4 3 | |\n| P5 | 1 3 5 4 | 3 5 7 4 | |\n\nLựa chọn nào dưới đây là một **chuỗi an toàn** của hệ thống?",
+      "options": [
+        "A. <P5, P2, P4, P3, P1>",
+        "B. <P2, P1, P3, P4, P5>",
+        "C. <P4, P3, P2, P5, P1>",
+        "D. <P1, P4, P2, P5, P3>"
+      ],
+      "answer": "C",
+      "explanation": "Ma trận `Need = Max - Allocation`: `P1(2,4,2,2)`, `P2(4,0,0,1)`, `P3(2,4,4,4)`, `P4(0,2,1,1)`, `P5(2,2,2,0)`. Khởi đầu `Work = (2,2,4,4)`: chỉ `P4` và `P5` thỏa (loại B, D). Xét A: sau `P5`, `Work = (3,5,9,8)` vẫn nhỏ hơn `Need[P2] = (4,0,0,1)` ở cột `R1` → loại A. Xét C: `P4` → `Work(5,4,7,6)` → `P3` → `(10,6,8,9)` → `P2` → `(13,8,12,10)` → `P5` → `(14,11,17,14)` → `P1` → **Safe!**"
+    },
+    {
+      "id": "CK2425-1-Q07",
+      "examCode": "CK-2425-1",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2425-1 · Câu 7",
+      "sourceRef": "W08 tr.45–46",
+      "prompt": "Xét hệ thống gồm 5 tiến trình $P_1..P_5$ và 4 loại tài nguyên $R_1..R_4$ tại thời điểm $t_0$:\n\n| Tiến trình | Allocation ($R_1..R_4$) | Max ($R_1..R_4$) | Available |\n|---|---|---|---|\n| P1 | 2 3 2 1 | 4 7 4 3 | 2 2 4 4 |\n| P2 | 3 2 4 1 | 7 2 4 2 | |\n| P3 | 5 2 1 3 | 7 6 5 7 | |\n| P4 | 3 2 3 2 | 3 4 4 3 | |\n| P5 | 1 3 5 4 | 3 5 7 4 | |\n\nYêu cầu cấp phát nào sau đây **sẽ được đáp ứng**?",
+      "options": [
+        "A. P1 yêu cầu thêm tài nguyên (3, 4, 1, 1)",
+        "B. P3 yêu cầu thêm tài nguyên (1, 2, 2, 2)",
+        "C. P5 yêu cầu thêm tài nguyên (3, 2, 1, 1)",
+        "D. P1 yêu cầu thêm tài nguyên (1, 0, 2, 2)"
+      ],
+      "answer": "D",
+      "explanation": "A vượt `Need[P1]=(2,4,2,2)` và vượt `Available`. C vượt `Need[P5]=(2,2,2,0)` và vượt `Available`. B: giả định cấp cho `P3` làm `Available' = (1,0,2,2)` — không tiến trình nào thỏa `Need <= Work` (unsafe). D: `Req(1,0,2,2) <= Need[P1]` và `<= Available`; giả định cấp làm `Available'=(1,2,2,2)` → chạy được chuỗi an toàn `<P4, P5, P1, P2, P3>` → **được đáp ứng!**"
+    },
+    {
+      "id": "CK2425-1-Q08",
+      "examCode": "CK-2425-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2425-1 · Câu 8",
+      "sourceRef": "W06-2 tr.5, 16, 20, 28",
+      "prompt": "Chọn phát biểu **SAI** về semaphore?",
+      "options": [
+        "A. Giá trị của semaphore S, nếu là số dương, thể hiện số lần mà các tiến trình/tiểu trình có thể thực thi `wait(S)` mà không bị blocked.",
+        "B. Thao tác `signal()` làm giảm giá trị của semaphore đi 1.",
+        "C. Khi hiện thực semaphore không busy waiting, mỗi semaphore được gắn với một hàng đợi.",
+        "D. Binary semaphore có tác dụng giống với khóa mutex."
+      ],
+      "answer": "B",
+      "explanation": "Thao tác `signal()` dùng khi giải phóng tài nguyên và làm **TĂNG** giá trị semaphore lên 1 (`W06-2 tr.5, 22`); thao tác làm giảm đi 1 là `wait()`."
+    },
+    {
+      "id": "CK2425-1-Q09",
+      "examCode": "CK-2425-1",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2425-1 · Câu 9",
+      "sourceRef": "W08 tr.23",
+      "prompt": "Chọn phát biểu **SAI** về mối quan hệ giữa đồ thị cấp phát tài nguyên và deadlock?",
+      "options": [
+        "A. Nếu đồ thị cấp phát tài nguyên không chứa chu trình thì không có deadlock.",
+        "B. Nếu đồ thị cấp phát tài nguyên có chu trình và mỗi loại tài nguyên chỉ có một thực thể thì có deadlock xảy ra trong hệ thống.",
+        "C. Nếu đồ thị cấp phát tài nguyên có chu trình và mỗi loại tài nguyên có nhiều thực thể thì có thể xảy ra deadlock trong hệ thống.",
+        "D. Nếu đồ thị cấp phát tài nguyên có chu trình thì có deadlock xảy ra trong hệ thống."
+      ],
+      "answer": "D",
+      "explanation": "Phát biểu D **SAI** vì thiếu điều kiện *'mỗi loại tài nguyên chỉ có 1 thực thể'*; nếu có nhiều thực thể thì có chu trình mới chỉ **có thể** có deadlock (`W08 tr.23`)."
+    },
+    {
+      "id": "CK2425-1-Q10",
+      "examCode": "CK-2425-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2425-1 · Câu 10",
+      "sourceRef": "W06-1 tr.53",
+      "prompt": "Hai mô hình bộ nhớ phổ biến là những mô hình nào?",
+      "options": [
+        "A. Mô hình bộ nhớ ngắn và mô hình bộ nhớ dài.",
+        "B. Mô hình bộ nhớ được sắp xếp mạnh và mô hình bộ nhớ được sắp xếp yếu.",
+        "C. Mô hình bộ nhớ được sắp xếp xa và mô hình bộ nhớ được sắp xếp gần.",
+        "D. Mô hình bộ nhớ được sắp xếp và mô hình bộ nhớ không được sắp xếp."
+      ],
+      "answer": "B",
+      "explanation": "Theo `W06-1 tr.53`, hai mô hình bộ nhớ phổ biến là **sắp xếp mạnh (`strongly ordered`)** và **sắp xếp yếu (`weakly ordered`)**."
+    },
+    {
+      "id": "CK2425-1-Q11",
+      "examCode": "CK-2425-1",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2425-1 · Câu 11",
+      "sourceRef": "W09 tr.53–54",
+      "prompt": "Xét một hệ thống sử dụng kỹ thuật phân trang với bảng trang được lưu trữ trong bộ nhớ chính. Nếu sử dụng TLBs với hit ratio $\\alpha = 0.95$, thời gian một chu kỳ truy xuất bộ nhớ $x = 160\\text{ ns}$ thì thời gian truy xuất bộ nhớ hiệu dụng $\\text{EAT} = 190\\text{ ns}$. Hỏi thời gian tìm trong TLBs ($\\varepsilon$) là bao nhiêu?",
+      "options": [
+        "A. 30ns",
+        "B. 22ns",
+        "C. 152ns",
+        "D. 320ns"
+      ],
+      "answer": "B",
+      "explanation": "Áp dụng $\\text{EAT} = (2 - \\alpha)x + \\varepsilon \\Rightarrow 190 = (2 - 0.95) \\times 160 + \\varepsilon = 1.05 \\times 160 + \\varepsilon = 168 + \\varepsilon \\Rightarrow \\varepsilon = 190 - 168 = \\mathbf{22\\text{ ns}}$."
+    },
+    {
+      "id": "CK2425-1-Q12",
+      "examCode": "CK-2425-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2425-1 · Câu 12",
+      "sourceRef": "W06-2 tr.65–67",
+      "prompt": "Giải pháp nào sau đây cho bài toán đồng bộ các triết gia ăn tối (Dining-Philosopher) **có thể gây ra deadlock**?\n*(Lưu ý đề gốc in trùng hai nhãn D, đã chuẩn hóa thành C và D)*",
+      "options": [
+        "A. Chỉ cho phép tối đa 4 triết gia ngồi vào bàn.",
+        "B. Chỉ cho phép triết gia cầm đũa khi cả 2 chiếc đũa đã sẵn sàng.",
+        "C. Giải pháp bất đối xứng: triết gia ngồi vị trí lẻ cầm đũa bên trái trước rồi phải; vị trí chẵn cầm đũa bên phải trước rồi trái.",
+        "D. Các triết gia cầm đũa bên trái trước, sau đó cầm đũa bên phải (mà không cần kiểm tra từng chiếc đũa đã sẵn sàng chưa)."
+      ],
+      "answer": "D",
+      "explanation": "A, B, C là 3 giải pháp tránh deadlock (`W06-2 tr.67`). Phương án D là cách cài cơ bản (`tr.65–66`) — nếu cả 5 triết gia cùng cầm đũa trái đồng thời sẽ xảy ra **deadlock**."
+    },
+    {
+      "id": "CK2425-1-Q13",
+      "examCode": "CK-2425-1",
+      "chapter": "ch8",
+      "type": "mcq",
+      "origin": "Đề CK-2425-1 · Câu 13",
+      "sourceRef": "W10 tr.24, 31–33",
+      "prompt": "Chọn phát biểu **ĐÚNG** về giải thuật thay thế trang **FIFO**?",
+      "options": [
+        "A. Giải thuật FIFO cần sự hỗ trợ của phần cứng cho việc tìm kiếm. Ít CPU cung cấp đủ sự hỗ trợ phần cứng cho giải thuật FIFO.",
+        "B. Giải thuật thay trang FIFO thay thế trang nhớ được tham chiếu nhiều lần nhất.",
+        "C. Giải thuật thay trang FIFO thay thế trang nhớ có thời gian được nạp vào bộ nhớ sớm nhất trong các trang nhớ.",
+        "D. Giải thuật thay trang FIFO thay thế trang nhớ sẽ được tham chiếu sớm nhất trong tương lai."
+      ],
+      "answer": "C",
+      "explanation": "**FIFO** chọn trang có **thời gian được nạp vào bộ nhớ sớm nhất** (`W10 tr.24`). Bẫy A là mô tả của **LRU** (không phải FIFO)."
+    },
+    {
+      "id": "CK2425-1-Q14",
+      "examCode": "CK-2425-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2425-1 · Câu 14",
+      "sourceRef": "W06-2 tr.34–38",
+      "prompt": "Chọn phát biểu **SAI** về monitor?",
+      "options": [
+        "A. Tiến trình 'vào monitor' bằng cách gọi một trong các thủ tục được định nghĩa trong monitor.",
+        "B. Chỉ có một tiến trình có thể vào monitor tại một thời điểm.",
+        "C. Các biến nội bộ của monitor được khai báo bên trong monitor và chỉ có thể được truy cập bởi các hàm nội bộ trong monitor.",
+        "D. Các biến điều kiện (condition variable) được sử dụng nhằm cho phép tiến trình đợi 'trong monitor' và có thể được truy cập từ bên ngoài monitor."
+      ],
+      "answer": "D",
+      "explanation": "Biến điều kiện (`condition variable`) **KHÔNG thể truy cập từ bên ngoài monitor** (`W06-2 tr.37–38`)."
+    },
+    {
+      "id": "CK2425-1-Q15",
+      "examCode": "CK-2425-1",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2425-1 · Câu 15",
+      "sourceRef": "W09 tr.44–46",
+      "prompt": "Một bộ vi xử lý có không gian địa chỉ ảo 64 bit. Hỏi bảng trang có bao nhiêu mục (entry) nếu kích thước bảng trang là $1\\text{ MB}$ và kích thước của mỗi mục là $16\\text{ bit}$?",
+      "options": [
+        "A. $2^{19}$",
+        "B. $2^{18}$",
+        "C. $2^{20}$",
+        "D. $2^{16}$"
+      ],
+      "answer": "A",
+      "explanation": "Đổi $16\\text{ bit} = 2\\text{ byte}$ và $1\\text{ MB} = 2^{20}\\text{ byte}$. Số mục trong bảng trang $= \\dfrac{\\text{Kích thước bảng trang}}{\\text{Size 1 mục}} = \\dfrac{2^{20}}{2} = \\mathbf{2^{19}}$ (dữ kiện 64 bit là dữ kiện gây nhiễu)."
+    },
+    {
+      "id": "CK2425-1-Q17",
+      "examCode": "CK-2425-1",
+      "chapter": "ch8",
+      "type": "mcq",
+      "origin": "Đề CK-2425-1 · Câu 17",
+      "sourceRef": "W10 tr.13",
+      "prompt": "Lựa chọn nào thể hiện thứ tự đúng các bước hoạt động của **PFSR**?\n\n1. Phát ra một yêu cầu đọc đĩa để nạp trang được tham chiếu vào một frame trống; trong khi đợi I/O, một tiến trình khác được cấp CPU để thực thi.\n2. Sau khi I/O hoàn tất, đĩa gây ra một ngắt đến hệ điều hành; PFSR cập nhật page table và chuyển tiến trình về trạng thái ready.\n3. Chuyển tiến trình về trạng thái blocked.",
+      "options": [
+        "A. (3) → (1) → (2)",
+        "B. (1) → (2) → (3)",
+        "C. (3) → (2) → (1)",
+        "D. (2) → (1) → (3)"
+      ],
+      "answer": "A",
+      "explanation": "Thứ tự chuẩn của PFSR (`W10 tr.13`): **(3)** chuyển sang `blocked` → **(1)** đọc đĩa vào frame trống & cấp CPU cho tiến trình khác → **(2)** đĩa phát ngắt xong I/O, cập nhật `page table` & chuyển về `ready`."
+    },
+    {
+      "id": "CK2425-1-Q18",
+      "examCode": "CK-2425-1",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2425-1 · Câu 18",
+      "sourceRef": "W08 tr.56",
+      "prompt": "Trong trường hợp mỗi loại tài nguyên có nhiều thực thể, giải thuật phát hiện deadlock có thời gian chạy là $O(m \\cdot n^2)$. Chọn phát biểu **ĐÚNG** về ý nghĩa của hai giá trị $m, n$?",
+      "options": [
+        "A. n là số loại tài nguyên; m là số tiến trình.",
+        "B. n là số tiến trình; m là số loại tài nguyên.",
+        "C. m là số thực thể sẵn sàng của mỗi loại tài nguyên; n là số tiến trình.",
+        "D. n là số thực thể sẵn sàng của mỗi loại tài nguyên; m là số tiến trình."
+      ],
+      "answer": "B",
+      "explanation": "Trong $O(m \\cdot n^2)$ (`W08 tr.56`), **$n$ là số tiến trình** và **$m$ là số loại tài nguyên**."
+    },
+    {
+      "id": "CK2425-1-Q19",
+      "examCode": "CK-2425-1",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2425-1 · Câu 19",
+      "sourceRef": "W09 tr.30, 34",
+      "prompt": "Cơ chế quản lý bộ nhớ **phân chia cố định (`fixed partitioning`)** có đặc điểm nào dưới đây?",
+      "options": [
+        "A. Gây ra hiện tượng phân mảnh nội.",
+        "B. Số lượng partition không cố định.",
+        "C. Các partition có thể có kích thước khác nhau.",
+        "D. Mỗi tiến trình được cấp phát chính xác dung lượng bộ nhớ cần thiết."
+      ],
+      "answer": "A",
+      "explanation": "**Fixed partitioning** gây ra **phân mảnh nội** (`W09 tr.34`). *(Lưu ý đối chiếu slide: phương án C 'các partition có thể có kích thước khác nhau' cũng khớp `W09 tr.30, 34` — đây là điểm nhạy cảm của đề gốc; ưu tiên chọn A vì phân mảnh nội là đặc trưng kinh điển nhất, nhưng cần nhớ cả hai ý khi ôn lý thuyết!)*"
+    },
+    {
+      "id": "CK2425-1-Q20",
+      "examCode": "CK-2425-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2425-1 · Câu 20",
+      "sourceRef": "W06-1 tr.21–25",
+      "prompt": "Lời giải cho bài toán vùng tranh chấp **KHÔNG cần** phải đảm bảo yêu cầu nào trong các lựa chọn bên dưới?",
+      "options": [
+        "A. Khi một tiến trình P đang thực thi trong vùng tranh chấp (CS) của nó thì không có tiến trình Q nào khác đang thực thi trong CS của Q.",
+        "B. Một tiến trình tạm dừng bên ngoài vùng tranh chấp không được ngăn cản các tiến trình khác vào vùng tranh chấp.",
+        "C. Các tiến trình phải liên tục kiểm tra điều kiện để được vào vùng tranh chấp.",
+        "D. Mỗi tiến trình chỉ phải chờ để được vào vùng tranh chấp trong một khoảng thời gian có hạn định nào đó. Không xảy ra tình trạng đói tài nguyên (starvation)."
+      ],
+      "answer": "C",
+      "explanation": "A (`mutual exclusion`), B (`progress`), D (`bounded waiting`) là đúng 3 yêu cầu bắt buộc (`W06-1 tr.21–25`). C mô tả `busy waiting` — không phải yêu cầu bắt buộc."
+    },
+    {
+      "id": "CK2425-1-TL1A",
+      "examCode": "CK-2425-1",
+      "chapter": "ch5",
+      "type": "tf",
+      "origin": "Đề CK-2425-1 · TL Câu 1a",
+      "sourceRef": "W06-1 tr.41–46",
+      "prompt": "Xác định phát biểu sau là ĐÚNG hay SAI:\n\n**Giải thuật Peterson là một giải pháp đồng bộ dựa trên phần cứng.**",
+      "answer": "Sai",
+      "explanation": "**SAI.** Giải thuật Peterson là giải pháp đồng bộ **phần mềm** (thuộc nhóm `busy waiting`, `W06-1 tr.27, 41`)."
+    },
+    {
+      "id": "CK2425-1-TL1B",
+      "examCode": "CK-2425-1",
+      "chapter": "ch6",
+      "type": "tf",
+      "origin": "Đề CK-2425-1 · TL Câu 1b",
+      "sourceRef": "W08 tr.37",
+      "prompt": "Xác định phát biểu sau là ĐÚNG hay SAI:\n\n**Nếu hệ thống đang ở trạng thái không an toàn thì có deadlock xảy ra.**",
+      "answer": "Sai",
+      "explanation": "**SAI.** Trạng thái `unsafe` chỉ **CÓ THỂ** dẫn đến deadlock, không đồng nghĩa chắc chắn đã xảy ra deadlock (`W08 tr.37`)."
+    },
+    {
+      "id": "CK2425-1-TL1C",
+      "examCode": "CK-2425-1",
+      "chapter": "ch7",
+      "type": "tf",
+      "origin": "Đề CK-2425-1 · TL Câu 1c",
+      "sourceRef": "W09 tr.41",
+      "prompt": "Xác định phát biểu sau là ĐÚNG hay SAI:\n\n**Cơ chế phân trang là cơ chế cấp phát bộ nhớ không liên tục.**",
+      "answer": "Đúng",
+      "explanation": "**ĐÚNG.** Phân trang (`paging`) cấp phát bộ nhớ **không liên tục**, giúp tránh phân mảnh ngoại (`W09 tr.41`)."
+    },
+    {
+      "id": "CK2425-1-TL1D",
+      "examCode": "CK-2425-1",
+      "chapter": "ch8",
+      "type": "tf",
+      "origin": "Đề CK-2425-1 · TL Câu 1d",
+      "sourceRef": "W10 tr.47",
+      "prompt": "Xác định phát biểu sau là ĐÚNG hay SAI:\n\n**Giải pháp tập làm việc loại trừ được tình trạng trì trệ mà vẫn đảm bảo mức độ đa chương.**",
+      "answer": "Đúng",
+      "explanation": "**ĐÚNG.** Đây là nhận định kết luận trực tiếp về Working-Set Model ở `W10 tr.47`."
+    },
+    {
+      "id": "CK2425-1-TL2A",
+      "examCode": "CK-2425-1",
+      "chapter": "ch5",
+      "type": "fill",
+      "origin": "Đề CK-2425-1 · TL Câu 2a",
+      "sourceRef": "W06-2 tr.41–42",
+      "prompt": "Trả lời ngắn bằng tiếng Anh (tối đa 2 từ):\n\nThuật ngữ nào được dùng để chỉ **một tập các đặc điểm mà hệ thống phải thỏa mãn để đảm bảo tiến trình thực sự chạy**?",
+      "acceptedAnswers": [
+        "liveness"
+      ],
+      "displayAnswer": "liveness",
+      "explanation": "**`liveness`** là định nghĩa nguyên văn ở `W06-2 tr.41–42`."
+    },
+    {
+      "id": "CK2425-1-TL2B",
+      "examCode": "CK-2425-1",
+      "chapter": "ch8",
+      "type": "fill",
+      "origin": "Đề CK-2425-1 · TL Câu 2b",
+      "sourceRef": "W10 tr.39",
+      "prompt": "Trả lời ngắn bằng tiếng Anh (tối đa 2 từ):\n\nHiện tượng **các trang nhớ của một tiến trình bị hoán chuyển vào/ra liên tục** được gọi là gì?",
+      "acceptedAnswers": [
+        "thrashing"
+      ],
+      "displayAnswer": "thrashing",
+      "explanation": "**`thrashing`** (trì trệ) xảy ra khi tiến trình không có đủ số khung trang cần thiết (`W10 tr.39`)."
+    },
+    {
+      "id": "CK2425-1-TL3",
+      "examCode": "CK-2425-1",
+      "chapter": "ch7",
+      "type": "essay",
+      "origin": "Đề CK-2425-1 · TL Câu 3 (0.5đ)",
+      "sourceRef": "W09 tr.31",
+      "prompt": "Cơ chế **kết khối (`compaction`)** được sử dụng để làm gì?",
+      "autoFields": [
+        {
+          "label": "Giải quyết dạng phân mảnh nào? (ghi 'phan manh ngoai' hoặc 'external fragmentation')",
+          "placeholder": "VD: phan manh ngoai",
+          "accepted": [
+            "phan manh ngoai",
+            "phân mảnh ngoại",
+            "external fragmentation"
+          ]
+        }
+      ],
+      "solution": "- Cơ chế kết khối (**`compaction`**) được sử dụng để **giải quyết tình trạng phân mảnh ngoại (`external fragmentation`)** (`W09 tr.31`).\n- Cách hoạt động: di chuyển nội dung bộ nhớ để **gom tất cả các vùng nhớ trống rời rạc (không liên tục) lại thành một vùng nhớ trống liên tục lớn** đủ để cấp phát cho tiến trình mới.\n- *(Lưu ý: `compaction` đòi hỏi chuyển đổi địa chỉ lúc thực thi `execution-time binding` và KHÔNG giải quyết phân mảnh nội.)*"
+    },
+    {
+      "id": "CK2425-1-TL4",
+      "examCode": "CK-2425-1",
+      "chapter": "ch8",
+      "type": "essay",
+      "origin": "Đề CK-2425-1 · TL Câu 4 (1.5đ)",
+      "sourceRef": "W10 tr.29–32",
+      "prompt": "Tiến trình được cấp **4 khung trang** (ban đầu trống) và 8 trang ảo (`1..8`), truy xuất theo chuỗi:\n\n`2 3 1 4 8 5 8 2 6 1 3 7 8 2 6 2 4 8 1 5`\n\na. Tại thời điểm truy xuất trang **6** lần đầu tiên, trang nào là **`victim page`** theo giải thuật **OPT**?\nb. Tính tổng **số lỗi trang (`page faults`)** theo giải thuật **LRU**.",
+      "autoFields": [
+        {
+          "label": "Ý (a): Victim page theo OPT tại trang 6 đầu tiên",
+          "placeholder": "VD: 5",
+          "accepted": [
+            "5"
+          ]
+        },
+        {
+          "label": "Ý (b): Tổng số lỗi trang theo LRU",
+          "placeholder": "VD: 17",
+          "accepted": [
+            "17"
+          ]
+        }
+      ],
+      "solution": "**Ý (a) — Chạy OPT tới trang `6` đầu tiên (vị trí thứ 9):**\n- 4 lượt đầu `2, 3, 1, 4`: nạp vào 4 khung trống → `[2, 3, 1, 4]` (4 lỗi).\n- Gặp `8` (lượt 5): nhìn tương lai (`5,8,2,6,1,3,7,8,2,6,2,4...`): `2`(8), `1`(10), `3`(11), `4`(17) → đẩy `4` → `[2, 3, 1, 8]`.\n- Gặp `5` (lượt 6): `8`(7), `2`(8), `1`(10), `3`(11) → đẩy `3` → `[2, 5, 1, 8]`.\n- Gặp `8` (lượt 7), `2` (lượt 8): **hit**.\n- Gặp `6` đầu tiên (lượt 9): nhìn tương lai (`1,3,7,8,2,6,2,4,8,1,5`): `1`(10), `8`(13), `2`(14), `5`(20) → **`5` dùng trễ nhất** ⇒ victim page = **`5`**!\n\n**Ý (b) — Tổng số lỗi trang LRU (4 khung trống):**\n- Lần lượt qua 20 tham chiếu (`*` = lỗi trang): `2* 3* 1* 4* 8*(đẩy 2) 5*(đẩy 3) 8(hit) 2*(đẩy 1) 6*(đẩy 4) 1*(đẩy 5) 3*(đẩy 8) 7*(đẩy 2) 8*(đẩy 6) 2*(đẩy 1) 6*(đẩy 3) 2(hit) 4*(đẩy 7) 8(hit) 1*(đẩy 6) 5*(đẩy 2)`.\n- Có đúng 3 lần hit (tại `8` lượt 7, `2` lượt 16, `8` lượt 18) ⇒ Tổng số lỗi trang LRU $= 20 - 3 = \\mathbf{17}$."
+    },
+    {
+      "id": "CK2324-2-Q02",
+      "examCode": "CK-2324-2",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2324-2 · Câu 2",
+      "sourceRef": "W08 tr.42",
+      "prompt": "Xét hệ thống gồm 5 tiến trình $P_1..P_5$ và 4 loại tài nguyên $R_1..R_4$ tại thời điểm $t_0$:\n\n| Tiến trình | Allocation ($R_1..R_4$) | Max ($R_1..R_4$) | Available |\n|---|---|---|---|\n| P1 | 1 1 2 2 | 3 2 3 3 | 3 4 3 3 |\n| P2 | 3 1 4 2 | 3 5 6 4 | |\n| P3 | 5 2 1 2 | 7 5 4 5 | |\n| P4 | 3 2 3 3 | 3 4 5 6 | |\n| P5 | 1 2 4 1 | 3 6 4 7 | |\n\nLựa chọn nào dưới đây **KHÔNG phải** là một chuỗi an toàn của hệ thống?",
+      "options": [
+        "A. <P4, P5, P2, P3, P1>",
+        "B. <P2, P3, P1, P4, P5>",
+        "C. <P3, P1, P2, P5, P4>",
+        "D. <P1, P5, P4, P2, P3>"
+      ],
+      "answer": "D",
+      "explanation": "`Need`: `P1(2,1,1,1)`, `P2(0,4,2,2)`, `P3(2,3,3,3)`, `P4(0,2,2,3)`, `P5(2,4,0,6)`. Với `Work=(3,4,3,3)`, xét D: `P1` xong → `Work=(4,5,5,5)`. Kế tiếp là `P5` nhưng `Need[P5]=(2,4,0,6)` có `R4 = 6 > 5` ⇒ **không chạy được `P5`** → D không phải chuỗi an toàn (A, B, C đều hợp lệ)."
+    },
+    {
+      "id": "CK2324-2-Q03",
+      "examCode": "CK-2324-2",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2324-2 · Câu 3",
+      "sourceRef": "W06-2 tr.5, 16, 28",
+      "prompt": "Chọn phát biểu **SAI** về semaphore?",
+      "options": [
+        "A. Nếu giá trị của semaphore S bằng -4 thì có 4 tiến trình đang bị blocked trong hàng đợi của S.",
+        "B. Thao tác `signal()` sẽ được sử dụng khi muốn sử dụng tài nguyên.",
+        "C. Tiến trình sẽ phải chờ khi thực hiện thao tác `wait()` lên semaphore đang có giá trị không dương.",
+        "D. Semaphore được phân loại thành counting semaphore và binary semaphore."
+      ],
+      "answer": "B",
+      "explanation": "Muốn **sử dụng** tài nguyên phải gọi **`wait()`** (`W06-2 tr.5`); `signal()` dùng khi **trả/giải phóng** tài nguyên. *(Chú ý C đúng vì xét giá trị **trước** khi giảm: đang `<= 0` thì sau khi giảm sẽ âm và phải chờ.)*"
+    },
+    {
+      "id": "CK2324-2-Q04",
+      "examCode": "CK-2324-2",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2324-2 · Câu 4",
+      "sourceRef": "W08 tr.11–12, 30",
+      "prompt": "Lựa chọn nào dưới đây **KHÔNG phải** là điều kiện cần để xảy ra deadlock?",
+      "options": [
+        "A. Một tiến trình đang giữ ít nhất một tài nguyên và đợi thêm tài nguyên do tiến trình khác giữ.",
+        "B. Tài nguyên không thể bị lấy lại mà chỉ có thể được trả lại từ tiến trình đang giữ tài nguyên đó khi nó muốn.",
+        "C. Ít nhất một tài nguyên được giữ theo chế độ không chia sẻ.",
+        "D. Mỗi tiến trình chỉ có thể yêu cầu thực thể của một loại tài nguyên theo thứ tự tăng dần của loại tài nguyên."
+      ],
+      "answer": "D",
+      "explanation": "D là **biện pháp ngăn** điều kiện chu trình đợi (`W08 tr.30`), KHÔNG phải điều kiện cần gây deadlock! A = hold and wait, B = no preemption, C = mutual exclusion."
+    },
+    {
+      "id": "CK2324-2-Q05",
+      "examCode": "CK-2324-2",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2324-2 · Câu 5",
+      "sourceRef": "W06-1 tr.28, 41",
+      "prompt": "Giải pháp đồng bộ nào sau đây **không cần sự hỗ trợ từ hệ điều hành**?",
+      "options": [
+        "A. Semaphore.",
+        "B. Monitor.",
+        "C. Mutex locks.",
+        "D. Giải thuật Peterson."
+      ],
+      "answer": "D",
+      "explanation": "**Giải thuật Peterson** thuộc nhóm phần mềm / `busy waiting` nên **không cần** sự hỗ trợ của hệ điều hành (`W06-1 tr.27–28, 41`)."
+    },
+    {
+      "id": "CK2324-2-Q06",
+      "examCode": "CK-2324-2",
+      "chapter": "ch8",
+      "type": "mcq",
+      "origin": "Đề CK-2324-2 · Câu 6",
+      "sourceRef": "W10 tr.31–32",
+      "prompt": "Tiến trình được cấp **5 khung trang** (ban đầu trống) và 7 trang ảo (`1..7`), truy xuất theo chuỗi:\n\n`1 2 1 5 4 3 7 2 6 5 3 4`\n\nTại thời điểm truy xuất trang nhớ số **7** lần đầu tiên, trang nhớ nào sẽ được chọn làm **`victim page`** theo giải thuật **LRU**?",
+      "options": [
+        "A. 1",
+        "B. 2",
+        "C. 5",
+        "D. 4"
+      ],
+      "answer": "B",
+      "explanation": "Trước khi gặp `7` (vị trí 7), chuỗi là `1(1), 2(2), 1(3), 5(4), 4(5), 3(6)`. 5 khung đang chứa `{1, 2, 5, 4, 3}` với mốc chạm gần nhất: `2` ở lượt 2, `1` ở lượt 3, `5` lượt 4, `4` lượt 5, `3` lượt 6. **`2` cũ nhất** ⇒ LRU thay **`2`**."
+    },
+    {
+      "id": "CK2324-2-Q07",
+      "examCode": "CK-2324-2",
+      "chapter": "ch8",
+      "type": "mcq",
+      "origin": "Đề CK-2324-2 · Câu 7",
+      "sourceRef": "W10 tr.29–30",
+      "prompt": "Với cùng dữ kiện (**5 khung trang** trống, chuỗi `1 2 1 5 4 3 7 2 6 5 3 4`), có tất cả bao nhiêu **lỗi trang** xảy ra nếu sử dụng giải thuật thay thế trang **OPT**?",
+      "options": [
+        "A. 4",
+        "B. 5",
+        "C. 6",
+        "D. 7"
+      ],
+      "answer": "D",
+      "explanation": "5 trang đầu khác nhau (`1,2,5,4,3`) nạp vào 5 khung trống = **5 lỗi** (`1` lượt 3 hit). Gặp `7` (lượt 7) → đẩy `1` (không dùng lại nữa) → **lỗi 6** (`{7,2,5,4,3}`). Gặp `2` (lượt 8) → hit. Gặp `6` (lượt 9) → đẩy `7` hoặc `2` (không dùng nữa) → **lỗi 7** (`{6,2,5,4,3}`). Ba trang cuối `5, 3, 4` đều hit! Tổng = **7 lỗi trang**."
+    },
+    {
+      "id": "CK2324-2-Q08",
+      "examCode": "CK-2324-2",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2324-2 · Câu 8",
+      "sourceRef": "W06-2 tr.59–60",
+      "prompt": "Xét bài toán **Readers–Writers** ưu tiên Reader (`rw_mutex = 1`, `mutex = 1`, `read_count = 0`):\n\n```c\n// Reader\nwait(mutex);\nread_count++;\nif (read_count == 1) wait(rw_mutex);\nsignal(mutex);\n/* đọc dữ liệu */\nwait(mutex);\nread_count--;\nif (read_count == 0) signal(rw_mutex);\nsignal(mutex);\n\n// Writer\nwait(rw_mutex);\n/* cập nhật dữ liệu */\nsignal(rw_mutex);\n```\n\nChọn phát biểu **SAI** trong các phát biểu dưới đây?",
+      "options": [
+        "A. Nếu một Writer đang ở trong vùng tranh chấp và có n Readers đang đợi thì một Reader được xếp trong hàng đợi của `rw_mutex` và n - 1 Reader kia trong hàng đợi của `mutex`.",
+        "B. Khi Writer thực thi `signal(rw_mutex)`, hệ thống có thể phục hồi thực thi của một trong các Reader đang đợi hoặc Writer đang đợi.",
+        "C. Các lệnh `readcount++` và `readcount--` đều là các vùng tranh chấp.",
+        "D. Semaphore `mutex` được sử dụng để bảo đảm tính chất loại trừ tương hỗ đối với các Writer."
+      ],
+      "answer": "D",
+      "explanation": "Semaphore `mutex` **chỉ bảo vệ biến `read_count`** của các Reader; semaphore bảo đảm loại trừ tương hỗ cho các Writer là **`rw_mutex`** (`W06-2 tr.59–60`)."
+    },
+    {
+      "id": "CK2324-2-Q09",
+      "examCode": "CK-2324-2",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2324-2 · Câu 9",
+      "sourceRef": "W09 tr.39",
+      "prompt": "Chiến lược `next-fit` sẽ chọn khối nhớ trống như thế nào?",
+      "options": [
+        "A. Chọn khối nhớ trống nhỏ nhất.",
+        "B. Chọn khối nhớ trống phù hợp đầu tiên kể từ đầu bộ nhớ.",
+        "C. Chọn khối nhớ trống phù hợp đầu tiên kể từ vị trí cấp phát cuối cùng.",
+        "D. Chọn khối nhớ trống lớn nhất."
+      ],
+      "answer": "C",
+      "explanation": "`Next-fit` tìm khối nhớ trống phù hợp đầu tiên kể từ **vị trí cấp phát cuối cùng** (`W09 tr.39`)."
+    },
+    {
+      "id": "CK2324-2-Q10",
+      "examCode": "CK-2324-2",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2324-2 · Câu 10",
+      "sourceRef": "W08 tr.20–23",
+      "prompt": "Hệ thống nào trong các hệ thống bên dưới **có deadlock** xảy ra?\n\n- **(1)** 3 tiến trình `P1, P2, P3` và 2 loại tài nguyên `R1, R2` (mỗi loại **1 thực thể**): `P1` giữ `1 R1` và yêu cầu `1 R2`; `P2` giữ `1 R2`; `P3` yêu cầu `1 R2`.\n- **(2)** 3 tiến trình `P1, P2, P3` và 3 loại tài nguyên `R1, R2, R3` (mỗi loại **1 thực thể**): `P1` giữ `1 R1` và yêu cầu `1 R3`; `P2` giữ `1 R2` và yêu cầu `1 R3`; `P3` giữ `1 R3` và yêu cầu `1 R1`.\n- **(3)** 3 tiến trình `P1, P2, P3` và 2 loại tài nguyên `R1, R2` (mỗi loại **2 thực thể**): `P1` yêu cầu `1 R1` và `1 R2`; `P2` giữ `1 R1` và `1 R2`; `P3` giữ `1 R1` và yêu cầu `1 R2`.",
+      "options": [
+        "A. (1)",
+        "B. (1) và (2)",
+        "C. (2)",
+        "D. (3)"
+      ],
+      "answer": "C",
+      "explanation": "- **(1)** `P2` giữ `R2` và không yêu cầu thêm → `P2` xong trả `R2` → không deadlock.\n- **(2)** Chu trình $P_1 \\to R_3 \\to P_3 \\to R_1 \\to P_1$ với mỗi loại chỉ có **1 thực thể** ⇒ **chắc chắn có deadlock!**\n- **(3)** `P2` không yêu cầu thêm → `P2` xong trả `R1, R2` → `P3` và `P1` đều chạy được → không deadlock."
+    },
+    {
+      "id": "CK2324-2-Q11",
+      "examCode": "CK-2324-2",
+      "chapter": "ch8",
+      "type": "mcq",
+      "origin": "Đề CK-2324-2 · Câu 11",
+      "sourceRef": "W10 tr.35",
+      "prompt": "Chọn phát biểu **SAI** về việc cấp phát khung trang cho tiến trình?",
+      "options": [
+        "A. Nếu hệ điều hành cấp ít khung trang cho tiến trình thì sẽ làm xuất hiện nhiều lỗi trang.",
+        "B. Nếu hệ điều hành cấp nhiều khung trang cho tiến trình thì sẽ làm giảm mức độ đa chương.",
+        "C. Số lượng khung trang được cấp cho mỗi tiến trình sẽ không thay đổi nếu sử dụng chiến lược cấp phát tĩnh.",
+        "D. Khi sử dụng chiến lược cấp phát động, nếu tỉ lệ lỗi trang cao, hệ điều hành sẽ giảm bớt số lượng khung trang được cấp."
+      ],
+      "answer": "D",
+      "explanation": "Trong **cấp phát động (`variable-allocation`)**, nếu tỉ lệ lỗi trang **cao** thì HĐH phải **CẤP THÊM** khung trang (chỉ giảm bớt khi tỉ lệ lỗi trang thấp — `W10 tr.35`)."
+    },
+    {
+      "id": "CK2324-2-Q12",
+      "examCode": "CK-2324-2",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2324-2 · Câu 12",
+      "sourceRef": "W06-2 tr.46",
+      "prompt": "Lựa chọn nào dưới đây **KHÔNG phải** là một yêu cầu của bài toán `bounded-buffer`?",
+      "options": [
+        "A. Producer và Consumer không được thao tác trên buffer cùng lúc.",
+        "B. Producer không được ghi dữ liệu vào buffer đã đầy.",
+        "C. Consumer không được đọc dữ liệu từ buffer đang trống.",
+        "D. Luôn có ít nhất một Producer hoặc Consumer thao tác trên buffer tại bất cứ thời điểm nào."
+      ],
+      "answer": "D",
+      "explanation": "Ba yêu cầu chuẩn của `bounded-buffer` là A, B, C (`W06-2 tr.46`); không hề có yêu cầu D."
+    },
+    {
+      "id": "CK2324-2-Q13",
+      "examCode": "CK-2324-2",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2324-2 · Câu 13",
+      "sourceRef": "W09 tr.44–46",
+      "prompt": "Xét một không gian địa chỉ ảo có `256` trang, mỗi trang có kích thước `4096 byte` được ánh xạ vào bộ nhớ vật lý có `64` khung trang.\n\n**Địa chỉ vật lý gồm bao nhiêu bit?**",
+      "options": [
+        "A. 18",
+        "B. 12",
+        "C. 20",
+        "D. 8"
+      ],
+      "answer": "A",
+      "explanation": "Số bit khung $k = \\log_2(64) = 6$ bit; số bit offset $n = \\log_2(4096) = 12$ bit ⇒ độ dài địa chỉ vật lý $= k + n = 6 + 12 = \\mathbf{18}$ bit."
+    },
+    {
+      "id": "CK2324-2-Q14",
+      "examCode": "CK-2324-2",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2324-2 · Câu 14",
+      "sourceRef": "W09 tr.44–46",
+      "prompt": "Với cùng dữ kiện (`256` trang, kích thước trang `4096 byte`, `64` khung trang): **Kích thước bảng phân trang là bao nhiêu byte**, nếu mỗi mục (entry) cần `2 byte`?",
+      "options": [
+        "A. 128",
+        "B. 4096",
+        "C. 512",
+        "D. 32"
+      ],
+      "answer": "C",
+      "explanation": "Bảng phân trang có số mục bằng số trang ảo (`256` mục). Kích thước bảng trang $= 256 \\times 2\\text{ byte} = \\mathbf{512\\text{ byte}}$."
+    },
+    {
+      "id": "CK2324-2-Q15",
+      "examCode": "CK-2324-2",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2324-2 · Câu 15",
+      "sourceRef": "W06-1 tr.53–55",
+      "prompt": "`Memory barrier` là gì?",
+      "options": [
+        "A. Mô hình hoạt động của bộ nhớ trong hệ thống, bao gồm cách thức quản lý và truy xuất đến các vùng nhớ được cấp phát cho các tiến trình và luồng trong hệ thống.",
+        "B. Một chỉ thị (instruction) mà bắt buộc mọi thay đổi trong bộ nhớ phải được truyền tải (hiển thị) đến tất cả bộ xử lý khác.",
+        "C. Tập hợp các quy tắc và ràng buộc cho việc sử dụng bộ nhớ.",
+        "D. Cơ chế cho phép vi xử lý hoặc trình biên dịch sắp xếp lại các thao tác độc lập với nhau trên bộ nhớ."
+      ],
+      "answer": "B",
+      "explanation": "**`Memory barrier`** là một chỉ thị (`instruction`) bắt buộc mọi thay đổi bộ nhớ phải hoàn thành và truyền tải tới các bộ xử lý khác (`W06-1 tr.53–55`). A/C nói về `memory model`; D nói về `instruction reordering`."
+    },
+    {
+      "id": "CK2324-2-TL1A",
+      "examCode": "CK-2324-2",
+      "chapter": "ch8",
+      "type": "tf",
+      "origin": "Đề CK-2324-2 · TL Câu 1a",
+      "sourceRef": "W10 tr.41",
+      "prompt": "Xác định phát biểu sau là ĐÚNG hay SAI:\n\n**Hiện tượng trì trệ (thrashing) xuất hiện khi tổng kích thước các cục bộ (locality) lớn hơn kích thước bộ nhớ vật lý.**",
+      "answer": "Đúng",
+      "explanation": "**ĐÚNG.** Điều kiện xuất hiện `thrashing` theo `W10 tr.41`: $\\sum \\text{size of locality} > \\text{memory size}$."
+    },
+    {
+      "id": "CK2324-2-TL1B",
+      "examCode": "CK-2324-2",
+      "chapter": "ch6",
+      "type": "tf",
+      "origin": "Đề CK-2324-2 · TL Câu 1b",
+      "sourceRef": "W08 tr.26–35",
+      "prompt": "Xác định phát biểu sau là ĐÚNG hay SAI:\n\n**Giải thuật ngăn deadlock sẽ kiểm tra trạng thái cấp phát tài nguyên để đảm bảo hệ thống không rơi vào deadlock.**",
+      "answer": "Sai",
+      "explanation": "**SAI.** Kiểm tra trạng thái cấp phát tài nguyên là việc của **Tránh deadlock (`deadlock avoidance`)**; còn **Ngăn deadlock (`prevention`)** phá bỏ ít nhất 1 trong 4 điều kiện cần (`W08 tr.26–35`)."
+    },
+    {
+      "id": "CK2324-2-TL1C",
+      "examCode": "CK-2324-2",
+      "chapter": "ch7",
+      "type": "tf",
+      "origin": "Đề CK-2324-2 · TL Câu 1c",
+      "sourceRef": "W09 tr.31–32",
+      "prompt": "Xác định phát biểu sau là ĐÚNG hay SAI:\n\n**Cơ chế kết khối (compaction) có thể được sử dụng để giải quyết vấn đề phân mảnh nội.**",
+      "answer": "Sai",
+      "explanation": "**SAI.** `Compaction` chỉ giải quyết **phân mảnh ngoại**, KHÔNG giải quyết được phân mảnh nội (`W09 tr.31–32`)."
+    },
+    {
+      "id": "CK2324-2-TL1D",
+      "examCode": "CK-2324-2",
+      "chapter": "ch5",
+      "type": "tf",
+      "origin": "Đề CK-2324-2 · TL Câu 1d",
+      "sourceRef": "W06-1 tr.29–30",
+      "prompt": "Xác định phát biểu sau là ĐÚNG hay SAI:\n\n**Các giải pháp đồng bộ dựa trên ngắt cần sự hỗ trợ từ phần cứng.**",
+      "answer": "Đúng",
+      "explanation": "**ĐÚNG.** Cơ chế cấm ngắt phụ thuộc trực tiếp vào cơ chế ngắt phần cứng (`W06-1 tr.29–30`)."
+    },
+    {
+      "id": "CK2324-2-TL2A",
+      "examCode": "CK-2324-2",
+      "chapter": "ch8",
+      "type": "fill",
+      "origin": "Đề CK-2324-2 · TL Câu 2a",
+      "sourceRef": "W10 tr.7",
+      "prompt": "Trả lời ngắn bằng tiếng Anh (tối đa 2 từ):\n\nKỹ thuật nào cho phép **xử lý một tiến trình không được nạp toàn bộ vào bộ nhớ vật lý**?",
+      "acceptedAnswers": [
+        "virtual memory"
+      ],
+      "displayAnswer": "virtual memory",
+      "explanation": "**`virtual memory`** (bộ nhớ ảo — `W10 tr.7`)."
+    },
+    {
+      "id": "CK2324-2-TL2B",
+      "examCode": "CK-2324-2",
+      "chapter": "ch6",
+      "type": "fill",
+      "origin": "Đề CK-2324-2 · TL Câu 2b",
+      "sourceRef": "W08 tr.52",
+      "prompt": "Trả lời ngắn bằng tiếng Anh (tối đa 2 từ):\n\nĐể phát hiện deadlock trong trường hợp **mỗi loại tài nguyên chỉ có một thực thể**, cần sử dụng loại đồ thị nào (được tạo ra từ đồ thị cấp phát tài nguyên)?",
+      "acceptedAnswers": [
+        "wait-for",
+        "wait-for graph",
+        "wait for",
+        "wait for graph"
+      ],
+      "displayAnswer": "wait-for graph (hoặc wait-for)",
+      "explanation": "**`wait-for graph`** (đồ thị chờ đợi — `W08 tr.52–53`), xây dựng từ RAG bằng cách bỏ các đỉnh tài nguyên."
+    },
+    {
+      "id": "CK2324-2-TL3A",
+      "examCode": "CK-2324-2",
+      "chapter": "ch7",
+      "type": "essay",
+      "origin": "Đề CK-2324-2 · TL Câu 3a (1đ)",
+      "sourceRef": "W09 tr.23–27",
+      "prompt": "So sánh **`dynamic linking`** và **`dynamic loading`** theo 2 tiêu chí: **(1) thời điểm thực hiện** và **(2) sự hỗ trợ của hệ điều hành**.",
+      "autoFields": [],
+      "solution": "| Tiêu chí | Dynamic linking (Liên kết động) | Dynamic loading (Nạp động) |\n|---|---|---|\n| **Thời điểm thực hiện** | Thực hiện **sau khi đã tạo xong `load module`** (lúc thực thi, khi routine của `external module` `.DLL`/`.so` được gọi lần đầu thông qua `stub`). | Thực hiện **trong lúc thực thi (`run-time`)**, đúng lúc một thủ tục cần được gọi đến thì mới nạp vào RAM. |\n| **Sự hỗ trợ của HĐH** | **Cần sự hỗ trợ của HĐH** để kiểm tra routine đã nằm trong RAM chưa và quản lý chia sẻ mã (`code sharing`) giữa các tiến trình. | **Không cần hỗ trợ đặc biệt từ HĐH**; lập trình viên tự thiết kế hiện thực (HĐH chỉ cung cấp một số thư viện hỗ trợ). |"
+    },
+    {
+      "id": "CK2324-2-TL3B",
+      "examCode": "CK-2324-2",
+      "chapter": "ch5",
+      "type": "essay",
+      "origin": "Đề CK-2324-2 · TL Câu 3b (1đ)",
+      "sourceRef": "W06-2 tr.25",
+      "prompt": "Cho 2 tiểu trình `T1` và `T2`:\n\n```c\nvoid* T1(void* arg) {          void* T2(void* arg) {\n  [A]                            [D]\n  printf(\"1\"); printf(\"2\");      printf(\"3\"); printf(\"4\");\n  [B]                            [E]\n  printf(\"5\"); printf(\"6\");      printf(\"7\"); printf(\"8\\n\");\n  [C]                            [F]\n}\n```\n\nDùng **semaphore** (khai báo, khởi tạo và đặt `wait()`/`signal()` vào các vị trí `[A]..[F]`) để đảm bảo kết quả luôn in ra **`12345678`**.",
+      "autoFields": [
+        {
+          "label": "Số semaphore khởi tạo = 0 cần dùng (tối thiểu 2 nếu tái sử dụng, hoặc 3 theo mỗi bước chuyển)",
+          "placeholder": "VD: 2 hoặc 3",
+          "accepted": [
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "solution": "**Cách chuẩn dễ nhớ nhất (3 semaphore = 1 semaphore cho mỗi bước chuyển thứ tự):**\n- Khai báo: `semaphore s1 = 0, s2 = 0, s3 = 0;`\n- `[A]`: *(trống)* — `T1` in `12` trước.\n- `[B]`: `signal(s1); wait(s2);` — mở `T2` in `34`, rồi đợi `T2` xong `34`.\n- `[C]`: `signal(s3);` — mở `T2` in `78`.\n- `[D]`: `wait(s1);` — đợi `T1` in xong `12`.\n- `[E]`: `signal(s2); wait(s3);` — mở `T1` in `56`, rồi đợi `T1` xong `56`.\n- `[F]`: *(trống)*.\n\n**Cách tối ưu số semaphore (chỉ cần 2 semaphore ping-pong `s1 = 0, s2 = 0`):**\n- Tái sử dụng `s1` cho cả lượt chuyển 1 (`12 → 34`) và lượt chuyển 3 (`56 → 78`): `[B] = signal(s1); wait(s2);`, `[C] = signal(s1);`, `[D] = wait(s1);`, `[E] = signal(s2); wait(s1);`."
+    },
+    {
+      "id": "CK2324-1-Q01",
+      "examCode": "CK-2324-1",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2324-1 · Câu 1",
+      "sourceRef": "W08 tr.11",
+      "prompt": "Trong các điều kiện để xảy ra deadlock, **loại trừ tương hỗ (`mutual exclusion`)** là tình trạng như thế nào?",
+      "options": [
+        "A. Một tiến trình đang giữ ít nhất một tài nguyên và đợi thêm tài nguyên do tiến trình khác giữ.",
+        "B. Tài nguyên không thể bị lấy lại mà chỉ có thể được trả lại từ tiến trình đang giữ tài nguyên đó khi nó muốn.",
+        "C. Ít nhất một tài nguyên được giữ theo chế độ không chia sẻ.",
+        "D. Một tiến trình luôn luôn bị lấy lại tài nguyên mỗi khi deadlock xảy ra."
+      ],
+      "answer": "C",
+      "explanation": "**Loại trừ tương hỗ (`mutual exclusion`)** là ít nhất một tài nguyên được giữ ở chế độ **không chia sẻ (`nonsharable`)** (`W08 tr.11`). A = hold and wait; B = no preemption."
+    },
+    {
+      "id": "CK2324-1-Q02",
+      "examCode": "CK-2324-1",
+      "chapter": "ch8",
+      "type": "mcq",
+      "origin": "Đề CK-2324-1 · Câu 2",
+      "sourceRef": "W10 tr.29–30",
+      "prompt": "Tiến trình được cấp **4 khung trang** (ban đầu trống) và 7 trang ảo (`1..7`), truy xuất theo chuỗi:\n\n`3 2 4 5 7 3 4 6 2 1 3 1 2 7 6 5`\n\nTại thời điểm truy xuất trang nhớ số **6** lần đầu tiên, trang nhớ nào sẽ được chọn làm **`victim page`** theo giải thuật **OPT**?",
+      "options": [
+        "A. 3",
+        "B. 4",
+        "C. 7",
+        "D. 5"
+      ],
+      "answer": "B",
+      "explanation": "4 lượt đầu: `[3, 2, 4, 5]`. Gặp `7` (lượt 5): tương lai có `3`(6), `4`(7), `2`(9), `5`(16) → đẩy `5` → `[3, 2, 4, 7]`. Lượt 6 (`3`), 7 (`4`) đều hit. Gặp `6` đầu tiên (lượt 8): tương lai (`2,1,3,1,2,7,6,5`) có `2`(9), `3`(11), `7`(14), còn **`4` không xuất hiện lại nữa** ⇒ OPT chọn **`4`**!"
+    },
+    {
+      "id": "CK2324-1-Q03",
+      "examCode": "CK-2324-1",
+      "chapter": "ch8",
+      "type": "mcq",
+      "origin": "Đề CK-2324-1 · Câu 3",
+      "sourceRef": "W10 tr.24–25",
+      "prompt": "Với cùng dữ kiện (**4 khung trang** trống, chuỗi `3 2 4 5 7 3 4 6 2 1 3 1 2 7 6 5`): Tại thời điểm truy xuất trang nhớ số **1** lần đầu tiên, có tất cả bao nhiêu **lỗi trang đã xảy ra (không tính lỗi trang khi nạp trang 1)** theo giải thuật **FIFO**?",
+      "options": [
+        "A. 8",
+        "B. 5",
+        "C. 6",
+        "D. 7"
+      ],
+      "answer": "A",
+      "explanation": "Chạy FIFO tới trước trang `1` (lượt 10): `3* [3]`, `2* [3,2]`, `4* [3,2,4]`, `5* [3,2,4,5]` (4 lỗi), `7* -> đẩy 3 [2,4,5,7]` (5), `3* -> đẩy 2 [4,5,7,3]` (6), `4` hit, `6* -> đẩy 4 [5,7,3,6]` (7), `2* -> đẩy 5 [7,3,6,2]` (8). Vậy trước khi nạp `1` đã có **8 lỗi trang**!"
+    },
+    {
+      "id": "CK2324-1-Q04",
+      "examCode": "CK-2324-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2324-1 · Câu 4",
+      "sourceRef": "W06-1 tr.59; W06-2 tr.5, 17",
+      "prompt": "Chọn phát biểu **SAI** trong các phát biểu sau?",
+      "options": [
+        "A. Việc sử dụng khóa mutex có thể gây ra tình trạng busy waiting.",
+        "B. Đối với khóa mutex, các thao tác gọi `acquire()` hoặc `release()` phải được thực hiện đơn nguyên.",
+        "C. Binary semaphore có tác dụng giống với khóa mutex.",
+        "D. Đối với semaphore S, thao tác `signal(S)` được sử dụng khi muốn sử dụng tài nguyên."
+      ],
+      "answer": "D",
+      "explanation": "Muốn sử dụng tài nguyên phải gọi **`wait(S)`** (`W06-2 tr.5`); `signal(S)` dùng khi trả tài nguyên. *(A đúng vì spinlock là mutex có busy waiting.)*"
+    },
+    {
+      "id": "CK2324-1-Q05",
+      "examCode": "CK-2324-1",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2324-1 · Câu 5",
+      "sourceRef": "W09 tr.53–54",
+      "prompt": "Xét hệ thống phân trang dùng TLBs với hit ratio $\\alpha = 0.95$, thời gian tìm trong TLBs $\\varepsilon = 21\\text{ ns}$, và thời gian truy xuất hiệu dụng $\\text{EAT} = 210\\text{ ns}$. Hỏi thời gian một chu kỳ truy xuất bộ nhớ ($x$) là bao nhiêu?",
+      "options": [
+        "A. 189ns",
+        "B. 180ns",
+        "C. 360ns",
+        "D. 199.5ns"
+      ],
+      "answer": "B",
+      "explanation": "$\\text{EAT} = (2 - \\alpha)x + \\varepsilon \\Rightarrow 210 = 1.05x + 21 \\Rightarrow 1.05x = 189 \\Rightarrow x = 189 / 1.05 = \\mathbf{180\\text{ ns}}$."
+    },
+    {
+      "id": "CK2324-1-Q06",
+      "examCode": "CK-2324-1",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2324-1 · Câu 6",
+      "sourceRef": "W09 tr.12",
+      "prompt": "Loại địa chỉ bộ nhớ nào sau đây **tương đương với địa chỉ luận lý**?",
+      "options": [
+        "A. Địa chỉ ảo",
+        "B. Địa chỉ vật lý",
+        "C. Địa chỉ thực",
+        "D. Địa chỉ tuyệt đối"
+      ],
+      "answer": "A",
+      "explanation": "`Địa chỉ luận lý` $\\equiv$ **`địa chỉ ảo`** (`logical / virtual address`, `W09 tr.12`). B, C, D đều tương đương với địa chỉ vật lý."
+    },
+    {
+      "id": "CK2324-1-Q07",
+      "examCode": "CK-2324-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2324-1 · Câu 7",
+      "sourceRef": "W06-2 tr.37–38",
+      "prompt": "Biến điều kiện (`condition variable`) trong monitor **KHÔNG có** đặc điểm nào dưới đây?",
+      "options": [
+        "A. Chỉ có thể thao tác lên biến điều kiện bằng 02 thao tác `wait()` và `signal()`.",
+        "B. Khi thực hiện lệnh `x.wait()`, tiến trình sẽ được chuyển vào hàng đợi trên biến điều kiện `x`.",
+        "C. Biến điều kiện có thể được truy cập từ bên ngoài monitor.",
+        "D. Biến điều kiện được sử dụng nhằm cho phép tiến trình đợi 'trong monitor'."
+      ],
+      "answer": "C",
+      "explanation": "Biến điều kiện khai báo trong monitor và **KHÔNG thể truy cập từ bên ngoài monitor** (`W06-2 tr.37–38`)."
+    },
+    {
+      "id": "CK2324-1-Q08",
+      "examCode": "CK-2324-1",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2324-1 · Câu 8",
+      "sourceRef": "W08 tr.32–37",
+      "prompt": "Giải thuật **tránh deadlock (`deadlock avoidance`)** giúp hệ thống không rơi vào deadlock bằng cách nào?",
+      "options": [
+        "A. Bảo đảm hệ thống không đi đến trạng thái không an toàn.",
+        "B. Không cho phép ít nhất một trong 4 điều kiện cần của deadlock.",
+        "C. Gán một thứ tự cho tất cả các tài nguyên và chỉ cho phép yêu cầu theo thứ tự tăng dần.",
+        "D. Bắt buộc mỗi tiến trình yêu cầu toàn bộ tài nguyên cần thiết một lần trước khi chạy."
+      ],
+      "answer": "A",
+      "explanation": "Tránh deadlock đảm bảo hệ thống **không đi vào trạng thái `unsafe`** (`W08 tr.37`). B, C, D đều là các biện pháp **ngăn deadlock (`prevention`)**."
+    },
+    {
+      "id": "CK2324-1-Q09",
+      "examCode": "CK-2324-1",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2324-1 · Câu 9",
+      "sourceRef": "W09 tr.19–20",
+      "prompt": "Khuyết điểm của việc chuyển đổi địa chỉ lệnh và dữ liệu thành địa chỉ thực tại **thời điểm biên dịch (`compile time`)** là gì?",
+      "options": [
+        "A. Phải tiến hành nạp lại (reload) nếu thay đổi địa chỉ nền.",
+        "B. Phải trì hoãn quá trình chuyển đổi địa chỉ đến thời điểm thực thi.",
+        "C. Phải tiến hành biên dịch lại nếu thay đổi địa chỉ nạp chương trình.",
+        "D. Địa chỉ thực phải được tính toán vào thời điểm viết chương trình."
+      ],
+      "answer": "C",
+      "explanation": "Binding tại `compile time` sinh địa chỉ tuyệt đối → nếu đổi địa chỉ nạp thì **phải biên dịch lại** (`W09 tr.20`). A là khuyết điểm của `load time`."
+    },
+    {
+      "id": "CK2324-1-Q10",
+      "examCode": "CK-2324-1",
+      "chapter": "ch8",
+      "type": "mcq",
+      "origin": "Đề CK-2324-1 · Câu 10",
+      "sourceRef": "W10 tr.22",
+      "prompt": "Mục tiêu cần đạt của các **giải thuật thay thế trang** là gì?",
+      "options": [
+        "A. Xác định số khung trang cần cấp cho mỗi tiến trình.",
+        "B. Tăng số lượng trang nhớ được nạp vào bộ nhớ.",
+        "C. Số lượng lỗi trang nhỏ nhất.",
+        "D. Giảm tình trạng trì trệ do tiến trình không được cấp đủ số lượng khung trang."
+      ],
+      "answer": "C",
+      "explanation": "Mục tiêu trực tiếp của giải thuật thay thế trang là **số lượng lỗi trang (`page fault`) nhỏ nhất** (`W10 tr.22`). A thuộc về bài toán `frame allocation`."
+    },
+    {
+      "id": "CK2324-1-Q11",
+      "examCode": "CK-2324-1",
+      "chapter": "ch8",
+      "type": "mcq",
+      "origin": "Đề CK-2324-1 · Câu 11",
+      "sourceRef": "W10 tr.8–10",
+      "prompt": "Chọn phát biểu **ĐÚNG** về bộ nhớ ảo?",
+      "options": [
+        "A. Nhờ sử dụng bộ nhớ ảo, một tiến trình có thể thực thi ngay cả khi kích thước của nó lớn hơn bộ nhớ thực.",
+        "B. Bộ nhớ ảo là kỹ thuật cho phép tiến trình liên kết đến một module ngoài sau khi đã tạo xong load module.",
+        "C. Khi sử dụng bộ nhớ ảo, số lượng tiến trình trong bộ nhớ ít hơn.",
+        "D. Có hai kỹ thuật cài đặt bộ nhớ ảo là simple paging và demand segmentation."
+      ],
+      "answer": "A",
+      "explanation": "A là ưu điểm của bộ nhớ ảo (`W10 tr.8`). B là `dynamic linking`; C sai vì số tiến trình **nhiều hơn**; D sai vì phải là **`demand paging`** (không phải `simple paging`)."
+    },
+    {
+      "id": "CK2324-1-Q12",
+      "examCode": "CK-2324-1",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2324-1 · Câu 12",
+      "sourceRef": "W09 tr.27",
+      "prompt": "Cơ chế **'chỉ khi nào cần được gọi đến thì một thủ tục mới được nạp vào bộ nhớ chính'** được gọi là gì?",
+      "options": [
+        "A. Static linking",
+        "B. Dynamic loading",
+        "C. Static fragmentation",
+        "D. Dynamic linking"
+      ],
+      "answer": "B",
+      "explanation": "Định nghĩa chuẩn của **Nạp động (`Dynamic loading`)** tại `W09 tr.27`."
+    },
+    {
+      "id": "CK2324-1-Q13",
+      "examCode": "CK-2324-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2324-1 · Câu 13",
+      "sourceRef": "W06-1 tr.51–55",
+      "prompt": "Để đảm bảo giải pháp **Peterson** hoạt động chính xác trên kiến trúc máy tính hiện đại, cần sử dụng công cụ nào sau đây?",
+      "options": [
+        "A. Memory model.",
+        "B. Memory barrier.",
+        "C. Liveness.",
+        "D. Disable interrupt."
+      ],
+      "answer": "B",
+      "explanation": "Dùng **`Memory barrier`** để ngăn ảnh hưởng của việc sắp xếp lại lệnh trên kiến trúc hiện đại (`W06-1 tr.51–55`)."
+    },
+    {
+      "id": "CK2324-1-Q14",
+      "examCode": "CK-2324-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2324-1 · Câu 14",
+      "sourceRef": "W06-1 tr.15–16",
+      "prompt": "Hiện tượng xảy ra khi các tiến trình cùng truy cập đồng thời vào dữ liệu chia sẻ được gọi là gì?",
+      "options": [
+        "A. Race condition.",
+        "B. Critical section.",
+        "C. Mutual exclusion.",
+        "D. Remainder section."
+      ],
+      "answer": "A",
+      "explanation": "**`Race condition`** (`W06-1 tr.15–16`)."
+    },
+    {
+      "id": "CK2324-1-Q15",
+      "examCode": "CK-2324-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2324-1 · Câu 15",
+      "sourceRef": "W06-1 tr.47–51",
+      "prompt": "Trên các kiến trúc máy tính hiện đại, với các tiến trình đa tiểu trình, giải pháp đồng bộ **Peterson** có thể hoạt động không chính xác là do nguyên nhân nào?",
+      "options": [
+        "A. Tốc độ thực thi của các tiểu trình khác nhau.",
+        "B. Vi xử lý và/hoặc trình biên dịch sắp xếp lại các thao tác (lệnh) độc lập với nhau, dẫn đến kết quả không nhất quán hoặc không dự đoán được.",
+        "C. Các lệnh hợp ngữ load và store (dùng khi cài đặt giải pháp Peterson) có thể bị cắt ngang.",
+        "D. Không thể vô hiệu hóa ngắt khi có nhiều hơn 2 tiểu trình đang thực thi trong vùng tranh chấp."
+      ],
+      "answer": "B",
+      "explanation": "Nguyên nhân chính là **`instruction reordering`** — vi xử lý và/hoặc trình biên dịch sắp xếp lại các lệnh đọc/ghi độc lập (`W06-1 tr.47–51`)."
+    },
+    {
+      "id": "CK2324-1-Q16",
+      "examCode": "CK-2324-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2324-1 · Câu 16",
+      "sourceRef": "W06-2 tr.52–53",
+      "prompt": "Một bạn sinh viên giải quyết bài toán `bounded-buffer` chỉ dùng 2 semaphore `empty = n` và `full = 0` như sau:\n\n```c\n// Producer              // Consumer\nwait(empty);             wait(full);\n// add to buffer[]       // remove from buffer[]\ncount++;                 count--;\nsignal(full);            signal(empty);\n```\n\nNhận xét nào sau đây là **ĐÚNG** về lời giải này?",
+      "options": [
+        "A. Tình trạng busy waiting vẫn có thể xuất hiện.",
+        "B. Vùng tranh chấp đã bị bỏ qua nên kết quả đồng bộ không đảm bảo loại trừ tương hỗ.",
+        "C. Tiến trình Producer vẫn có thể thêm phần tử khi buffer đã đầy.",
+        "D. Lời giải này đáp ứng đầy đủ các yêu cầu của bài toán đồng bộ bounded-buffer."
+      ],
+      "answer": "B",
+      "explanation": "Lời giải thiếu `semaphore mutex = 1` bảo vệ vùng tranh chấp (`buffer[]` và `count`), nên Producer và Consumer có thể truy cập đồng thời gây mất loại trừ tương hỗ (`W06-2 tr.52–53`)."
+    },
+    {
+      "id": "CK2324-1-Q18",
+      "examCode": "CK-2324-1",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2324-1 · Câu 18",
+      "sourceRef": "W08 tr.16–23",
+      "prompt": "Chọn phát biểu **ĐÚNG** về đồ thị cấp phát tài nguyên (RAG)?",
+      "options": [
+        "A. Đồ thị cấp phát tài nguyên không có chu trình thì có thể có deadlock.",
+        "B. Tập đỉnh của đồ thị cấp phát tài nguyên bao gồm ba loại: các tiến trình, các loại tài nguyên và các thông số hệ thống.",
+        "C. Tập cạnh gồm hai loại: cạnh cấp phát và cạnh yêu cầu, trong đó cạnh yêu cầu đi từ loại tài nguyên sang tiến trình.",
+        "D. Đồ thị cấp phát tài nguyên có chu trình thì có deadlock nếu mỗi loại tài nguyên chỉ có một thực thể."
+      ],
+      "answer": "D",
+      "explanation": "D đúng chuẩn theo `W08 tr.23`. A sai (không chu trình → chắc chắn không deadlock); B sai (chỉ có 2 loại đỉnh); C sai (cạnh yêu cầu đi từ tiến trình → tài nguyên $P_i \\to R_j$)."
+    },
+    {
+      "id": "CK2324-1-Q19",
+      "examCode": "CK-2324-1",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2324-1 · Câu 19",
+      "sourceRef": "W08 tr.59–60",
+      "prompt": "Khi deadlock xảy ra, nếu muốn phục hồi bằng cách **chấm dứt tiến trình**, cần thực hiện việc này như thế nào sao cho hiệu quả?",
+      "options": [
+        "A. Chấm dứt toàn bộ tiến trình bị deadlock.",
+        "B. Chấm dứt lần lượt từng tiến trình cho đến khi không còn deadlock.",
+        "C. Chấm dứt các tiến trình không bị deadlock.",
+        "D. Chọn ngẫu nhiên một tiến trình bị deadlock và chỉ chấm dứt tiến trình này."
+      ],
+      "answer": "B",
+      "explanation": "Theo `W08 tr.59–60`, chấm dứt toàn bộ rất tốn kém; cách hiệu quả hơn là **chấm dứt lần lượt từng tiến trình** rồi kiểm tra lại cho đến khi phá vỡ chu trình deadlock."
+    },
+    {
+      "id": "CK2324-1-Q21",
+      "examCode": "CK-2324-1",
+      "chapter": "ch8",
+      "type": "mcq",
+      "origin": "Đề CK-2324-1 · Câu 21",
+      "sourceRef": "W10 tr.41",
+      "prompt": "**Tập các trang nhớ được tham chiếu gần nhau** được gọi là gì?",
+      "options": [
+        "A. Locality.",
+        "B. Working set.",
+        "C. Thrashing.",
+        "D. Page faults."
+      ],
+      "answer": "A",
+      "explanation": "**`Locality`** (cục bộ — `W10 tr.41`). `Working set` là tập các trang trong cửa sổ $\\Delta$ dùng để xấp xỉ locality."
+    },
+    {
+      "id": "CK2324-1-Q22",
+      "examCode": "CK-2324-1",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2324-1 · Câu 22",
+      "sourceRef": "W09 tr.39",
+      "prompt": "Bộ nhớ chính có các phân vùng cố định: `1 (405 KB)`, `2 (260 KB)`, `3 (350 KB)`, `4 (240 KB)`, `5 (365 KB)`, `6 (340 KB)`. Biết **con trỏ đang nằm ở vùng nhớ 3**, vùng nhớ 3 đã cấp phát, các vùng khác trống. Dùng giải thuật **`first-fit`**, tiến trình `P (230 KB)` và `Q (335 KB)` (theo thứ tự) được cấp phát các vùng nhớ nào?",
+      "options": [
+        "A. P vào vùng 1 (405 KB), Q vào vùng 3 (350 KB).",
+        "B. P vào vùng 2 (260 KB), Q vào vùng 5 (365 KB).",
+        "C. P vào vùng 4 (240 KB), Q vào vùng 6 (340 KB).",
+        "D. P vào vùng 1 (405 KB), Q vào vùng 5 (365 KB)."
+      ],
+      "answer": "D",
+      "explanation": "**Bẫy con trỏ!** `First-fit` luôn quét **từ vùng 1** (bỏ qua vị trí con trỏ 3):\n- `P (230 KB)` → vùng trống đầu tiên $\\ge 230$ là **vùng 1 (405 KB)**.\n- `Q (335 KB)` → vùng 1 đã cấp, vùng 2 (260 < 335), vùng 3 đã cấp, vùng 4 (240 < 335) → vùng trống đầu tiên $\\ge 335$ là **vùng 5 (365 KB)**."
+    },
+    {
+      "id": "CK2324-1-Q23",
+      "examCode": "CK-2324-1",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2324-1 · Câu 23",
+      "sourceRef": "W08 tr.52–53",
+      "prompt": "Chọn phát biểu **SAI** về đồ thị `wait-for`?",
+      "options": [
+        "A. Các đỉnh trong đồ thị wait-for là các tiến trình.",
+        "B. Giải thuật phát hiện chu trình trong đồ thị wait-for có thời gian chạy là $O(n^3)$, với $n$ là số đỉnh của đồ thị.",
+        "C. Nếu đồ thị wait-for có chu trình thì tồn tại deadlock.",
+        "D. Cạnh trong đồ thị wait-for có hướng từ đỉnh $P_i$ sang $P_j$ nếu tiến trình $P_i$ chờ tài nguyên từ tiến trình $P_j$."
+      ],
+      "answer": "B",
+      "explanation": "Độ phức tạp tìm chu trình trong đồ thị `wait-for` là **$O(n^2)$**, KHÔNG phải $O(n^3)$ (`W08 tr.52`)."
+    },
+    {
+      "id": "CK2324-1-Q24",
+      "examCode": "CK-2324-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2324-1 · Câu 24",
+      "sourceRef": "W06-2 tr.67, 70",
+      "prompt": "Chọn phát biểu **ĐÚNG** về bài toán đồng bộ các triết gia ăn tối (`Dining-Philosopher`)?",
+      "options": [
+        "A. Nếu chỉ cho phép tối đa 4 triết gia ngồi vào bàn thì có thể tránh được cả deadlock và starvation.",
+        "B. Không có giải pháp nào có thể tránh được deadlock.",
+        "C. Nếu chỉ cho phép triết gia cầm đũa khi cả 2 chiếc đũa đã sẵn sàng thì có thể tránh được deadlock nhưng starvation vẫn có thể xảy ra.",
+        "D. Giải pháp bất đối xứng có thể tránh được starvation nhưng không tránh được deadlock."
+      ],
+      "answer": "C",
+      "explanation": "Cả 3 giải pháp semaphore cải tiến và Monitor đều **tránh được deadlock**, nhưng **starvation vẫn có thể xảy ra** (`W06-2 tr.67, 70`)."
+    },
+    {
+      "id": "CK2324-1-Q25",
+      "examCode": "CK-2324-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2324-1 · Câu 25",
+      "sourceRef": "W06-2 tr.4, 19, 28–32",
+      "prompt": "Chọn phát biểu **ĐÚNG** về semaphore?",
+      "options": [
+        "A. Giá trị của semaphore S, nếu là số dương, thể hiện số lượng tiến trình/tiểu trình đang đợi trên S.",
+        "B. Khi sử dụng semaphore, thứ tự của các lệnh `wait()` và `signal()` hay giá trị khởi tạo của semaphore có thể ảnh hưởng đến tính đúng đắn hay hiệu suất của chương trình.",
+        "C. Bản chất của semaphore là một biến số thực.",
+        "D. Khi cài đặt semaphore, đoạn mã định nghĩa các lệnh `wait()` và `signal()` không phải là vùng tranh chấp."
+      ],
+      "answer": "B",
+      "explanation": "B đúng theo `W06-2 tr.30–32`. A sai (chỉ số âm $|S|$ mới là số tiến trình đang đợi); C sai (biến số nguyên); D sai (thân `wait()`/`signal()` **CÓ** là vùng tranh chấp)."
+    },
+    {
+      "id": "CK2324-1-TL1",
+      "examCode": "CK-2324-1",
+      "chapter": "ch6",
+      "type": "essay",
+      "origin": "Đề CK-2324-1 · TL Câu 1 (1đ)",
+      "sourceRef": "W08 tr.42–46",
+      "prompt": "Xét hệ thống 5 tiến trình $P_1..P_5$ và 4 loại tài nguyên $R_1..R_4$ tại $t_0$:\n\n| Tiến trình | Allocation ($R_1..R_4$) | Max ($R_1..R_4$) | Available |\n|---|---|---|---|\n| P1 | 2 2 1 3 | 5 2 4 3 | 3 3 4 5 |\n| P2 | 4 2 1 1 | 4 4 6 2 | |\n| P3 | 2 5 4 1 | 3 6 5 7 | |\n| P4 | 1 4 2 3 | 4 6 4 6 | |\n| P5 | 1 2 3 4 | 1 5 7 4 | |\n\nNếu tiến trình **$P_4$ yêu cầu thêm `(2, 2, 1, 3)`**, hệ thống có đáp ứng không? Giải thích tại sao?",
+      "autoFields": [
+        {
+          "label": "Hệ thống có đáp ứng không? (ghi Co hoặc Khong)",
+          "placeholder": "VD: Co",
+          "accepted": [
+            "co",
+            "có",
+            "yes",
+            "safe",
+            "dap ung",
+            "đáp ứng"
+          ]
+        }
+      ],
+      "solution": "**1. Tính `Need = Max - Allocation` ban đầu:**\n- `P1(3,0,3,0)`, `P2(0,2,5,1)`, `P3(1,1,1,6)`, `P4(3,2,2,3)`, `P5(0,3,4,0)`.\n\n**2. Kiểm 2 điều kiện đầu cho `Request[P4] = (2,2,1,3)`:**\n- `Req <= Need[P4]`: `(2,2,1,3) <= (3,2,2,3)` ✅\n- `Req <= Available`: `(2,2,1,3) <= (3,3,4,5)` ✅\n\n**3. Giả định cấp phát:**\n- `Available' = (1, 1, 3, 2)`\n- `Alloc'[P4] = (3, 6, 3, 6)`, `Need'[P4] = (1, 0, 1, 0)`.\n\n**4. Chạy Safety Algorithm với `Work = (1, 1, 3, 2)`:**\n- Chọn `P4` (`Need(1,0,1,0) <= Work`) → `Work = (4, 7, 6, 8)`.\n- Từ đây `Work = (4,7,6,8)` lớn hơn `Need` của toàn bộ `P5, P1, P2, P3` ⇒ tồn tại chuỗi an toàn, VD $\\langle P_4, P_5, P_1, P_2, P_3 \\rangle$.\n- **Kết luận: CÓ đáp ứng** vì trạng thái mới là **Safe**."
+    },
+    {
+      "id": "CK2324-1-TL2",
+      "examCode": "CK-2324-1",
+      "chapter": "ch7",
+      "type": "essay",
+      "origin": "Đề CK-2324-1 · TL Câu 2 (1đ)",
+      "sourceRef": "W09 tr.44–46, 60",
+      "prompt": "Một không gian địa chỉ ảo có **`128` trang**, mỗi trang có kích thước **`4096` byte** được ánh xạ vào bộ nhớ vật lý có **`64` khung trang**.\n\na. Có tất cả bao nhiêu địa chỉ ảo trong không gian này?\nb. Mỗi mục (entry) trong bảng phân trang cần ít nhất bao nhiêu **bit**, nếu mỗi mục cần thêm **1 bit** để biểu diễn trang hợp lệ/bất hợp lệ?",
+      "autoFields": [
+        {
+          "label": "Ý (a): Tổng số địa chỉ ảo (ghi 524288 hoặc 2^19)",
+          "placeholder": "VD: 524288",
+          "accepted": [
+            "524288",
+            "524,288",
+            "524.288",
+            "2^19",
+            "512k",
+            "512kb",
+            "512 kb"
+          ]
+        },
+        {
+          "label": "Ý (b): Số bit tối thiểu của 1 mục bảng trang",
+          "placeholder": "VD: 7",
+          "accepted": [
+            "7",
+            "7 bit",
+            "7 bits"
+          ]
+        }
+      ],
+      "solution": "**Ý (a):** Tổng số địa chỉ ảo $= (\\text{số trang}) \\times (\\text{kích thước trang}) = 128 \\times 4096 = 2^7 \\times 2^{12} = 2^{19} = \\mathbf{524{,}288}$ địa chỉ ảo.\n\n**Ý (b):** Bộ nhớ vật lý có $64 = 2^6$ khung trang $\\implies$ cần $k = 6$ bit để lưu chỉ số khung `f`. Cộng thêm 1 bit `valid/invalid` $\\implies$ cần ít nhất $6 + 1 = \\mathbf{7\\text{ bit}}$ cho mỗi mục."
+    },
+    {
+      "id": "CK2324-1-TL3",
+      "examCode": "CK-2324-1",
+      "chapter": "ch7",
+      "type": "essay",
+      "origin": "Đề CK-2324-1 · TL Câu 3 (0.5đ)",
+      "sourceRef": "W09 tr.41, 61",
+      "prompt": "Khi sử dụng cơ chế **phân trang (`paging`)**, tình trạng **phân mảnh** có xuất hiện không? Mô tả và giải thích rõ câu trả lời (có thể kèm ví dụ minh họa).",
+      "autoFields": [
+        {
+          "label": "Phân trang có phân mảnh nội hay ngoại? (ghi 'phan manh noi')",
+          "placeholder": "VD: phan manh noi",
+          "accepted": [
+            "phan manh noi",
+            "phân mảnh nội",
+            "internal fragmentation",
+            "co, phan manh noi",
+            "có, phân mảnh nội"
+          ]
+        }
+      ],
+      "solution": "- **CÓ** xuất hiện phân mảnh — cụ thể là **phân mảnh nội (`internal fragmentation`)**, và **KHÔNG có phân mảnh ngoại (`external fragmentation`)** (`W09 tr.41, 61`).\n- **Giải thích:** Vì bộ nhớ được cấp phát không liên tục theo từng khung trang cố định nên không bị phân mảnh ngoại. Tuy nhiên, nếu kích thước tiến trình không chia hết cho kích thước trang thì **khung trang cuối cùng** sẽ dư một phần không dùng hết (phân mảnh nội).\n- **Ví dụ (`W09 tr.61`):** Trang `2048 B`, tiến trình `10468 B` cần 6 khung (`12288 B`) → khung chứa trang cuối bị dư $12288 - 10468 = 1820\\text{ B}$ phân mảnh nội."
+    },
+    {
+      "id": "CK2223-1-Q01",
+      "examCode": "CK-2223-1",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2223-1 · Câu 1",
+      "sourceRef": "W09 tr.41, 49",
+      "prompt": "Chọn phát biểu **ĐÚNG** về cơ chế phân trang?",
+      "options": [
+        "A. Bộ nhớ vật lý được chia thành các khung trang còn bộ nhớ luận lý được chia thành các trang.",
+        "B. Hệ điều hành tạo một bảng phân trang cho tất cả các tiến trình.",
+        "C. Thanh ghi page-table length (PTLR) xác định vị trí của bảng phân trang.",
+        "D. Kích thước của bảng phân trang được xác định bởi thanh ghi page-table base (PTBR)."
+      ],
+      "answer": "A",
+      "explanation": "A đúng (`W09 tr.41`). B sai (paging chuẩn mỗi tiến trình có bảng trang riêng); C & D bị đảo ngược vai trò **`PTBR`** (vị trí) và **`PTLR`** (kích thước)."
+    },
+    {
+      "id": "CK2223-1-Q02",
+      "examCode": "CK-2223-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2223-1 · Câu 2",
+      "sourceRef": "W06-1 tr.28",
+      "prompt": "Các giải pháp đồng bộ được chia thành những nhóm nào?",
+      "options": [
+        "A. Busy Waiting – Sleep & Wakeup.",
+        "B. Busy Waiting – Circular Wait.",
+        "C. Sleep & Wakeup – Hold & Wait.",
+        "D. Sleep & Wakeup – Mutual Exclusion."
+      ],
+      "answer": "A",
+      "explanation": "Hai nhóm theo sự hỗ trợ của HĐH: **`Busy Waiting`** và **`Sleep & Wakeup`** (`W06-1 tr.28`)."
+    },
+    {
+      "id": "CK2223-1-Q03",
+      "examCode": "CK-2223-1",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2223-1 · Câu 3",
+      "sourceRef": "W09 tr.44–46",
+      "prompt": "Hệ thống phân trang có kích thước trang và khung trang là `1024 byte`. Biết các trang `1, 2, 3, 4` lần lượt được nạp vào khung `5, 2, 4, 1`. Hỏi địa chỉ vật lý **`5524`** nằm trong trang nào của bộ nhớ luận lý?",
+      "options": [
+        "A. 1",
+        "B. 2",
+        "C. 3",
+        "D. 4"
+      ],
+      "answer": "A",
+      "explanation": "Khung $f = \\lfloor 5524 / 1024 \\rfloor = 5$ (dư $d = 404$). Tra bảng thấy khung `5` chứa **trang `1`**."
+    },
+    {
+      "id": "CK2223-1-Q04",
+      "examCode": "CK-2223-1",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2223-1 · Câu 4",
+      "sourceRef": "W08 tr.7, 23, 35–37",
+      "prompt": "Chọn phát biểu **SAI** trong các phát biểu sau?",
+      "options": [
+        "A. Nếu hệ thống đang ở trạng thái an toàn thì tồn tại ít nhất một chuỗi thứ tự an toàn trong hệ thống.",
+        "B. Nếu đồ thị cấp phát tài nguyên có chu trình thì có deadlock xảy ra.",
+        "C. Nếu hệ thống đang ở trạng thái không an toàn thì có thể xảy ra deadlock.",
+        "D. Một tiến trình gọi là deadlock nếu nó đang đợi một sự kiện mà sẽ không bao giờ xảy ra."
+      ],
+      "answer": "B",
+      "explanation": "B **SAI** vì thiếu điều kiện *'mỗi loại tài nguyên chỉ có 1 thực thể'* (`W08 tr.23`)."
+    },
+    {
+      "id": "CK2223-1-Q05",
+      "examCode": "CK-2223-1",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2223-1 · Câu 5",
+      "sourceRef": "W08 tr.20–23",
+      "prompt": "Hệ thống nào dưới đây **có deadlock** xảy ra?\n\n- **(1)** 3 tiến trình `P1, P2, P3` và 3 loại `R1, R2, R3` (mỗi loại 1 thực thể): `P1` giữ `1 R1`, xin `1 R3`; `P2` giữ `1 R2`, xin `1 R3`; `P3` giữ `1 R3`, xin `1 R1`.\n- **(2)** 3 tiến trình `P1, P2, P3` và 2 loại `R1, R2` (mỗi loại 1 thực thể): `P1` giữ `1 R1`, xin `1 R2`; `P2` giữ `1 R2`; `P3` xin `1 R2`.\n- **(3)** 3 tiến trình `P1, P2, P3` và 2 loại `R1, R2` (mỗi loại 2 thực thể): `P1` xin `1 R1, 1 R2`; `P2` giữ `1 R1, 1 R2`; `P3` giữ `1 R1, 1 R2`.",
+      "options": [
+        "A. (1)",
+        "B. (1) và (2)",
+        "C. (2)",
+        "D. (3)"
+      ],
+      "answer": "A",
+      "explanation": "Hệ thống **(1)** có chu trình $P_1 \\to R_3 \\to P_3 \\to R_1 \\to P_1$ trên tài nguyên 1 thực thể ⇒ **deadlock**. Ở (2) có `P2` không xin thêm; ở (3) có `P2` và `P3` đều không xin thêm nên xong và trả tài nguyên cho `P1`."
+    },
+    {
+      "id": "CK2223-1-Q06",
+      "examCode": "CK-2223-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2223-1 · Câu 6",
+      "sourceRef": "W06-2 tr.65–66",
+      "prompt": "Xét giải pháp dùng semaphore (`chopstick[5] = {1,1,1,1,1}`) cho bài toán các triết gia ăn tối:\n\n```c\n// Triết gia thứ i:\ndo {\n    wait(chopstick[i]);\n    wait(chopstick[(i + 1) % 5]);\n    /* eat */\n    signal(chopstick[i]);\n    signal(chopstick[(i + 1) % 5]);\n    /* think */\n} while (1);\n```\n\nChọn phát biểu **ĐÚNG** về giải pháp này?",
+      "options": [
+        "A. Giải pháp này có thể gây ra deadlock.",
+        "B. Giải pháp này cho phép tất cả các triết gia có thể ăn tối cùng một lúc.",
+        "C. Giải pháp này cho phép triết gia cầm các đũa chỉ khi cả hai chiếc đũa đều sẵn sàng.",
+        "D. Giải pháp này không gây ra deadlock nhưng có thể gây ra starvation."
+      ],
+      "answer": "A",
+      "explanation": "Nếu cả 5 triết gia đồng thời chạy `wait(chopstick[i])` thì mỗi người cầm 1 chiếc đũa trái và chờ mãi chiếc đũa phải → **deadlock** (`W06-2 tr.65–66`)."
+    },
+    {
+      "id": "CK2223-1-Q07",
+      "examCode": "CK-2223-1",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2223-1 · Câu 7",
+      "sourceRef": "W08 tr.42",
+      "prompt": "Xét hệ thống 5 tiến trình $P_1..P_5$ và 4 loại tài nguyên $R_1..R_4$ tại $t_0$:\n\n| Tiến trình | Allocation ($R_1..R_4$) | Max ($R_1..R_4$) | Available |\n|---|---|---|---|\n| P1 | 1 2 2 1 | 3 2 4 3 | 3 4 3 3 |\n| P2 | 3 2 4 3 | 5 3 6 4 | |\n| P3 | 5 1 2 2 | 7 5 5 5 | |\n| P4 | 3 1 2 1 | 3 4 7 6 | |\n| P5 | 1 2 1 4 | 4 6 3 7 | |\n\nLựa chọn nào dưới đây **KHÔNG phải** là một chuỗi an toàn của hệ thống?",
+      "options": [
+        "A. <P5, P1, P4, P2, P3>",
+        "B. <P2, P4, P3, P1, P5>",
+        "C. <P3, P4, P1, P2, P5>",
+        "D. <P1, P4, P2, P5, P3>"
+      ],
+      "answer": "D",
+      "explanation": "`Need`: `P1(2,0,2,2)`, `P2(2,1,2,1)`, `P3(2,4,3,3)`, `P4(0,3,5,5)`, `P5(3,4,2,3)`. Xét D với `Work=(3,4,3,3)`: `P1` xong → `Work=(4,6,5,4)`. Kế tiếp là `P4` nhưng `Need[P4]=(0,3,5,5)` có `R4 = 5 > 4` ⇒ **không chạy được `P4`** → D sai (A, B, C đều hợp lệ)."
+    },
+    {
+      "id": "CK2223-1-Q08",
+      "examCode": "CK-2223-1",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2223-1 · Câu 8",
+      "sourceRef": "W09 tr.39",
+      "prompt": "Bộ nhớ chính có các phân vùng cố định: `1 (250 KB)`, `2 (150 KB)`, `3 (180 KB)`, `4 (320 KB)`, `5 (360 KB)`. Biết **con trỏ đang nằm ở vùng nhớ 3**, vùng 3 đã cấp phát, các vùng khác trống. Tiến trình `P (240 KB)` sẽ được cấp phát vùng nhớ nào nếu dùng **`first-fit`**?",
+      "options": [
+        "A. 4",
+        "B. 3",
+        "C. 5",
+        "D. 1"
+      ],
+      "answer": "D",
+      "explanation": "`First-fit` luôn quét từ **vùng 1** (bỏ qua con trỏ ở vùng 3): vùng `1 (250 KB) >= 240 KB` và đang trống ⇒ cấp **vùng 1** (`W09 tr.39`)."
+    },
+    {
+      "id": "CK2223-1-Q09",
+      "examCode": "CK-2223-1",
+      "chapter": "ch8",
+      "type": "mcq",
+      "origin": "Đề CK-2223-1 · Câu 9",
+      "sourceRef": "W10 tr.10",
+      "prompt": "Cho các yêu cầu sau:\n1. Kích thước mỗi tiến trình là cố định và phải xác định trước khi nạp vào bộ nhớ.\n2. Hệ điều hành phải quản lý sự di chuyển của trang/đoạn giữa bộ nhớ chính và bộ nhớ thứ cấp.\n3. Kích thước các tiến trình phải nhỏ hơn kích thước bộ nhớ vật lý.\n\nYêu cầu nào là **điều kiện cần** để cài đặt bộ nhớ ảo?",
+      "options": [
+        "A. (1)",
+        "B. (2)",
+        "C. (2) và (3)",
+        "D. (1) và (2)"
+      ],
+      "answer": "B",
+      "explanation": "Chỉ có **(2)** là 1 trong 2 điều kiện cần (`W10 tr.10`); điều kiện còn lại là phần cứng hỗ trợ paging/segmentation. (1) và (3) đều sai."
+    },
+    {
+      "id": "CK2223-1-Q10",
+      "examCode": "CK-2223-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2223-1 · Câu 10",
+      "sourceRef": "W06-2 tr.37–38",
+      "prompt": "Để cho phép một tiến trình đợi trong monitor, cần phải khai báo loại biến nào?",
+      "options": [
+        "A. Biến điều kiện.",
+        "B. Biến cục bộ.",
+        "C. Biến hàng đợi.",
+        "D. Biến thủ tục."
+      ],
+      "answer": "A",
+      "explanation": "Khai báo **biến điều kiện (`condition variable`)** với hai thao tác `wait()` và `signal()` (`W06-2 tr.37–38`)."
+    },
+    {
+      "id": "CK2223-1-Q11",
+      "examCode": "CK-2223-1",
+      "chapter": "ch8",
+      "type": "mcq",
+      "origin": "Đề CK-2223-1 · Câu 11",
+      "sourceRef": "W10 tr.13",
+      "prompt": "Kỹ thuật cài đặt bộ nhớ ảo nào sau đây cho phép **các trang của tiến trình chỉ được nạp vào bộ nhớ chính khi được yêu cầu**?",
+      "options": [
+        "A. Dynamic loading.",
+        "B. Dynamic linking.",
+        "C. Demand paging.",
+        "D. Frame allocation."
+      ],
+      "answer": "C",
+      "explanation": "**`Demand paging`** (`W10 tr.13`). Đừng nhầm với `Dynamic loading` (nạp thủ tục của lập trình viên)."
+    },
+    {
+      "id": "CK2223-1-Q12",
+      "examCode": "CK-2223-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2223-1 · Câu 12",
+      "sourceRef": "W06-1 tr.28–30",
+      "prompt": "Giải pháp đồng bộ nào sau đây **KHÔNG cùng nhóm** với tất cả các giải pháp còn lại?\n*(Lưu ý: đề gốc in thừa 1 chữ 'không' — đã đọc theo nghĩa đúng của câu hỏi phân nhóm)*",
+      "options": [
+        "A. Semaphore.",
+        "B. Monitor.",
+        "C. Critical Region.",
+        "D. Cấm ngắt."
+      ],
+      "answer": "D",
+      "explanation": "Semaphore, Monitor và Critical Region đều thuộc nhóm **`Sleep & Wakeup`** (cần HĐH hỗ trợ); riêng **Cấm ngắt** thuộc nhóm **`Busy waiting`** (`W06-1 tr.28–30`)."
+    },
+    {
+      "id": "CK2223-1-Q13",
+      "examCode": "CK-2223-1",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2223-1 · Câu 13",
+      "sourceRef": "W09 tr.44–46",
+      "prompt": "Xét không gian địa chỉ ảo có `128` trang, mỗi trang `4096 byte`, ánh xạ vào bộ nhớ vật lý có `32` khung trang.\n\n**Chỉ số khung (`f`) được biểu diễn bởi bao nhiêu bit?**",
+      "options": [
+        "A. 5",
+        "B. 7",
+        "C. 19",
+        "D. 11"
+      ],
+      "answer": "A",
+      "explanation": "Có $32 = 2^5$ khung trang $\\implies$ chỉ số khung `f` cần $k = \\log_2(32) = \\mathbf{5\\text{ bit}}$."
+    },
+    {
+      "id": "CK2223-1-Q14",
+      "examCode": "CK-2223-1",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2223-1 · Câu 14",
+      "sourceRef": "W09 tr.44–46",
+      "prompt": "Với cùng dữ kiện (`128` trang, mỗi trang `4096 byte`, `32` khung trang): **Kích thước bảng phân trang là bao nhiêu byte**, nếu mỗi mục cần `4 byte`?",
+      "options": [
+        "A. 128",
+        "B. 4096",
+        "C. 512",
+        "D. 32"
+      ],
+      "answer": "C",
+      "explanation": "Số mục = số trang ảo = `128`. Kích thước bảng trang $= 128 \\times 4\\text{ byte} = \\mathbf{512\\text{ byte}}$."
+    },
+    {
+      "id": "CK2223-1-Q15",
+      "examCode": "CK-2223-1",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2223-1 · Câu 15",
+      "sourceRef": "W09 tr.53–54",
+      "prompt": "Hệ thống phân trang dùng TLBs: khi hit ratio $\\alpha = 0.8$ thì $\\text{EAT} = 240\\text{ ns}$, biết chu kỳ truy xuất RAM $x = 180\\text{ ns}$. Hỏi nếu $\\alpha = 0.95$ thì **EAT bằng bao nhiêu**?",
+      "options": [
+        "A. 216ns",
+        "B. 213ns",
+        "C. 171ns",
+        "D. 189ns"
+      ],
+      "answer": "B",
+      "explanation": "Bước 1 tìm $\\varepsilon$: $240 = (2 - 0.8) \\times 180 + \\varepsilon = 216 + \\varepsilon \\Rightarrow \\varepsilon = 24\\text{ ns}$.\nBước 2 tính với $\\alpha = 0.95$: $\\text{EAT} = (2 - 0.95) \\times 180 + 24 = 189 + 24 = \\mathbf{213\\text{ ns}}$."
+    },
+    {
+      "id": "CK2223-1-Q16",
+      "examCode": "CK-2223-1",
+      "chapter": "ch8",
+      "type": "mcq",
+      "origin": "Đề CK-2223-1 · Câu 16",
+      "sourceRef": "W10 tr.31–32",
+      "prompt": "Trong giải thuật thay trang **LRU**, trang được chọn để thay thế có đặc điểm gì?",
+      "options": [
+        "A. Trang nhớ có thời điểm tham chiếu nhỏ nhất.",
+        "B. Trang nhớ được tham chiếu trễ nhất trong tương lai.",
+        "C. Trang nhớ đầu tiên được nạp vào hệ thống.",
+        "D. Trang nhớ vừa được thay thế gần đây nhất."
+      ],
+      "answer": "A",
+      "explanation": "**LRU** thay trang lâu nhất chưa dùng — tức có **thời điểm tham chiếu gần nhất nhỏ nhất** (`W10 tr.31–32`). B là OPT; C là FIFO."
+    },
+    {
+      "id": "CK2223-1-Q17",
+      "examCode": "CK-2223-1",
+      "chapter": "ch8",
+      "type": "mcq",
+      "origin": "Đề CK-2223-1 · Câu 17",
+      "sourceRef": "W10 tr.43–47",
+      "prompt": "Chọn phát biểu **SAI** về giải pháp tập làm việc (`Working-Set`)?",
+      "options": [
+        "A. Nếu tổng kích thước tất cả các tập làm việc nhỏ hơn số khung trang của hệ thống thì một trong các tiến trình đang thực thi sẽ bị tạm dừng.",
+        "B. Giải pháp tập làm việc được thiết kế dựa trên nguyên lý cục bộ.",
+        "C. Mục tiêu của giải pháp tập làm việc là xác định tiến trình thực sự sử dụng bao nhiêu khung trang.",
+        "D. Giải pháp tập làm việc loại trừ được tình trạng trì trệ mà vẫn đảm bảo mức độ đa chương."
+      ],
+      "answer": "A",
+      "explanation": "A **SAI** chiều dấu! Chỉ tạm dừng tiến trình khi tổng kích thước các tập làm việc $D$ **LỚN HƠN** số khung trang hệ thống ($D > m$, `W10 tr.46`)."
+    },
+    {
+      "id": "CK2223-1-Q18",
+      "examCode": "CK-2223-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2223-1 · Câu 18",
+      "sourceRef": "W06-1 tr.30",
+      "prompt": "Trên hệ thống có nhiều bộ xử lý (CPU), giải pháp đồng bộ **Cấm ngắt KHÔNG đảm bảo loại trừ tương hỗ** do nguyên nhân nào?",
+      "options": [
+        "A. Chỉ cấm ngắt được tại CPU thực thi lệnh đó, các CPU khác vẫn có thể truy cập bộ nhớ chia sẻ.",
+        "B. Tất cả CPU đều không thể truy cập bộ nhớ chia sẻ khi Cấm ngắt được thực thi.",
+        "C. Cấm ngắt cho phép đọc và ghi một biến trong một thao tác atomic.",
+        "D. Deadlock xảy ra trên tất cả các CPU khi Cấm ngắt được thực thi."
+      ],
+      "answer": "A",
+      "explanation": "Trên đa bộ xử lý, cấm ngắt chỉ có hiệu lực trên CPU thực thi lệnh đó; các CPU còn lại vẫn có thể truy cập dữ liệu chia sẻ đồng thời (`W06-1 tr.30`)."
+    },
+    {
+      "id": "CK2223-1-Q19",
+      "examCode": "CK-2223-1",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2223-1 · Câu 19",
+      "sourceRef": "W09 tr.41",
+      "prompt": "Trong cơ chế phân trang, **bảng phân trang (`page table`)** được dùng để làm gì?",
+      "options": [
+        "A. Ánh xạ địa chỉ luận lý thành địa chỉ thực.",
+        "B. Chọn khối bộ nhớ trống để cấp phát cho một tiến trình.",
+        "C. Gom các vùng nhớ không liên tục thành vùng nhớ liên tục.",
+        "D. Chuyển tiến trình ra khỏi bộ nhớ chính và lưu trên một hệ thống lưu trữ phụ."
+      ],
+      "answer": "A",
+      "explanation": "Bảng phân trang dùng để **ánh xạ địa chỉ luận lý thành địa chỉ thực** (`W09 tr.41`). B là placement; C là compaction; D là swapping."
+    },
+    {
+      "id": "CK2223-1-Q20",
+      "examCode": "CK-2223-1",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2223-1 · Câu 20",
+      "sourceRef": "W08 tr.52–53",
+      "prompt": "Chọn phát biểu **SAI** về đồ thị `wait-for`?",
+      "options": [
+        "A. Đồ thị wait-for được xây dựng từ đồ thị cấp phát tài nguyên.",
+        "B. Đồ thị wait-for được dùng để phát hiện deadlock khi mỗi loại tài nguyên chỉ có một thực thể.",
+        "C. Các đỉnh của đồ thị wait-for là các loại tài nguyên.",
+        "D. Nếu đồ thị wait-for có chu trình thì có deadlock xảy ra trong hệ thống."
+      ],
+      "answer": "C",
+      "explanation": "Các đỉnh của đồ thị `wait-for` là **các tiến trình** (đã bỏ hết đỉnh tài nguyên từ RAG — `W08 tr.52–53`)."
+    },
+    {
+      "id": "CK2223-1-Q21",
+      "examCode": "CK-2223-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2223-1 · Câu 21",
+      "sourceRef": "W06-2 tr.16, 20–22",
+      "prompt": "Chọn phát biểu **SAI** trong các phát biểu sau đây?",
+      "options": [
+        "A. Semaphore được chia thành hai loại là counting semaphore và binary semaphore.",
+        "B. Để cài đặt được semaphore, cần có sự hỗ trợ của hệ điều hành.",
+        "C. Khi một tiến trình phải chờ trên semaphore S, nó sẽ bị blocked và đặt trong hàng đợi semaphore (danh sách liên kết các PCB).",
+        "D. Khi thực thi lệnh `wait()` trên semaphore S thì giá trị semaphore bị giảm đi 1 đơn vị. Kế đó nếu giá trị này không dương thì tiến trình thực hiện `wait()` sẽ bị blocked."
+      ],
+      "answer": "D",
+      "explanation": "**Bẫy kinh điển (`W06-2 tr.22`):** Sau khi giảm đi 1 (`S->value--`), tiến trình chỉ bị blocked nếu giá trị **ÂM (`S->value < 0`)**, KHÔNG phải không dương (`<= 0`)! Ví dụ `S = 1`, giảm đi 1 thành `0` (không dương) nhưng tiến trình vẫn đi vào CS bình thường!"
+    },
+    {
+      "id": "CK2223-1-Q22",
+      "examCode": "CK-2223-1",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2223-1 · Câu 22",
+      "sourceRef": "W08 tr.26–37, 59",
+      "prompt": "Chọn phát biểu **ĐÚNG** trong các phát biểu sau đây?",
+      "options": [
+        "A. Ngăn deadlock sử dụng tài nguyên hiệu quả thông qua việc kiểm tra trạng thái an toàn của hệ thống.",
+        "B. So với giải pháp tránh deadlock, ngăn deadlock vẫn đảm bảo hiệu suất sử dụng tài nguyên tối đa đến mức có thể.",
+        "C. Giải thuật tránh deadlock sẽ yêu cầu mỗi tiến trình khai báo số lượng tài nguyên tối thiểu cần để thực hiện công việc.",
+        "D. Khi deadlock xảy ra, hệ thống có thể tự phục hồi bằng cách bẻ gãy chu trình deadlock thông qua việc chấm dứt một hay nhiều tiến trình."
+      ],
+      "answer": "D",
+      "explanation": "D đúng theo `W08 tr.59`. A & B nhầm giữa ngăn và tránh (ngăn dùng tài nguyên kém hiệu quả); C sai vì tránh deadlock yêu cầu khai báo nhu cầu **tối đa (`Max`)**."
+    },
+    {
+      "id": "CK2223-1-Q23",
+      "examCode": "CK-2223-1",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2223-1 · Câu 23",
+      "sourceRef": "W08 tr.26–27",
+      "prompt": "**'Không cho phép (ít nhất) một trong 4 điều kiện cần cho deadlock'** là đặc điểm của phương pháp giải quyết deadlock nào?",
+      "options": [
+        "A. Tránh deadlock",
+        "B. Ngăn deadlock",
+        "C. Bỏ qua deadlock",
+        "D. Phát hiện deadlock và phục hồi hệ thống"
+      ],
+      "answer": "B",
+      "explanation": "Định nghĩa trực tiếp của **Ngăn deadlock (`Deadlock Prevention`)** (`W08 tr.26–27`)."
+    },
+    {
+      "id": "CK2223-1-Q24",
+      "examCode": "CK-2223-1",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2223-1 · Câu 24",
+      "sourceRef": "W09 tr.19–20",
+      "prompt": "Địa chỉ lệnh và dữ liệu có thể được chuyển đổi thành địa chỉ thực tại **thời điểm biên dịch (`compile time`)** nếu thỏa mãn điều kiện nào?",
+      "options": [
+        "A. Địa chỉ nạp chương trình (trong bộ nhớ) phải được biết trước.",
+        "B. Kích thước chương trình phải được biết trước.",
+        "C. Bộ nhớ phải được chia thành các phân vùng có kích thước bằng nhau.",
+        "D. Trong quá trình thực thi, tiến trình chỉ có thể di chuyển trên một tập các trang nhớ cho trước."
+      ],
+      "answer": "A",
+      "explanation": "Binding tại `compile time` chỉ thực hiện được khi **địa chỉ nạp chương trình trong bộ nhớ đã biết trước** (`W09 tr.19–20`)."
+    },
+    {
+      "id": "CK2223-1-Q25",
+      "examCode": "CK-2223-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2223-1 · Câu 25",
+      "sourceRef": "W06-1 tr.21–25",
+      "prompt": "Cho các tính chất sau:\n1. Khi một tiến trình P đang thực thi trong CS của nó thì không có tiến trình Q nào khác đang thực thi trong CS của Q.\n2. Một tiến trình tạm dừng bên ngoài CS không được ngăn cản các tiến trình khác vào CS.\n3. Các tiến trình phải từ bỏ CPU khi vào CS.\n4. Mỗi tiến trình chỉ phải chờ vào CS trong khoảng thời gian có hạn định, không xảy ra starvation.\n5. Một tiến trình tạm dừng bên ngoài CS không được giữ bất cứ tài nguyên nào.\n\nLời giải dành cho vấn đề vùng tranh chấp **KHÔNG cần** thỏa mãn tính chất nào ở trên?",
+      "options": [
+        "A. (2), (4), (5)",
+        "B. (3), (5)",
+        "C. (1), (2), (4)",
+        "D. (1), (3)"
+      ],
+      "answer": "B",
+      "explanation": "(1), (2), (4) chính là 3 yêu cầu bắt buộc (`mutual exclusion`, `progress`, `bounded waiting`). Hai tính chất **(3) và (5)** KHÔNG phải yêu cầu (`W06-1 tr.21–25`)."
+    },
+    {
+      "id": "CK2223-1-TL1",
+      "examCode": "CK-2223-1",
+      "chapter": "ch8",
+      "type": "essay",
+      "origin": "Đề CK-2223-1 · TL Câu 1 (1.5đ)",
+      "sourceRef": "W10 tr.24–30",
+      "prompt": "Tiến trình được cấp **4 khung trang** (ban đầu trống) và 9 trang ảo (`1..9`), truy xuất theo chuỗi:\n\n`2 3 2 7 9 6 8 1 5 1 3 7 8 4 6 2 4 5 1 9`\n\na. Tại thời điểm truy xuất trang nhớ số **5** lần đầu tiên, trang nhớ nào sẽ bị thay thế theo giải thuật **FIFO**?\nb. Tính tổng **số lỗi trang (`page faults`)** theo giải thuật **OPT**.",
+      "autoFields": [
+        {
+          "label": "Ý (a): Victim page theo FIFO tại trang 5 đầu tiên",
+          "placeholder": "VD: 9",
+          "accepted": [
+            "9"
+          ]
+        },
+        {
+          "label": "Ý (b): Tổng số lỗi trang theo OPT",
+          "placeholder": "VD: 13",
+          "accepted": [
+            "13"
+          ]
+        }
+      ],
+      "solution": "**Ý (a) — FIFO tới trang `5` đầu tiên (lượt 9):**\n- `2* [2]`, `3* [2,3]`, `2 (hit)`, `7* [2,3,7]`, `9* [2,3,7,9]`.\n- `6*` đẩy `2` → `[3,7,9,6]`.\n- `8*` đẩy `3` → `[7,9,6,8]`.\n- `1*` đẩy `7` → `[9,6,8,1]`.\n- Gặp `5` đầu tiên (lượt 9): trang vào sớm nhất là **`9`** ⇒ victim page = **`9`**!\n\n**Ý (b) — Tổng số lỗi trang OPT (4 khung trống):**\n- 4 trang đầu: `2* 3* 2(hit) 7* 9*` → `[2,3,7,9]` (4 lỗi).\n- `6*`: nhìn tương lai, `9` ở lượt 20 (trễ nhất) → đẩy `9` → `[2,3,7,6]` (5).\n- `8*`: `2`(16) trễ nhất → đẩy `2` → `[8,3,7,6]` (6).\n- `1*`: `6`(15) trễ nhất → đẩy `6` → `[8,3,7,1]` (7).\n- `5*`: `7`(12) vs `8`(13) vs `3`(11) vs `1`(10) → đẩy `8` → `[5,3,7,1]` (8).\n- `1, 3, 7`: **3 hit liên tiếp!**\n- `8*`: cả `3` và `7` đều không dùng lại nữa (đẩy `3` theo FIFO tie-break hay `7` đều cho cùng tổng tối ưu) → `[5,8,7,1]` (9).\n- `4*`: trang còn lại trong cặp `{3, 7}` không dùng nữa bị đẩy → `[5,8,4,1]` (10).\n- `6*`: `8` không dùng nữa → đẩy `8` → `[5,6,4,1]` (11).\n- `2*`: `6` không dùng nữa → đẩy `6` → `[5,2,4,1]` (12).\n- `4, 5, 1`: **3 hit liên tiếp!**\n- `9*`: đẩy 1 trang (lỗi 13).\n- Tổng số lỗi trang OPT = **13**."
+    },
+    {
+      "id": "CK2223-1-TL2",
+      "examCode": "CK-2223-1",
+      "chapter": "ch7",
+      "type": "essay",
+      "origin": "Đề CK-2223-1 · TL Câu 2 (1đ)",
+      "sourceRef": "W09 tr.49–53",
+      "prompt": "Khi cài đặt bảng phân trang, **`TLBs` (Translation Look-Aside Buffers)** thường được sử dụng. Mô tả vai trò của TLBs trong trường hợp này và giải thích lý do vì sao nó được sử dụng?",
+      "autoFields": [],
+      "solution": "- **Vấn đề khi không có TLBs (`W09 tr.49`):** Khi bảng phân trang lưu trong bộ nhớ chính (RAM), mỗi lần truy xuất một lệnh hoặc dữ liệu tốn tới **2 lần truy cập bộ nhớ chính** (lần 1 tra bảng phân trang tìm khung `f`, lần 2 đọc lệnh/dữ liệu thực tế), làm giảm mạnh hiệu năng.\n- **Vai trò của TLBs (`W09 tr.51–53`):** `TLBs` là một **bộ nhớ đệm (`cache`) phần cứng** tốc độ truy xuất và tìm kiếm song song rất cao, dùng để lưu một tập con các cặp ánh xạ `(p, f)` được sử dụng gần đây.\n- **Lý do sử dụng:** Khi xảy ra **TLB hit**, địa chỉ khung `f` lấy ngay từ TLB nên chỉ cần **1 lần truy cập bộ nhớ chính** (thay vì 2), giúp giảm đáng kể thời gian truy xuất hiệu dụng (**EAT**)."
+    },
+    {
+      "id": "CK2223-2-Q01",
+      "examCode": "CK-2223-2",
+      "chapter": "ch8",
+      "type": "mcq",
+      "origin": "Đề CK-2223-2 · Câu 1",
+      "sourceRef": "W10 tr.10",
+      "prompt": "Cho các yêu cầu sau:\n1. Kích thước mỗi tiến trình là cố định và phải xác định trước khi nạp vào bộ nhớ.\n2. Hệ điều hành phải quản lý sự di chuyển của trang giữa bộ nhớ chính và bộ nhớ thứ cấp.\n3. Kích thước các tiến trình phải nhỏ hơn kích thước bộ nhớ vật lý.\n4. Phần cứng quản lý bộ nhớ phải hỗ trợ phân trang.\n\nYêu cầu nào **KHÔNG phải** là điều kiện cần để cài đặt bộ nhớ ảo?",
+      "options": [
+        "A. (3)",
+        "B. (4)",
+        "C. (1) và (3)",
+        "D. (1) và (2)"
+      ],
+      "answer": "C",
+      "explanation": "Hai điều kiện cần theo `W10 tr.10` là **(2)** (HĐH quản lý di chuyển trang) và **(4)** (phần cứng hỗ trợ paging/segmentation). Do đó **(1) và (3)** KHÔNG phải điều kiện cần."
+    },
+    {
+      "id": "CK2223-2-Q02",
+      "examCode": "CK-2223-2",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2223-2 · Câu 2",
+      "sourceRef": "W09 tr.12",
+      "prompt": "Loại địa chỉ bộ nhớ nào sau đây **tương đương với địa chỉ thực**?",
+      "options": [
+        "A. Địa chỉ tuyệt đối",
+        "B. Địa chỉ luận lý",
+        "C. Địa chỉ ảo",
+        "D. Địa chỉ tương đối"
+      ],
+      "answer": "A",
+      "explanation": "`Địa chỉ thực` $\\equiv$ `địa chỉ vật lý` $\\equiv$ **`địa chỉ tuyệt đối`** (`W09 tr.12`)."
+    },
+    {
+      "id": "CK2223-2-Q03",
+      "examCode": "CK-2223-2",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2223-2 · Câu 3",
+      "sourceRef": "W06-1 tr.17–18",
+      "prompt": "Trong tiến trình, những đoạn mã chứa các thao tác lên dữ liệu chia sẻ được gọi là gì?",
+      "options": [
+        "A. Remainder section",
+        "B. Busy waiting",
+        "C. Critical section",
+        "D. Data inconsistency"
+      ],
+      "answer": "C",
+      "explanation": "**`Critical section`** (vùng tranh chấp — `W06-1 tr.17–18`)."
+    },
+    {
+      "id": "CK2223-2-Q04",
+      "examCode": "CK-2223-2",
+      "chapter": "ch8",
+      "type": "mcq",
+      "origin": "Đề CK-2223-2 · Câu 4",
+      "sourceRef": "W10 tr.7–10",
+      "prompt": "Chọn phát biểu **SAI** về bộ nhớ ảo?",
+      "options": [
+        "A. Nhờ sử dụng bộ nhớ ảo, một tiến trình có thể thực thi ngay cả khi kích thước của nó lớn hơn bộ nhớ thực.",
+        "B. Bộ nhớ ảo là một kỹ thuật cho phép xử lý một tiến trình không được nạp toàn bộ vào bộ nhớ vật lý.",
+        "C. Khi sử dụng bộ nhớ ảo, số lượng tiến trình trong bộ nhớ ít hơn.",
+        "D. Để cài đặt bộ nhớ ảo, có thể sử dụng kỹ thuật phân trang theo yêu cầu."
+      ],
+      "answer": "C",
+      "explanation": "Bộ nhớ ảo giúp số lượng tiến trình trong bộ nhớ **NHIỀU HƠN** (tăng mức độ đa chương), KHÔNG phải ít hơn (`W10 tr.8`)."
+    },
+    {
+      "id": "CK2223-2-Q05",
+      "examCode": "CK-2223-2",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2223-2 · Câu 5",
+      "sourceRef": "W08 tr.7, 11–12, 35–37",
+      "prompt": "Chọn phát biểu **SAI** trong các phát biểu sau?",
+      "options": [
+        "A. Nếu hệ thống đang ở trạng thái an toàn thì tồn tại ít nhất một chuỗi thứ tự an toàn trong hệ thống.",
+        "B. Có thể tránh được deadlock bằng cách đảm bảo hệ thống không đi đến trạng thái không an toàn.",
+        "C. Để deadlock xảy ra, chỉ cần thỏa mãn 3 điều kiện sau đây: Loại trừ tương hỗ, giữ và chờ cấp thêm tài nguyên, tồn tại chu trình đợi.",
+        "D. Một tiến trình gọi là deadlock nếu nó đang đợi một sự kiện mà sẽ không bao giờ xảy ra."
+      ],
+      "answer": "C",
+      "explanation": "Phải thỏa mãn **ĐỦ CẢ 4 điều kiện** (`W08 tr.11–12`); C bỏ sót điều kiện **Không trưng dụng (`no preemption`)**!"
+    },
+    {
+      "id": "CK2223-2-Q06",
+      "examCode": "CK-2223-2",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2223-2 · Câu 6",
+      "sourceRef": "Bổ trợ giáo trình (Critical Region)",
+      "prompt": "Khi sử dụng **`Critical Region`**, một biến chia sẻ `v` chỉ có thể được truy xuất qua phát biểu:\n\n```c\nregion v when B do S;  /* B là một biểu thức Boolean */\n```\n\nPhát biểu này có ý nghĩa gì?",
+      "options": [
+        "A. Trong khi B được thực thi, không có tiến trình khác có thể truy xuất biến v.",
+        "B. Trong khi S được thực thi, không có tiến trình khác có thể truy xuất biến v.",
+        "C. Các tiến trình khác chỉ có thể truy xuất v khi B đúng.",
+        "D. Chỉ khi S được thực thi, các tiến trình khác mới được truy xuất biến v."
+      ],
+      "answer": "B",
+      "explanation": "`[Bổ trợ giáo trình]` Trong cấu trúc `region v when B do S;`, khi biểu thức `B` đúng thì câu lệnh `S` được thực thi độc quyền: **trong khi `S` đang thực thi, không có tiến trình nào khác được truy xuất biến chia sẻ `v`**."
+    },
+    {
+      "id": "CK2223-2-Q07",
+      "examCode": "CK-2223-2",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2223-2 · Câu 7",
+      "sourceRef": "W06-1 tr.27–28",
+      "prompt": "Đặc điểm chung của hai giải pháp đồng bộ **Peterson** và **Bakery** là gì?",
+      "options": [
+        "A. Đều là các giải pháp đồng bộ sử dụng phần mềm nằm trong nhóm giải pháp Busy waiting.",
+        "B. Đều là các giải pháp đồng bộ sử dụng phần cứng nằm trong nhóm giải pháp Busy waiting.",
+        "C. Đều cần sự hỗ trợ của hệ điều hành.",
+        "D. Đều là các giải pháp đồng bộ nằm trong nhóm giải pháp Sleep & Wakeup."
+      ],
+      "answer": "A",
+      "explanation": "Cả **Peterson** và **Bakery** đều là giải pháp **phần mềm** thuộc nhóm **`Busy waiting`** (không cần HĐH hỗ trợ — `W06-1 tr.27–28`)."
+    },
+    {
+      "id": "CK2223-2-Q08",
+      "examCode": "CK-2223-2",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2223-2 · Câu 8",
+      "sourceRef": "W06-1 tr.56 (Bổ trợ giáo trình)",
+      "prompt": "Xét giải pháp đồng bộ dùng lệnh `TestAndSet` (`boolean lock = false`):\n\n```c\ndo {\n    while (TestAndSet(&lock));\n        critical section\n    lock = false;\n        remainder section\n} while (1);\n```\n\nChọn phát biểu **SAI** về giải pháp này?",
+      "options": [
+        "A. Giải pháp này đảm bảo điều kiện loại trừ tương hỗ.",
+        "B. Giải pháp này đảm bảo điều kiện chờ đợi giới hạn.",
+        "C. Giải pháp này cho phép tối đa một tiến trình vào vùng tranh chấp tại một thời điểm.",
+        "D. Giải pháp này có thể gây ra starvation."
+      ],
+      "answer": "B",
+      "explanation": "`[Bổ trợ giáo trình — W06-1 tr.56]` Dạng cơ bản `while (TestAndSet(&lock));` đảm bảo **loại trừ tương hỗ** (tối đa 1 tiến trình trong CS) nhưng **KHÔNG đảm bảo chờ đợi giới hạn (`bounded waiting`)** nên có thể gây `starvation`."
+    },
+    {
+      "id": "CK2223-2-Q09",
+      "examCode": "CK-2223-2",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2223-2 · Câu 9",
+      "sourceRef": "W09 tr.31",
+      "prompt": "Tình trạng **kích thước không gian nhớ còn trống đủ để thỏa mãn một yêu cầu cấp phát, tuy nhiên không gian nhớ này không liên tục** được gọi là gì?",
+      "options": [
+        "A. External fragmentation",
+        "B. Fixed partitioning",
+        "C. Internal fragmentation",
+        "D. Dynamic partitioning"
+      ],
+      "answer": "A",
+      "explanation": "**`External fragmentation`** (phân mảnh ngoại — `W09 tr.31`)."
+    },
+    {
+      "id": "CK2223-2-Q10",
+      "examCode": "CK-2223-2",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2223-2 · Câu 10",
+      "sourceRef": "W09 tr.53–54",
+      "prompt": "Hệ thống phân trang dùng TLBs với hit ratio $\\alpha = 0.9$, chu kỳ truy xuất bộ nhớ $x = 240\\text{ ns}$, thời gian tìm trong TLBs $\\varepsilon = 36\\text{ ns}$. Thời gian truy xuất hiệu dụng (**EAT**) là bao nhiêu?",
+      "options": [
+        "A. 286ns",
+        "B. 300ns",
+        "C. 264ns",
+        "D. 480ns"
+      ],
+      "answer": "B",
+      "explanation": "$\\text{EAT} = (2 - \\alpha)x + \\varepsilon = (2 - 0.9) \\times 240 + 36 = 264 + 36 = \\mathbf{300\\text{ ns}}$."
+    },
+    {
+      "id": "CK2223-2-Q11",
+      "examCode": "CK-2223-2",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2223-2 · Câu 11",
+      "sourceRef": "W08 tr.40",
+      "prompt": "Giải thuật nào được sử dụng để **tránh deadlock** trong trường hợp **mỗi loại tài nguyên có nhiều thực thể**?",
+      "options": [
+        "A. Giải thuật Banker",
+        "B. Giải thuật đồ thị cấp phát tài nguyên",
+        "C. Giải thuật phân trang",
+        "D. Giải thuật phân vùng động"
+      ],
+      "answer": "A",
+      "explanation": "Tránh deadlock: 1 thực thể dùng RAG có claim edge; **nhiều thực thể** dùng **Giải thuật Banker** (`W08 tr.38–40`)."
+    },
+    {
+      "id": "CK2223-2-Q13",
+      "examCode": "CK-2223-2",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2223-2 · Câu 13",
+      "sourceRef": "W06-1 tr.21–25",
+      "prompt": "Cho các tính chất sau:\n1. Khi một tiến trình P đang thực thi trong CS của nó thì không có tiến trình Q nào khác đang thực thi trong CS của Q.\n2. Một tiến trình tạm dừng bên ngoài CS không được ngăn cản các tiến trình khác vào CS.\n3. Các tiến trình không phải từ bỏ CPU khi vào CS.\n4. Khi tiến trình đã có đủ tài nguyên thì phải hoàn trả trong khoảng thời gian hữu hạn.\n5. Mỗi tiến trình chỉ phải chờ để vào CS trong một khoảng thời gian có hạn định, không xảy ra starvation.\n\nLời giải dành cho vấn đề vùng tranh chấp **cần phải thỏa mãn** tính chất nào ở trên?",
+      "options": [
+        "A. (2), (4), (5)",
+        "B. (3), (5)",
+        "C. (1), (2), (5)",
+        "D. (1), (3)"
+      ],
+      "answer": "C",
+      "explanation": "Ba yêu cầu chuẩn của lời giải CS là **(1)** `mutual exclusion`, **(2)** `progress`, và **(5)** `bounded waiting` (`W06-1 tr.21–25`)."
+    },
+    {
+      "id": "CK2223-2-Q14",
+      "examCode": "CK-2223-2",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2223-2 · Câu 14",
+      "sourceRef": "W08 tr.16–17, 23",
+      "prompt": "Chọn phát biểu **SAI** về đồ thị cấp phát tài nguyên (RAG)?",
+      "options": [
+        "A. Đồ thị cấp phát tài nguyên là đồ thị có hướng.",
+        "B. Tập đỉnh của đồ thị cấp phát tài nguyên bao gồm hai loại: các tiến trình và các loại tài nguyên.",
+        "C. Tập cạnh của đồ thị cấp phát tài nguyên bao gồm hai loại: cạnh cấp phát và cạnh đáp ứng.",
+        "D. Đồ thị cấp phát tài nguyên không có chu trình thì không có deadlock."
+      ],
+      "answer": "C",
+      "explanation": "Hai loại cạnh trong RAG là **cạnh cấp phát (`assignment edge`)** và **cạnh yêu cầu (`request edge`)**, KHÔNG phải 'cạnh đáp ứng' (`W08 tr.16–17`)."
+    },
+    {
+      "id": "CK2223-2-Q15",
+      "examCode": "CK-2223-2",
+      "chapter": "ch8",
+      "type": "mcq",
+      "origin": "Đề CK-2223-2 · Câu 15",
+      "sourceRef": "W10 tr.31–32",
+      "prompt": "Tiến trình được cấp **4 khung trang** (ban đầu trống) và 8 trang ảo (`1..8`), truy xuất theo chuỗi:\n\n`2 4 1 8 2 3 5 4 6 7 3 7 2 8 6 5 3 4 1 6`\n\nTại thời điểm truy xuất trang nhớ số **5** lần đầu tiên, trang nhớ nào là **`victim page`** theo giải thuật **LRU**?",
+      "options": [
+        "A. 3",
+        "B. 8",
+        "C. 1",
+        "D. 2"
+      ],
+      "answer": "C",
+      "explanation": "Chạy LRU tới trước `5` (lượt 7): `2(1), 4(2), 1(3), 8(4)` → `[2,4,1,8]`; lượt 5 chạm `2` (hit, mốc `2` thành 5); lượt 6 gặp `3` → `4` cũ nhất (lượt 2) bị đẩy → `[2,3,1,8]`. Tới lượt 7 gặp `5`: các mốc chạm hiện tại là `1`(3), `8`(4), `2`(5), `3`(6) ⇒ **`1` cũ nhất** → victim = **`1`**."
+    },
+    {
+      "id": "CK2223-2-Q16",
+      "examCode": "CK-2223-2",
+      "chapter": "ch8",
+      "type": "mcq",
+      "origin": "Đề CK-2223-2 · Câu 16",
+      "sourceRef": "W10 tr.29–30",
+      "prompt": "Với cùng dữ kiện (**4 khung trang** trống, chuỗi `2 4 1 8 2 3 5 4 6 7 3 7 2 8 6 5 3 4 1 6`): Tại thời điểm truy xuất trang nhớ số **7** lần đầu tiên, có tất cả bao nhiêu **lỗi trang đã xảy ra (không tính lỗi trang khi nạp trang 7)** theo giải thuật **OPT**?",
+      "options": [
+        "A. 7",
+        "B. 5",
+        "C. 6",
+        "D. 4"
+      ],
+      "answer": "A",
+      "explanation": "Chạy OPT tới trước trang `7` (lượt 10): `2* 4* 1* 8*` (4 lỗi) → `2` (hit) → `3*` (tương lai `1` ở lượt 19 trễ nhất → đẩy `1`, lỗi 5: `[2,4,3,8]`) → `5*` (tương lai `8` ở 14 trễ hơn `4`(8), `3`(11), `2`(13) → đẩy `8`, lỗi 6: `[2,4,3,5]`) → `4` (hit) → `6*` (tương lai `4` ở 18 trễ hơn `3`(11), `2`(13), `5`(16) → đẩy `4`, lỗi 7: `[2,6,3,5]`). Vậy trước khi nạp `7` đã có **7 lỗi trang**."
+    },
+    {
+      "id": "CK2223-2-Q17",
+      "examCode": "CK-2223-2",
+      "chapter": "ch8",
+      "type": "mcq",
+      "origin": "Đề CK-2223-2 · Câu 17",
+      "sourceRef": "W10 tr.43–44",
+      "prompt": "**Mục tiêu** của giải pháp tập làm việc (`Working-Set`) là gì?",
+      "options": [
+        "A. Tăng tốc độ tìm kiếm chỉ số trang khi sử dụng TLBs.",
+        "B. Giảm thiểu số lượng lỗi trang.",
+        "C. Xác định tiến trình thực sự sử dụng bao nhiêu khung trang.",
+        "D. Đánh giá mức độ hiệu quả của các giải thuật thay thế trang."
+      ],
+      "answer": "C",
+      "explanation": "Mục tiêu của Working-Set là **xác định tiến trình thực sự sử dụng bao nhiêu khung trang** dựa trên nguyên lý `locality` (`W10 tr.43–44`)."
+    },
+    {
+      "id": "CK2223-2-Q18",
+      "examCode": "CK-2223-2",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2223-2 · Câu 18",
+      "sourceRef": "W08 tr.26–35, 52",
+      "prompt": "Chọn phát biểu **ĐÚNG** trong các phát biểu sau đây?",
+      "options": [
+        "A. Ngăn deadlock sử dụng tài nguyên hiệu quả thông qua việc kiểm tra trạng thái an toàn của hệ thống.",
+        "B. Đồ thị wait-for được sử dụng để phát hiện deadlock trong trường hợp mỗi loại tài nguyên chỉ có một thực thể.",
+        "C. Giải thuật ngăn deadlock sẽ yêu cầu mỗi tiến trình khai báo chính xác số lượng tài nguyên cần để thực hiện công việc.",
+        "D. Trạng thái cấp phát tài nguyên được định nghĩa dựa trên số tài nguyên còn lại, số tài nguyên đã được cấp phát và yêu cầu tối thiểu của các tiến trình."
+      ],
+      "answer": "B",
+      "explanation": "B đúng chuẩn (`W08 tr.52`). A & C nhầm ngăn với tránh; D sai vì phải là yêu cầu **tối đa (`Max`)**, không phải tối thiểu."
+    },
+    {
+      "id": "CK2223-2-Q19",
+      "examCode": "CK-2223-2",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2223-2 · Câu 19",
+      "sourceRef": "W06-2 tr.16, 20–22, 28",
+      "prompt": "Chọn phát biểu **SAI** trong các phát biểu sau đây?",
+      "options": [
+        "A. Semaphore được chia thành hai loại là counting semaphore và binary semaphore.",
+        "B. Nếu giá trị của semaphore S là -3 thì có 4 tiến trình đang đợi trên S.",
+        "C. Khi một tiến trình phải chờ trên semaphore S, nó sẽ bị blocked và được đặt trong hàng đợi semaphore (danh sách liên kết các PCB).",
+        "D. Khi thực thi lệnh `wait()` trên semaphore S thì giá trị semaphore S sẽ bị giảm đi 1 đơn vị. Kế đó nếu giá trị này âm thì tiến trình thực hiện `wait()` sẽ bị blocked."
+      ],
+      "answer": "B",
+      "explanation": "Nếu `S = -3` thì số tiến trình đang đợi trên `S` là $|-3| = \\mathbf{3}$ tiến trình (KHÔNG phải 4 — `W06-2 tr.28`)."
+    },
+    {
+      "id": "CK2223-2-TL1",
+      "examCode": "CK-2223-2",
+      "chapter": "ch7",
+      "type": "essay",
+      "origin": "Đề CK-2223-2 · TL Câu 1 (1đ)",
+      "sourceRef": "W09 tr.39",
+      "prompt": "Bộ nhớ chính chia thành các phân vùng cố định: `1 (150 KB)`, `2 (250 KB)`, `3 (380 KB)`, `4 (420 KB)`, `5 (320 KB)`, `6 (400 KB)`. Biết **con trỏ đang nằm ở vùng nhớ 2**, vùng 2 đã cấp phát, các vùng khác còn trống.\n\na. Dùng **`first-fit`**, tiến trình `P (240 KB)` được cấp vùng nhớ nào?\nb. Dùng **`best-fit`**, tiến trình `Q (310 KB)` được cấp vùng nhớ nào? *(xét độc lập hoặc sau khi cấp P — cả hai đều cho cùng 1 kết quả!)*",
+      "autoFields": [
+        {
+          "label": "Ý (a): Vùng nhớ cấp cho P theo first-fit (ghi số vùng)",
+          "placeholder": "VD: 3",
+          "accepted": [
+            "3",
+            "vung 3",
+            "vùng 3",
+            "380",
+            "380kb",
+            "380 kb"
+          ]
+        },
+        {
+          "label": "Ý (b): Vùng nhớ cấp cho Q theo best-fit (ghi số vùng)",
+          "placeholder": "VD: 5",
+          "accepted": [
+            "5",
+            "vung 5",
+            "vùng 5",
+            "320",
+            "320kb",
+            "320 kb"
+          ]
+        }
+      ],
+      "solution": "**Ý (a) — First-fit cho `P (240 KB)`:**\n- Quét từ **vùng 1** (bỏ qua con trỏ ở vùng 2): vùng `1 (150 KB) < 240` (không vừa), vùng `2` đã cấp, vùng `3 (380 KB) >= 240` và đang trống ⇒ cấp **vùng 3 (380 KB)**.\n\n**Ý (b) — Best-fit cho `Q (310 KB)`:**\n- Trong các vùng trống $\\ge 310\\text{ KB}$ (`380, 420, 320, 400`), vùng nhỏ nhất phù hợp (dư ít nhất) là **vùng 5 (320 KB)**."
+    },
+    {
+      "id": "CK2223-2-TL2",
+      "examCode": "CK-2223-2",
+      "chapter": "ch7",
+      "type": "essay",
+      "origin": "Đề CK-2223-2 · TL Câu 2 (1đ)",
+      "sourceRef": "W09 tr.44–46",
+      "prompt": "Xét hệ thống phân trang kích thước trang `1024 byte`, tiến trình `4096 byte` (4 trang `0, 1, 2, 3`). Đề gốc cho các địa chỉ luận lý `520, 3456, 1564, 2716` lần lượt đổi thành địa chỉ vật lý `2568, 4636, 1692, 5524`. Hãy **dựng bảng phân trang** của tiến trình.\n*(Gợi ý kiểm tra độ lệch $d = \\text{addr} \\bmod 1024$ để phát hiện chỗ đề gốc in lệch thứ tự/số!)*",
+      "autoFields": [
+        {
+          "label": "Trang 0 nạp vào khung nào?",
+          "placeholder": "VD: 2",
+          "accepted": [
+            "2"
+          ]
+        },
+        {
+          "label": "Trang 1 nạp vào khung nào (theo cặp khớp offset d=540)?",
+          "placeholder": "VD: 4",
+          "accepted": [
+            "4"
+          ]
+        }
+      ],
+      "solution": "**Bước 1 — Tách $(p, d)$ và $(f, d)$ bằng phép chia cho $S = 1024$:**\n- $L = 520 \\Rightarrow p = 0, d = 520$ | $P = 2568 \\Rightarrow f = 2, d = 520$ ✅ khớp!\n- $L = 1564 \\Rightarrow p = 1, d = 540$ | $P = 4636 \\Rightarrow f = 4, d = 540$ ✅ khớp!\n- $L = 2716 \\Rightarrow p = 2, d = 668$ | $P = 1692 \\Rightarrow f = 1, d = 668$ ✅ khớp!\n- $L = 3456 \\Rightarrow p = 3, d = 384$ | $P = 5524 \\Rightarrow f = 5, d = 404$ *(lệch 20 byte — lỗi in trong đề gốc!)*\n\n**Bảng phân trang suy ra theo quy tắc bảo toàn offset:**\n- Trang `0` → Khung `2`\n- Trang `1` → Khung `4`\n- Trang `2` → Khung `1`\n- Trang `3` → Khung `5` *(lưu ý ghi rõ phát hiện sai lệch offset của đề gốc nếu gặp trong phòng thi; còn nếu đọc thuần theo thứ tự 'lần lượt' thì phải báo giám thị!)*"
+    },
+    {
+      "id": "CK2021-1-Q01",
+      "examCode": "CK-2021-1",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2021-1 · Câu 1",
+      "sourceRef": "W09 tr.24–25",
+      "prompt": "**Liên kết động (`dynamic linking`)** là gì?",
+      "options": [
+        "A. Quá trình liên kết đến một external module được thực hiện sau khi đã tạo xong load module.",
+        "B. Quá trình nạp một thủ tục vào bộ nhớ chính khi thủ tục đó được gọi.",
+        "C. Quá trình liên kết đến một external module được thực hiện trước khi đã tạo xong load module.",
+        "D. Quá trình nạp một thủ tục vào bộ nhớ chính khi chương trình được nạp vào bộ nhớ."
+      ],
+      "answer": "A",
+      "explanation": "**Dynamic linking** liên kết đến `external module` **sau khi đã tạo xong `load module`** (`W09 tr.24–25`). B là `dynamic loading`."
+    },
+    {
+      "id": "CK2021-1-Q02",
+      "examCode": "CK-2021-1",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2021-1 · Câu 2",
+      "sourceRef": "W08 tr.23, 35–37",
+      "prompt": "Chọn phát biểu **SAI** trong các phát biểu bên dưới?",
+      "options": [
+        "A. Một trạng thái của hệ thống được gọi là an toàn nếu tồn tại một chuỗi an toàn.",
+        "B. Nếu hệ thống đang ở trạng thái an toàn thì không có deadlock trong hệ thống.",
+        "C. Nếu hệ thống đang ở trạng thái không an toàn thì có thể dẫn đến deadlock trong hệ thống.",
+        "D. Nếu đồ thị cấp phát tài nguyên có chu trình thì có deadlock xảy ra trong hệ thống."
+      ],
+      "answer": "D",
+      "explanation": "D **SAI** vì thiếu điều kiện *'mỗi loại tài nguyên chỉ có 1 thực thể'* (`W08 tr.23`)."
+    },
+    {
+      "id": "CK2021-1-Q03",
+      "examCode": "CK-2021-1",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2021-1 · Câu 3",
+      "sourceRef": "W09 tr.44–46",
+      "prompt": "Hệ thống phân trang có kích thước trang và khung trang là `1024 byte`. Biết trang `0` và trang `1` của bộ nhớ ảo lần lượt được nạp vào khung `4` và `2`. Hỏi **địa chỉ ảo `684`** được ánh xạ thành địa chỉ vật lý bao nhiêu?",
+      "options": [
+        "A. 684",
+        "B. 2732",
+        "C. 4780",
+        "D. 1708"
+      ],
+      "answer": "C",
+      "explanation": "$p = \\lfloor 684 / 1024 \\rfloor = 0$, $d = 684$. Trang `0` nằm ở khung `f = 4` $\\implies P = 4 \\times 1024 + 684 = 4096 + 684 = \\mathbf{4780}$."
+    },
+    {
+      "id": "CK2021-1-Q04",
+      "examCode": "CK-2021-1",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2021-1 · Câu 4",
+      "sourceRef": "W08 tr.11–12",
+      "prompt": "Lựa chọn nào dưới đây **KHÔNG phải** là điều kiện cần để deadlock xảy ra?",
+      "options": [
+        "A. Ít nhất một tài nguyên được giữ theo chế độ không chia sẻ (nonsharable mode).",
+        "B. Một tiến trình đang giữ ít nhất một tài nguyên và đợi thêm tài nguyên do tiến trình khác giữ.",
+        "C. Tồn tại một chu trình đợi tài nguyên giữa các tiến trình trong hệ thống.",
+        "D. Tiến trình giữ ít nhất hai loại tài nguyên và chỉ hoàn trả khi đã sử dụng xong."
+      ],
+      "answer": "D",
+      "explanation": "A, B, C là 3 trong 4 điều kiện cần (`W08 tr.11–12`); điều kiện thứ 4 là `no preemption` (không trưng dụng), KHÔNG phải 'giữ ít nhất hai loại tài nguyên'."
+    },
+    {
+      "id": "CK2021-1-Q05",
+      "examCode": "CK-2021-1",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2021-1 · Câu 5",
+      "sourceRef": "W09 tr.53–54",
+      "prompt": "Hệ thống phân trang dùng TLBs có thời gian tìm trong TLB $\\varepsilon = 12.5\\text{ ns}$, $\\text{EAT} = 275\\text{ ns}$, chu kỳ truy xuất bộ nhớ $x = 250\\text{ ns}$. Hỏi **xác suất tìm thấy chỉ số trang trong TLBs ($\\alpha$)** là bao nhiêu?",
+      "options": [
+        "A. 0.05",
+        "B. 237.5",
+        "C. 0.95",
+        "D. 262.5"
+      ],
+      "answer": "C",
+      "explanation": "$275 = (2 - \\alpha) \\times 250 + 12.5 \\Rightarrow (2 - \\alpha) \\times 250 = 262.5 \\Rightarrow 2 - \\alpha = 1.05 \\Rightarrow \\alpha = \\mathbf{0.95}$."
+    },
+    {
+      "id": "CK2021-1-Q06",
+      "examCode": "CK-2021-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2021-1 · Câu 6",
+      "sourceRef": "W06-2 tr.5, 20–22, 28",
+      "prompt": "Lựa chọn nào dưới đây **KHÔNG phải** là đặc điểm của `semaphore`?",
+      "options": [
+        "A. Semaphore là công cụ đồng bộ cung cấp bởi hệ điều hành mà không đòi hỏi busy waiting.",
+        "B. Thao tác `wait(S)` được sử dụng để giành tài nguyên và làm giảm giá trị của semaphore S đi 1 đơn vị.",
+        "C. Thao tác `signal(S)` sẽ giải phóng tài nguyên và tăng giá trị của semaphore S lên 1 đơn vị.",
+        "D. Giá trị của một semaphore biểu diễn số lượng tiến trình đang đợi trên semaphore đó."
+      ],
+      "answer": "D",
+      "explanation": "Chỉ khi **`S < 0`** thì $|S|$ mới là số tiến trình đang đợi; còn khi **`S >= 0`**, `S` là số lần gọi `wait(S)` mà không bị block (`W06-2 tr.28`)."
+    },
+    {
+      "id": "CK2021-1-Q07",
+      "examCode": "CK-2021-1",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2021-1 · Câu 7",
+      "sourceRef": "W09 tr.31",
+      "prompt": "Cơ chế **kết khối (`compaction`)** có thể được sử dụng để giải quyết vấn đề nào dưới đây?",
+      "options": [
+        "A. Phân mảnh ngoại",
+        "B. Phân mảnh nội",
+        "C. Lỗi trang",
+        "D. Các trang nhớ bị hoán chuyển vào/ra liên tục."
+      ],
+      "answer": "A",
+      "explanation": "`Compaction` gom vùng nhớ trống rời rạc để giải quyết **phân mảnh ngoại** (`W09 tr.31`)."
+    },
+    {
+      "id": "CK2021-1-Q08",
+      "examCode": "CK-2021-1",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2021-1 · Câu 8",
+      "sourceRef": "W09 tr.44–46",
+      "prompt": "Một bộ vi xử lý có không gian địa chỉ ảo 32 bit với tổng cộng **$2^{19}$ mục (entry)** trong bảng trang. Hỏi **kích thước bảng trang** là bao nhiêu nếu mỗi mục có kích thước **`8 bit`**?",
+      "options": [
+        "A. 1 MB",
+        "B. 2 MB",
+        "C. 512 KB",
+        "D. $2^{22}$ byte"
+      ],
+      "answer": "C",
+      "explanation": "$8\\text{ bit} = 1\\text{ byte}$. Kích thước bảng trang $= 2^{19} \\times 1\\text{ byte} = 2^9 \\times 2^{10}\\text{ byte} = \\mathbf{512\\text{ KB}}$."
+    },
+    {
+      "id": "CK2021-1-Q09",
+      "examCode": "CK-2021-1",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2021-1 · Câu 9",
+      "sourceRef": "W09 tr.49",
+      "prompt": "Nếu bảng phân trang được lưu giữ trong bộ nhớ chính thì **kích thước của nó** sẽ được xác định bởi thành phần nào?",
+      "options": [
+        "A. TLBs.",
+        "B. Thanh ghi page-table length.",
+        "C. Thanh ghi page-table base.",
+        "D. Số bit dùng để biểu diễn không gian địa chỉ."
+      ],
+      "answer": "B",
+      "explanation": "**Thanh ghi `PTLR` (`page-table length register`)** lưu kích thước bảng phân trang; `PTBR` trỏ vị trí (`W09 tr.49`)."
+    },
+    {
+      "id": "CK2021-1-Q10",
+      "examCode": "CK-2021-1",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2021-1 · Câu 10",
+      "sourceRef": "W08 tr.35",
+      "prompt": "**Trạng thái cấp phát tài nguyên (`resource-allocation state`)** được định nghĩa dựa trên các yếu tố nào?",
+      "options": [
+        "A. Số tài nguyên còn lại, số tài nguyên đã được cấp phát và yêu cầu tối đa của các tiến trình.",
+        "B. Số tài nguyên đã được cấp phát, số lượng tiến trình và yêu cầu tối đa của từng tiến trình.",
+        "C. Số tài nguyên còn lại và yêu cầu tối đa của các tiến trình.",
+        "D. Số tài nguyên còn lại và số tài nguyên đã được cấp phát."
+      ],
+      "answer": "A",
+      "explanation": "Gồm đúng 3 yếu tố: **`Available`** (còn lại), **`Allocation`** (đã cấp phát), và **`Max`** (yêu cầu tối đa — `W08 tr.35`)."
+    },
+    {
+      "id": "CK2021-1-Q11",
+      "examCode": "CK-2021-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2021-1 · Câu 11",
+      "sourceRef": "W06-1 tr.27–30, 41–46",
+      "prompt": "Chọn phát biểu **SAI** trong các phát biểu dưới đây?",
+      "options": [
+        "A. Giải thuật Peterson và giải thuật Bakery là các giải pháp đồng bộ busy waiting sử dụng phần mềm.",
+        "B. Cấm ngắt là giải pháp đồng bộ busy waiting luôn đảm bảo tính chất loại trừ tương hỗ.",
+        "C. Trong giải thuật Bakery, trước khi vào vùng tranh chấp, mỗi tiến trình sẽ được nhận một con số.",
+        "D. Trong giải thuật Peterson, tính chất chờ đợi giới hạn luôn được đảm bảo."
+      ],
+      "answer": "B",
+      "explanation": "Cấm ngắt **KHÔNG luôn đảm bảo** loại trừ tương hỗ — trên hệ thống **đa bộ xử lý**, cấm ngắt thất bại vì chỉ vô hiệu hóa ngắt trên CPU chạy lệnh đó (`W06-1 tr.30`)."
+    },
+    {
+      "id": "CK2021-1-Q12",
+      "examCode": "CK-2021-1",
+      "chapter": "ch6",
+      "type": "mcq",
+      "origin": "Đề CK-2021-1 · Câu 12",
+      "sourceRef": "W08 tr.16, 52–53",
+      "prompt": "Chọn phát biểu **ĐÚNG** trong các phát biểu dưới đây?",
+      "options": [
+        "A. Đồ thị cấp phát tài nguyên là đồ thị vô hướng.",
+        "B. Đồ thị cấp phát tài nguyên được xây dựng từ đồ thị wait-for.",
+        "C. Đồ thị wait-for có các đỉnh là loại tài nguyên.",
+        "D. Đồ thị wait-for được sử dụng để phát hiện deadlock khi mỗi tiến trình chỉ có một thực thể."
+      ],
+      "answer": "D",
+      "explanation": "A, B, C đều sai hoàn toàn (RAG là đồ thị *có hướng*; `wait-for` tạo *từ* RAG; đỉnh của `wait-for` là *tiến trình*). *(Lưu ý lỗi in đề gốc ở D: đề in 'mỗi tiến trình' thay vì chuẩn slide `W08 tr.52` là **'mỗi loại tài nguyên chỉ có một thực thể'** — bằng phương pháp loại trừ, D là phương án duy nhất được chọn.)*"
+    },
+    {
+      "id": "CK2021-1-Q13",
+      "examCode": "CK-2021-1",
+      "chapter": "ch8",
+      "type": "mcq",
+      "origin": "Đề CK-2021-1 · Câu 13",
+      "sourceRef": "W10 tr.29–30",
+      "prompt": "Tiến trình được cấp **4 khung trang** (ban đầu trống) và 8 trang ảo (`1..8`), truy xuất theo chuỗi:\n\n`6 2 4 7 5 8 3 4 1 2 3 7 5 6 1 2 8 3 5 1`\n\nTại thời điểm truy xuất trang nhớ số **8** lần đầu tiên, trang nhớ nào sẽ bị thay thế theo giải thuật **OPT**?",
+      "options": [
+        "A. 6",
+        "B. 2",
+        "C. 7",
+        "D. 5"
+      ],
+      "answer": "D",
+      "explanation": "4 lượt đầu: `[6, 2, 4, 7]`. Lượt 5 (`5`): nhìn tương lai (`8,3,4,1,2,3,7,5,6...`), `4`(8), `2`(10), `7`(12), `6`(14) → đẩy `6` → `[5, 2, 4, 7]`. Lượt 6 gặp `8` đầu tiên: tương lai có `4`(8), `2`(10), `7`(12), `5`(13) ⇒ **`5` dùng trễ nhất** → OPT thay **`5`**!"
+    },
+    {
+      "id": "CK2021-1-Q14",
+      "examCode": "CK-2021-1",
+      "chapter": "ch8",
+      "type": "mcq",
+      "origin": "Đề CK-2021-1 · Câu 14",
+      "sourceRef": "W10 tr.31–32",
+      "prompt": "Với cùng dữ kiện (**4 khung trang** trống, chuỗi `6 2 4 7 5 8 3 4 1 2 3 7 5 6 1 2 8 3 5 1`): Tại thời điểm truy xuất trang nhớ số **1** lần đầu tiên, trang nhớ nào sẽ bị thay thế theo giải thuật **LRU**?",
+      "options": [
+        "A. 4",
+        "B. 3",
+        "C. 5",
+        "D. 8"
+      ],
+      "answer": "C",
+      "explanation": "Chạy LRU tới trước `1` (lượt 9): `6(1), 2(2), 4(3), 7(4)` → `5(5)` đẩy `6` → `8(6)` đẩy `2` → `3(7)` đẩy `4` → `4(8)` đẩy `7` → 4 khung lúc này là `{5(5), 8(6), 3(7), 4(8)}`. Tới lượt 9 gặp `1`, **`5` cũ nhất** (lượt 5) ⇒ LRU thay **`5`**!"
+    },
+    {
+      "id": "CK2021-1-Q15",
+      "examCode": "CK-2021-1",
+      "chapter": "ch8",
+      "type": "mcq",
+      "origin": "Đề CK-2021-1 · Câu 15",
+      "sourceRef": "W10 tr.24–25",
+      "prompt": "Với cùng dữ kiện (**4 khung trang** trống, chuỗi `6 2 4 7 5 8 3 4 1 2 3 7 5 6 1 2 8 3 5 1`): Tại thời điểm truy xuất trang nhớ số **1** lần đầu tiên, có bao nhiêu **lỗi trang đã xảy ra (không tính lỗi trang khi nạp trang 1)** theo giải thuật **FIFO**?",
+      "options": [
+        "A. 6",
+        "B. 7",
+        "C. 8",
+        "D. 9"
+      ],
+      "answer": "C",
+      "explanation": "Chạy FIFO 8 lượt đầu (trước trang `1` ở lượt 9): `6* [6]`, `2* [6,2]`, `4* [6,2,4]`, `7* [6,2,4,7]` (4 lỗi), `5* -> [2,4,7,5]` (5), `8* -> [4,7,5,8]` (6), `3* -> [7,5,8,3]` (7), `4* -> [5,8,3,4]` (8 — vì `4` vừa bị đẩy ở lượt 7!). Vậy trước khi nạp `1` đã xảy ra **8 lỗi trang**!"
+    },
+    {
+      "id": "CK2021-1-Q16",
+      "examCode": "CK-2021-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2021-1 · Câu 16",
+      "sourceRef": "W06-1 tr.17–18",
+      "prompt": "Đoạn mã chứa các thao tác lên dữ liệu chia sẻ trong mỗi tiến trình được gọi là gì?",
+      "options": [
+        "A. Vùng tranh chấp",
+        "B. Loại trừ tương hỗ",
+        "C. Deadlock",
+        "D. Chuỗi an toàn"
+      ],
+      "answer": "A",
+      "explanation": "**Vùng tranh chấp (`critical section`)** (`W06-1 tr.17–18`)."
+    },
+    {
+      "id": "CK2021-1-Q17",
+      "examCode": "CK-2021-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2021-1 · Câu 17",
+      "sourceRef": "W06-2 tr.59–60",
+      "prompt": "Xét bài toán **Reader–Writer** dùng 2 semaphore `mutex` và `wrt` (`readcount = 0`; *(lưu ý đề gốc in nhầm khởi tạo bằng 0, chuẩn theo slide là `mutex = 1, wrt = 1`)*):\n\n```c\n// Writer                  // Reader\nwait(wrt);                 wait(mutex);\n// writing is performed    readcount++;\nsignal(wrt);               if (readcount == 1) wait(wrt);\n                           signal(mutex);\n                           // reading is performed\n                           wait(mutex);\n                           readcount--;\n                           if (readcount == 0) signal(wrt);\n                           signal(mutex);\n```\n\nChọn phát biểu **SAI** trong các phát biểu dưới đây?",
+      "options": [
+        "A. Nếu một Writer đang ở trong CS và có n Reader đang đợi thì 1 Reader được xếp trong hàng đợi của `mutex` và n - 1 Reader kia trong hàng đợi của `wrt`.",
+        "B. Khi Writer thực thi `signal(wrt)`, hệ thống có thể phục hồi thực thi của một trong các Reader đang đợi hoặc Writer đang đợi.",
+        "C. Semaphore `wrt` được sử dụng để bảo đảm tính chất loại trừ tương hỗ đối với các Writer.",
+        "D. Các lệnh `readcount++` và `readcount--` đều là các vùng tranh chấp."
+      ],
+      "answer": "A",
+      "explanation": "A **đảo ngược** hai hàng đợi! Theo `W06-2 tr.60`, đúng phải là **1 Reader** trong hàng đợi của **`wrt`** (`rw_mutex`) và **$n - 1$ Readers** trong hàng đợi của **`mutex`**!"
+    },
+    {
+      "id": "CK2021-1-Q18",
+      "examCode": "CK-2021-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2021-1 · Câu 18",
+      "sourceRef": "W06-1 tr.28",
+      "prompt": "Đặc điểm chung của nhóm giải pháp đồng bộ **`Sleep & Wakeup`** là gì?",
+      "options": [
+        "A. Tiến trình tiếp tục tiêu thụ CPU khi chưa được vào vùng tranh chấp.",
+        "B. Cần có sự hỗ trợ của hệ điều hành.",
+        "C. Cần có sự hỗ trợ của phần cứng.",
+        "D. Không bao giờ xảy ra tình trạng đói tài nguyên."
+      ],
+      "answer": "B",
+      "explanation": "`Sleep & Wakeup` **cần sự hỗ trợ của hệ điều hành** (`block()` / `wakeup()`, `W06-1 tr.28`)."
+    },
+    {
+      "id": "CK2021-1-Q19",
+      "examCode": "CK-2021-1",
+      "chapter": "ch5",
+      "type": "mcq",
+      "origin": "Đề CK-2021-1 · Câu 19",
+      "sourceRef": "W06-1 tr.21–25",
+      "prompt": "Lựa chọn nào dưới đây **KHÔNG phải** là một yêu cầu của lời giải cho bài toán vùng tranh chấp?",
+      "options": [
+        "A. Một tiến trình tạm dừng bên ngoài CS không được ngăn cản các tiến trình khác vào CS.",
+        "B. Mỗi tiến trình chỉ phải chờ vào CS trong một khoảng thời gian có hạn định, không xảy ra starvation.",
+        "C. Khi một tiến trình P đang thực thi trong CS của nó thì không có tiến trình Q nào khác đang thực thi trong CS của Q.",
+        "D. Khi một tiến trình không thực thi trong CS, luôn có ít nhất một tiến trình khác đang thực thi các lệnh trong CS."
+      ],
+      "answer": "D",
+      "explanation": "A (`progress`), B (`bounded waiting`), C (`mutual exclusion`) là đủ 3 yêu cầu (`W06-1 tr.21–25`). D sai hoàn toàn — có thể chẳng tiến trình nào đang ở trong CS!"
+    },
+    {
+      "id": "CK2021-1-Q20",
+      "examCode": "CK-2021-1",
+      "chapter": "ch7",
+      "type": "mcq",
+      "origin": "Đề CK-2021-1 · Câu 20",
+      "sourceRef": "W09 tr.39",
+      "prompt": "Bộ nhớ chính chia thành các phân vùng cố định: `1 (150 KB)`, `2 (180 KB)`, `3 (400 KB)`, `4 (200 KB)`, `5 (320 KB)`. Biết **con trỏ đang nằm ở vùng nhớ 4**, vùng `3` và `4` đã cấp phát, các vùng khác trống. Tiến trình `P (160 KB)` được cấp vào vùng nhớ nào theo **`first-fit`**?",
+      "options": [
+        "A. 1",
+        "B. 3",
+        "C. 2",
+        "D. 5"
+      ],
+      "answer": "C",
+      "explanation": "`First-fit` quét từ **vùng 1** (bỏ qua con trỏ ở vùng 4): vùng `1 (150 KB) < 160` không vừa; **vùng `2 (180 KB) >= 160`** và đang trống ⇒ cấp **vùng 2** (`W09 tr.39`)."
+    },
+    {
+      "id": "CK2021-1-TL1",
+      "examCode": "CK-2021-1",
+      "chapter": "ch6",
+      "type": "essay",
+      "origin": "Đề CK-2021-1 · Tự luận (2đ)",
+      "sourceRef": "W08 tr.42–46",
+      "prompt": "Xét hệ thống 5 tiến trình $P_1..P_5$ và 4 loại tài nguyên $R_1..R_4$ tại $t_0$:\n\n| Tiến trình | Allocation ($R_1..R_4$) | Max ($R_1..R_4$) | Available |\n|---|---|---|---|\n| P1 | 3 1 1 2 | 5 3 4 3 | 4 3 3 5 |\n| P2 | 1 1 2 1 | 3 4 6 1 | |\n| P3 | 2 1 4 5 | 3 5 5 7 | |\n| P4 | 3 5 2 2 | 4 6 4 5 | |\n| P5 | 1 3 4 1 | 1 5 7 2 | |\n\na. (1đ) Sử dụng giải thuật Banker, cho biết hiện tại hệ thống có **an toàn** hay không?\nb. (1đ) Nếu tiến trình **$P_3$ yêu cầu thêm `(1, 3, 1, 2)`**, hệ thống có đáp ứng không? Giải thích.",
+      "autoFields": [
+        {
+          "label": "Ý (a): Hệ thống hiện tại Safe hay Unsafe?",
+          "placeholder": "VD: Safe",
+          "accepted": [
+            "safe",
+            "an toan",
+            "an toàn",
+            "co",
+            "có"
+          ]
+        },
+        {
+          "label": "Ý (b): Có đáp ứng yêu cầu P3 không? (Co / Khong)",
+          "placeholder": "VD: Khong",
+          "accepted": [
+            "khong",
+            "không",
+            "no",
+            "unsafe",
+            "khong dap ung",
+            "không đáp ứng"
+          ]
+        }
+      ],
+      "solution": "**Bước 0 — Ma trận `Need = Max - Allocation`:**\n- `P1(2,2,3,1)`, `P2(2,3,4,0)`, `P3(1,4,1,2)`, `P4(1,1,2,3)`, `P5(0,2,3,1)`.\n\n**Ý (a) — Kiểm tra an toàn với `Work = (4, 3, 3, 5)`:**\n- Chọn `P1` (`(2,2,3,1) <= (4,3,3,5)`) → `Work = (7, 4, 4, 7)`.\n- Từ đây `Work` đủ cho `P2 → (8,5,6,8)`, `P3 → (10,6,10,13)`, `P4 → (13,11,12,15)`, `P5 → (14,14,16,16)`.\n- ⇒ Hệ thống **An toàn (`Safe`)**, VD chuỗi $\\langle P_1, P_2, P_3, P_4, P_5 \\rangle$.\n\n**Ý (b) — Xét `Request[P3] = (1, 3, 1, 2)`:**\n- Kiểm `Req <= Need[P3]`: `(1,3,1,2) <= (1,4,1,2)` ✅\n- Kiểm `Req <= Available`: `(1,3,1,2) <= (4,3,3,5)` ✅\n- Giả định cấp phát: `Available' = (3, 0, 2, 3)`, `Alloc'[P3] = (3, 4, 5, 7)`, `Need'[P3] = (0, 1, 0, 0)`.\n- Chạy Safety với `Work = (3, 0, 2, 3)`: cột `R2 = 0`, trong khi **mọi tiến trình đều cần `R2 >= 1`** (`P1:2, P2:3, P3:1, P4:1, P5:2`) ⇒ không tiến trình nào chạy được ⇒ **Unsafe**!\n- **Kết luận: KHÔNG đáp ứng**; $P_3$ phải đợi và giữ nguyên trạng thái cũ."
+    }
+  ]
+}

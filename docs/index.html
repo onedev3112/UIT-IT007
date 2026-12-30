@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="description" content="Ứng dụng ôn thi cuối kỳ Hệ điều hành IT007 (UIT): 65 video bài giảng đồng bộ tóm tắt slide, bẫy đề thi và luyện đề chuẩn UIT.">
+  <title>IT007 — Ôn Thi Cuối Kỳ Hệ Điều Hành (UIT)</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="brandBtn" type="button" aria-label="Về trang tổng quan">
+        <img src="icon.svg" alt="" width="28" height="28">
+        <div class="brand-text">
+          <span class="brand-title">IT007 · Hệ Điều Hành</span>
+          <span class="brand-sub">Ôn cuối kỳ Ch5–Ch8 &amp; Ch4</span>
+        </div>
+      </button>
+
+      <nav class="desktop-nav" aria-label="Điều hướng chính">
+        <button class="nav-btn active" data-tab="dashboard" type="button">Tổng quan</button>
+        <button class="nav-btn" data-tab="learn" type="button">Học theo bài</button>
+        <button class="nav-btn" data-tab="practice" type="button">Luyện đề</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" type="button" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="app-main" aria-live="polite">
+    <div class="loading-state">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Đang tải kho bài học và ngân hàng đề thi IT007…</p>
+    </div>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Điều hướng di động">
+    <button class="mobile-nav-btn active" data-tab="dashboard" type="button">
+      <span class="mnav-icon" aria-hidden="true">📊</span>
+      <span>Tổng quan</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="learn" type="button">
+      <span class="mnav-icon" aria-hidden="true">🎬</span>
+      <span>Học bài</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="practice" type="button">
+      <span class="mnav-icon" aria-hidden="true">📝</span>
+      <span>Luyện đề</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
