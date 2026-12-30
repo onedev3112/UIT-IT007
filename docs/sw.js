@@ -1,4 +1,4 @@
-const CACHE_NAME = 'it007-study-v3';
+const CACHE_NAME = 'it007-study-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const ASSETS = [
   './js/math.js',
   './js/dashboard.js',
   './js/learn.js',
+  './js/pdfviewer.js',
   './js/practice.js',
   './js/app.js',
   './data/lessons.json',

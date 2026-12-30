@@ -83,6 +83,16 @@
       "traps": [
         "`timer` (phát ngắt theo bộ đếm clock) khác `scheduler` (chọn tiến trình chạy).",
         "`device controller` là phần cứng; `device driver` là phần mềm."
+      ],
+      "slideLinks": [
+        {
+          "label": "C01 tr.15–23, 46–55",
+          "code": "C01",
+          "file": "slides/C01.pdf",
+          "startPage": 15,
+          "endPage": 55,
+          "totalPages": 57
+        }
       ]
     },
     {
@@ -105,6 +115,16 @@
       "traps": [
         "`Ready` là đợi CPU; `Waiting/Blocked` là đợi I/O hoặc sự kiện. I/O xong về `Ready`, KHÔNG nhảy thẳng sang `Running`.",
         "`PCB` là khối cấu trúc quản lý; `PID` mới là mã định danh tiến trình."
+      ],
+      "slideLinks": [
+        {
+          "label": "W03 tr.5–6, 8, 11–16, 27",
+          "code": "W03",
+          "file": "slides/W03.pdf",
+          "startPage": 5,
+          "endPage": 27,
+          "totalPages": 64
+        }
       ]
     },
     {
@@ -127,6 +147,16 @@
       "traps": [
         "Các thread cùng tiến trình **KHÔNG** dùng chung `stack` hay `PC`.",
         "`Many-to-One` / `One-to-One` / `Many-to-Many` là mô hình ánh xạ, khác với phạm vi định thời `PCS` / `SCS` ở Ch4."
+      ],
+      "slideLinks": [
+        {
+          "label": "W03 tr.42–59",
+          "code": "W03",
+          "file": "slides/W03.pdf",
+          "startPage": 42,
+          "endPage": 59,
+          "totalPages": 64
+        }
       ]
     },
     {
@@ -144,7 +174,17 @@
         "**Phạm vi cơ sở đang dùng:** học trọn `W04` và `W05` đến hết **slide 28** (không gồm Real-time từ slide 29 'ĐỌC THÊM')."
       ],
       "formulas": [],
-      "traps": []
+      "traps": [],
+      "slideLinks": [
+        {
+          "label": "W04 tr.1–4",
+          "code": "W04",
+          "file": "slides/W04.pdf",
+          "startPage": 1,
+          "endPage": 4,
+          "totalPages": 74
+        }
+      ]
     },
     {
       "id": "ch4-1",
@@ -165,6 +205,16 @@
       "formulas": [],
       "traps": [
         "`CPU burst` / `service time` chỉ đo thời lượng CPU của 1 đợt, KHÔNG phải tổng thời gian từ lúc đến đến lúc xong (`turnaround time`)."
+      ],
+      "slideLinks": [
+        {
+          "label": "W04 tr.5–8",
+          "code": "W04",
+          "file": "slides/W04.pdf",
+          "startPage": 5,
+          "endPage": 8,
+          "totalPages": 74
+        }
       ]
     },
     {
@@ -186,6 +236,16 @@
       "formulas": [],
       "traps": [
         "**Scheduler chọn**, **Dispatcher trao quyền CPU**. `Dispatch latency` là phí chuyển quyền, KHÔNG phải `waiting time`."
+      ],
+      "slideLinks": [
+        {
+          "label": "W04 tr.10–18",
+          "code": "W04",
+          "file": "slides/W04.pdf",
+          "startPage": 10,
+          "endPage": 18,
+          "totalPages": 74
+        }
       ]
     },
     {
@@ -211,6 +271,16 @@
       "traps": [
         "`Finishing time` ($f$) là một **mốc**; `Turnaround time` ($F$) là một **khoảng**.",
         "`Response time` dừng ở lần đầu chạy; `Turnaround time` kéo đến lúc hoàn tất."
+      ],
+      "slideLinks": [
+        {
+          "label": "W04 tr.20–22",
+          "code": "W04",
+          "file": "slides/W04.pdf",
+          "startPage": 20,
+          "endPage": 22,
+          "totalPages": 74
+        }
       ]
     },
     {
@@ -233,6 +303,16 @@
       "traps": [
         "`Preemption` đưa tiến trình đang chạy về `ready`; `blocking` đưa nó sang `waiting/blocked`.",
         "\"Ưu tiên cao nhất\" chỉ là `selection function`, chưa đủ kết luận là trưng dụng hay không trưng dụng."
+      ],
+      "slideLinks": [
+        {
+          "label": "W04 tr.24–27",
+          "code": "W04",
+          "file": "slides/W04.pdf",
+          "startPage": 24,
+          "endPage": 27,
+          "totalPages": 74
+        }
       ]
     },
     {
@@ -254,6 +334,16 @@
       "traps": [
         "`FCFS` là tên giải thuật định thời; `FIFO` là nguyên tắc hàng đợi mà nó sử dụng.",
         "Trong FCFS không trưng dụng, tiến trình mới đến (dù burst rất ngắn) KHÔNG đoạt CPU."
+      ],
+      "slideLinks": [
+        {
+          "label": "W04 tr.29–33",
+          "code": "W04",
+          "file": "slides/W04.pdf",
+          "startPage": 29,
+          "endPage": 33,
+          "totalPages": 74
+        }
       ]
     },
     {
@@ -271,7 +361,17 @@
         "Hiệu ứng đoàn xe: một tiến trình burst rất dài đến trước làm loạt tiến trình ngắn phía sau phải đợi lâu."
       ],
       "formulas": [],
-      "traps": []
+      "traps": [],
+      "slideLinks": [
+        {
+          "label": "W04 tr.30–33",
+          "code": "W04",
+          "file": "slides/W04.pdf",
+          "startPage": 30,
+          "endPage": 33,
+          "totalPages": 74
+        }
+      ]
     },
     {
       "id": "ch4-4-3-1",
@@ -290,6 +390,16 @@
       "formulas": [],
       "traps": [
         "Chỉ chọn trong tập **đã đến và sẵn sàng**, KHÔNG chạy tiến trình chưa tới chỉ vì nó có burst nhỏ."
+      ],
+      "slideLinks": [
+        {
+          "label": "W04 tr.35–39",
+          "code": "W04",
+          "file": "slides/W04.pdf",
+          "startPage": 35,
+          "endPage": 39,
+          "totalPages": 74
+        }
       ]
     },
     {
@@ -310,6 +420,16 @@
       "traps": [
         "Phải so **thời gian còn lại** (đã trừ phần vừa chạy), KHÔNG so mãi burst ban đầu!",
         "Tiến trình mới đến có burst **bằng** phần còn lại thì xem quy ước xử lý hòa của đề (thường không cần cắt ngang)."
+      ],
+      "slideLinks": [
+        {
+          "label": "W04 tr.40–43",
+          "code": "W04",
+          "file": "slides/W04.pdf",
+          "startPage": 40,
+          "endPage": 43,
+          "totalPages": 74
+        }
       ]
     },
     {
@@ -333,6 +453,16 @@
       "traps": [
         "$t_n$ ở đây là **thời lượng CPU burst**, không nhầm với $t_0$ (thời điểm chạy lần đầu).",
         "`Exponential averaging` là kỹ thuật dự đoán burst, không phải tên một giải thuật định thời thay thế SJF."
+      ],
+      "slideLinks": [
+        {
+          "label": "W04 tr.44–47",
+          "code": "W04",
+          "file": "slides/W04.pdf",
+          "startPage": 44,
+          "endPage": 47,
+          "totalPages": 74
+        }
       ]
     },
     {
@@ -355,6 +485,16 @@
       "traps": [
         "Số nhỏ = ưu tiên cao HAY số lớn = ưu tiên cao phụ thuộc **quy ước của từng đề**, không được mặc định!",
         "`Aging` chống `starvation` (Priority/MLFQ); khác với `priority inheritance protocol` chống `priority inversion` (Ch5)."
+      ],
+      "slideLinks": [
+        {
+          "label": "W04 tr.49–52",
+          "code": "W04",
+          "file": "slides/W04.pdf",
+          "startPage": 49,
+          "endPage": 52,
+          "totalPages": 74
+        }
       ]
     },
     {
@@ -375,6 +515,16 @@
       "formulas": [],
       "traps": [
         "Hết `quantum` thì tiến trình về trạng thái **`ready`**, KHÔNG phải `waiting`!"
+      ],
+      "slideLinks": [
+        {
+          "label": "W04 tr.54–59",
+          "code": "W04",
+          "file": "slides/W04.pdf",
+          "startPage": 54,
+          "endPage": 59,
+          "totalPages": 74
+        }
       ]
     },
     {
@@ -395,6 +545,16 @@
       "formulas": [],
       "traps": [
         "`q` lớn hơn KHÔNG bảo đảm turnaround trung bình luôn nhỏ hơn (`W04 sl.60`)."
+      ],
+      "slideLinks": [
+        {
+          "label": "W04 tr.58–63",
+          "code": "W04",
+          "file": "slides/W04.pdf",
+          "startPage": 58,
+          "endPage": 63,
+          "totalPages": 74
+        }
       ]
     },
     {
@@ -417,6 +577,16 @@
       "traps": [
         "Chọn tỉ số **LỚN NHẤT** (không phải nhỏ nhất).",
         "`RR` ở đây là **response ratio** (tỉ số), khác `RR` = Round Robin và khác `response time` (khoảng thời gian)!"
+      ],
+      "slideLinks": [
+        {
+          "label": "W05 tr.4",
+          "code": "W05",
+          "file": "slides/W05.pdf",
+          "startPage": 4,
+          "endPage": 4,
+          "totalPages": 59
+        }
       ]
     },
     {
@@ -436,6 +606,16 @@
       "formulas": [],
       "traps": [
         "Dấu hiệu phân biệt: `Multilevel Queue` **KHÔNG chuyển hàng**; `80/20` chỉ là ví dụ minh họa của slide, không phải tỉ lệ bắt buộc."
+      ],
+      "slideLinks": [
+        {
+          "label": "W05 tr.6–9",
+          "code": "W05",
+          "file": "slides/W05.pdf",
+          "startPage": 6,
+          "endPage": 9,
+          "totalPages": 59
+        }
       ]
     },
     {
@@ -456,6 +636,16 @@
       "formulas": [],
       "traps": [
         "Có nhiều hàng đợi chưa đủ thành MLFQ; phải có cơ chế **chuyển tiến trình giữa các hàng**."
+      ],
+      "slideLinks": [
+        {
+          "label": "W05 tr.11–13",
+          "code": "W05",
+          "file": "slides/W05.pdf",
+          "startPage": 11,
+          "endPage": 13,
+          "totalPages": 59
+        }
       ]
     },
     {
@@ -480,6 +670,16 @@
         "Từ chuẩn là **`contention`** (`PCS`/`SCS`), KHÔNG phải `content` hay `context`.",
         "`Load balancing` và `processor affinity` có xu hướng ngược chiều nhau; `hard affinity` có thể chọn 1 hoặc nhiều CPU trong tập cho phép (`W05 sl.28`).",
         "*(Giới hạn cơ sở dừng hết `W05 sl.28`; Real-time từ sl.29 là đọc thêm.)*"
+      ],
+      "slideLinks": [
+        {
+          "label": "W05 tr.15, 17, 19–28",
+          "code": "W05",
+          "file": "slides/W05.pdf",
+          "startPage": 15,
+          "endPage": 28,
+          "totalPages": 59
+        }
       ]
     },
     {
@@ -497,7 +697,17 @@
         "Lưu ý lệch đánh số mục giữa ảnh/video LMS và PDF `W06-2`: trên LMS, **Liveness** là `5.A` còn 3 bài toán kinh điển là `5.9–5.11`; trong PDF `W06-2`, bốn mục này đánh là `5.9–5.12`."
       ],
       "formulas": [],
-      "traps": []
+      "traps": [],
+      "slideLinks": [
+        {
+          "label": "W06-1 tr.1–3",
+          "code": "W06-1",
+          "file": "slides/W06-1.pdf",
+          "startPage": 1,
+          "endPage": 3,
+          "totalPages": 67
+        }
+      ]
     },
     {
       "id": "ch5-1-1",
@@ -515,7 +725,17 @@
         "Về logic nếu chạy tuần tự thì `count` luôn đúng, nhưng khi chạy đồng thời có thể sinh sai lệch."
       ],
       "formulas": [],
-      "traps": []
+      "traps": [],
+      "slideLinks": [
+        {
+          "label": "W06-1 tr.4–7",
+          "code": "W06-1",
+          "file": "slides/W06-1.pdf",
+          "startPage": 4,
+          "endPage": 7,
+          "totalPages": 67
+        }
+      ]
     },
     {
       "id": "ch5-1-2",
@@ -533,7 +753,17 @@
         "Ví dụ tương tự trong nhân: 2 tiến trình cùng gọi `fork()` đọc chung biến `next_available_pid` có thể cấp **trùng PID** (`W06-1 tr.12–13`)."
       ],
       "formulas": [],
-      "traps": []
+      "traps": [],
+      "slideLinks": [
+        {
+          "label": "W06-1 tr.8–13",
+          "code": "W06-1",
+          "file": "slides/W06-1.pdf",
+          "startPage": 8,
+          "endPage": 13,
+          "totalPages": 67
+        }
+      ]
     },
     {
       "id": "ch5-1-3",
@@ -552,6 +782,16 @@
       "formulas": [],
       "traps": [
         "Phân biệt 3 thuật ngữ hay bị tráo ở đề (`CK-2324-1` c.14): `race condition` = hiện tượng truy cập chung lỗi; `critical section` = đoạn mã truy cập dữ liệu chia sẻ; `mutual exclusion` = tính chất chỉ 1 tiến trình trong CS."
+      ],
+      "slideLinks": [
+        {
+          "label": "W06-1 tr.14–16",
+          "code": "W06-1",
+          "file": "slides/W06-1.pdf",
+          "startPage": 14,
+          "endPage": 16,
+          "totalPages": 67
+        }
       ]
     },
     {
@@ -574,6 +814,16 @@
       "traps": [
         "`Busy waiting` và `Sleep & Wakeup` khác nhau ở **sự hỗ trợ của hệ điều hành** (`CK-2425-1` c.2).",
         "Lời giải CS **KHÔNG** yêu cầu từ bỏ CPU khi vào CS, **KHÔNG** yêu cầu liên tục kiểm tra điều kiện (`CK-2425-1` c.20), và **KHÔNG** yêu cầu dừng ngoài CS phải nhả mọi tài nguyên (`CK-2223-1` c.25)."
+      ],
+      "slideLinks": [
+        {
+          "label": "W06-1 tr.17–28",
+          "code": "W06-1",
+          "file": "slides/W06-1.pdf",
+          "startPage": 17,
+          "endPage": 28,
+          "totalPages": 67
+        }
       ]
     },
     {
@@ -594,6 +844,16 @@
       "formulas": [],
       "traps": [
         "Lỗi in slide `W06-1 tr.33`: ghi nhầm chữ 'vô hiệu hóa ngắt' bên cạnh mã biến `turn` — bản chất GP 1 không dùng cấm ngắt."
+      ],
+      "slideLinks": [
+        {
+          "label": "W06-1 tr.29–40",
+          "code": "W06-1",
+          "file": "slides/W06-1.pdf",
+          "startPage": 29,
+          "endPage": 40,
+          "totalPages": 67
+        }
       ]
     },
     {
@@ -614,6 +874,16 @@
       "formulas": [],
       "traps": [
         "**Peterson là giải pháp PHẦN MỀM** (nhóm `busy waiting`, không cần HĐH), KHÔNG phải giải pháp phần cứng (`CK-2425-1` TL c.1a)!"
+      ],
+      "slideLinks": [
+        {
+          "label": "W06-1 tr.41–46",
+          "code": "W06-1",
+          "file": "slides/W06-1.pdf",
+          "startPage": 41,
+          "endPage": 46,
+          "totalPages": 67
+        }
       ]
     },
     {
@@ -635,6 +905,16 @@
       "traps": [
         "Lý do Peterson sai là **`instruction reordering`** (`CK-2324-1` c.15), công cụ sửa là **`memory barrier`** (`CK-2324-1` c.13, `CK-2324-2` c.15).",
         "Lưu ý mã giả `W06-1 tr.55`: slide đặt `memory_barrier()` trong vòng `while (!flag)`; nguyên tắc đúng đặt sau vòng lặp, trước `print x`. Phân biệt: `Atomicity` (1 thao tác không bị cắt ngang) vs `Memory ordering` (thứ tự giữa nhiều thao tác)."
+      ],
+      "slideLinks": [
+        {
+          "label": "W06-1 tr.47–55",
+          "code": "W06-1",
+          "file": "slides/W06-1.pdf",
+          "startPage": 47,
+          "endPage": 55,
+          "totalPages": 67
+        }
       ]
     },
     {
@@ -655,6 +935,16 @@
       "formulas": [],
       "traps": [
         "`TestAndSet(&lock)` cơ bản: đạt Mutual exclusion nhưng **có thể gây `starvation`**."
+      ],
+      "slideLinks": [
+        {
+          "label": "W06-1 tr.51–56",
+          "code": "W06-1",
+          "file": "slides/W06-1.pdf",
+          "startPage": 51,
+          "endPage": 56,
+          "totalPages": 67
+        }
       ]
     },
     {
@@ -672,7 +962,17 @@
         "Các giải pháp phần 1 đều thuộc nhóm **`busy waiting`** (không cần HĐH hỗ trợ, tốn CPU khi chờ lâu) → động lực chuyển sang Mutex & Semaphore ở Phần 2."
       ],
       "formulas": [],
-      "traps": []
+      "traps": [],
+      "slideLinks": [
+        {
+          "label": "W06-1 tr.4–56",
+          "code": "W06-1",
+          "file": "slides/W06-1.pdf",
+          "startPage": 4,
+          "endPage": 56,
+          "totalPages": 67
+        }
+      ]
     },
     {
       "id": "ch5-6-1",
@@ -688,7 +988,25 @@
         "Phần 2 giải quyết bài toán **tốn CPU do `busy waiting`** bằng cơ chế ngủ & đánh thức (`block()`/`wakeup()`) và giảm lỗi lập trình bằng kiểu dữ liệu trừu tượng (`Monitor`)."
       ],
       "formulas": [],
-      "traps": []
+      "traps": [],
+      "slideLinks": [
+        {
+          "label": "W06-1 tr.57",
+          "code": "W06-1",
+          "file": "slides/W06-1.pdf",
+          "startPage": 57,
+          "endPage": 57,
+          "totalPages": 67
+        },
+        {
+          "label": "W06-2 tr.1–3",
+          "code": "W06-2",
+          "file": "slides/W06-2.pdf",
+          "startPage": 1,
+          "endPage": 3,
+          "totalPages": 72
+        }
+      ]
     },
     {
       "id": "ch5-6-2",
@@ -710,6 +1028,16 @@
       "traps": [
         "Mutex lock **có thể** gây `busy waiting` nếu cài theo kiểu `spinlock` (`CK-2324-1` c.4A là ĐÚNG!).",
         "Lỗi in slide `W06-1 tr.63`: thừa dấu `;` sau `if (!available); block();` — thực tế `block()` chỉ gọi khi `!available`."
+      ],
+      "slideLinks": [
+        {
+          "label": "W06-1 tr.57–65",
+          "code": "W06-1",
+          "file": "slides/W06-1.pdf",
+          "startPage": 57,
+          "endPage": 65,
+          "totalPages": 67
+        }
       ]
     },
     {
@@ -731,6 +1059,16 @@
       "formulas": [],
       "traps": [
         "Đề cực hay gài: *'`signal()` làm giảm giá trị đi 1'* hoặc *'`signal()` dùng khi muốn sử dụng tài nguyên'* → **SAI**! (`CK-2425-1` c.8, `CK-2324-2` c.3, `CK-2324-1` c.4)."
+      ],
+      "slideLinks": [
+        {
+          "label": "W06-2 tr.4–17",
+          "code": "W06-2",
+          "file": "slides/W06-2.pdf",
+          "startPage": 4,
+          "endPage": 17,
+          "totalPages": 72
+        }
       ]
     },
     {
@@ -753,6 +1091,16 @@
       "traps": [
         "**Bẫy siêu kinh điển (`CK-2223-1` c.21D):** Trong `wait(S)` không busy waiting, giảm đi 1 rồi chỉ block khi giá trị **âm (`< 0`)**, KHÔNG phải không dương (`<= 0`)! Còn nếu xét **trước** khi giảm (`S <= 0` lúc gọi `wait`) thì mới phải chờ (`CK-2324-2` c.3C là ĐÚNG).",
         "Thân hàm `wait()` và `signal()` **CÓ** là vùng tranh chấp (~10 lệnh; đơn CPU cấm ngắt, đa CPU dùng phần mềm/phần cứng)."
+      ],
+      "slideLinks": [
+        {
+          "label": "W06-2 tr.18–23, 28–29",
+          "code": "W06-2",
+          "file": "slides/W06-2.pdf",
+          "startPage": 18,
+          "endPage": 29,
+          "totalPages": 72
+        }
       ]
     },
     {
@@ -773,6 +1121,16 @@
       "formulas": [],
       "traps": [
         "Dạng tự luận ép 2 luồng in `12345678` (`CK-2324-2`): mỗi mũi tên ràng buộc thứ tự dùng **1 semaphore khởi tạo = 0**, cuối đoạn trước `signal(s)`, đầu đoạn sau `wait(s)`."
+      ],
+      "slideLinks": [
+        {
+          "label": "W06-2 tr.24–27",
+          "code": "W06-2",
+          "file": "slides/W06-2.pdf",
+          "startPage": 24,
+          "endPage": 27,
+          "totalPages": 72
+        }
       ]
     },
     {
@@ -790,7 +1148,17 @@
         "**Nguyên tắc nhớ (`CK-2324-1` c.25B):** Thứ tự gọi `wait()`/`signal()` và giá trị khởi tạo ảnh hưởng trực tiếp đến **tính đúng đắn** và **hiệu suất** chương trình."
       ],
       "formulas": [],
-      "traps": []
+      "traps": [],
+      "slideLinks": [
+        {
+          "label": "W06-2 tr.30–32",
+          "code": "W06-2",
+          "file": "slides/W06-2.pdf",
+          "startPage": 30,
+          "endPage": 32,
+          "totalPages": 72
+        }
+      ]
     },
     {
       "id": "ch5-8",
@@ -812,6 +1180,16 @@
       "formulas": [],
       "traps": [
         "**Bẫy lặp lại ở `CK-2324-1` c.7 & `CK-2425-1` c.14:** Biến điều kiện **KHÔNG thể truy cập từ bên ngoài monitor**!"
+      ],
+      "slideLinks": [
+        {
+          "label": "W06-2 tr.33–39",
+          "code": "W06-2",
+          "file": "slides/W06-2.pdf",
+          "startPage": 33,
+          "endPage": 39,
+          "totalPages": 72
+        }
       ]
     },
     {
@@ -828,7 +1206,17 @@
         "Ba bài toán: **Bounded-Buffer** (`5.9` LMS / `5.10` PDF), **Readers–Writers** (`5.10` LMS / `5.11` PDF), và **Dining-Philosopher** (`5.11` LMS / `5.12` PDF)."
       ],
       "formulas": [],
-      "traps": []
+      "traps": [],
+      "slideLinks": [
+        {
+          "label": "W06-2 tr.44",
+          "code": "W06-2",
+          "file": "slides/W06-2.pdf",
+          "startPage": 44,
+          "endPage": 44,
+          "totalPages": 72
+        }
+      ]
     },
     {
       "id": "ch5-9-1",
@@ -849,6 +1237,16 @@
       "formulas": [],
       "traps": [
         "KHÔNG có yêu cầu 'luôn phải có ít nhất 1 Producer hoặc Consumer thao tác trên buffer tại mọi thời điểm' (`CK-2324-2` c.12)."
+      ],
+      "slideLinks": [
+        {
+          "label": "W06-2 tr.44–50",
+          "code": "W06-2",
+          "file": "slides/W06-2.pdf",
+          "startPage": 44,
+          "endPage": 50,
+          "totalPages": 72
+        }
       ]
     },
     {
@@ -867,7 +1265,17 @@
         "**Lỗi 3:** Đảo `wait(mutex)` lên trước `wait(empty)` hoặc `wait(full)` → có thể gây **deadlock** khi buffer đầy/rỗng mà vẫn ôm `mutex`."
       ],
       "formulas": [],
-      "traps": []
+      "traps": [],
+      "slideLinks": [
+        {
+          "label": "W06-2 tr.51–53",
+          "code": "W06-2",
+          "file": "slides/W06-2.pdf",
+          "startPage": 51,
+          "endPage": 53,
+          "totalPages": 72
+        }
+      ]
     },
     {
       "id": "ch5-10-1",
@@ -885,7 +1293,17 @@
         "**Biến thể 2 (Ưu tiên Writers):** Có Writer đang đợi thì không Reader mới nào được vào → **Readers có thể bị `starvation`**."
       ],
       "formulas": [],
-      "traps": []
+      "traps": [],
+      "slideLinks": [
+        {
+          "label": "W06-2 tr.54–57",
+          "code": "W06-2",
+          "file": "slides/W06-2.pdf",
+          "startPage": 54,
+          "endPage": 57,
+          "totalPages": 72
+        }
+      ]
     },
     {
       "id": "ch5-10-2",
@@ -907,6 +1325,16 @@
       "traps": [
         "`mutex` KHÔNG dùng để loại trừ giữa các Writer (`CK-2324-2` c.8D là SAI — đó là việc của `rw_mutex`!).",
         "Đề rất hay đảo ngược `1 Reader ở rw_mutex` với `n-1 Reader ở mutex`."
+      ],
+      "slideLinks": [
+        {
+          "label": "W06-2 tr.58–60",
+          "code": "W06-2",
+          "file": "slides/W06-2.pdf",
+          "startPage": 58,
+          "endPage": 60,
+          "totalPages": 72
+        }
       ]
     },
     {
@@ -927,6 +1355,16 @@
       "formulas": [],
       "traps": [
         "**Bẫy kinh điển (`CK-2324-1` c.24):** Cả 3 cách semaphore cải tiến lẫn Monitor đều **tránh được deadlock**, nhưng **VẪN CÓ THỂ xảy ra `starvation`**!"
+      ],
+      "slideLinks": [
+        {
+          "label": "W06-2 tr.61–70",
+          "code": "W06-2",
+          "file": "slides/W06-2.pdf",
+          "startPage": 61,
+          "endPage": 70,
+          "totalPages": 72
+        }
       ]
     },
     {
@@ -945,7 +1383,17 @@
         "**Dining-Philosopher:** `chopstick[5] = {1..1}` (tránh deadlock không tự động tránh starvation)."
       ],
       "formulas": [],
-      "traps": []
+      "traps": [],
+      "slideLinks": [
+        {
+          "label": "W06-2 tr.44–70",
+          "code": "W06-2",
+          "file": "slides/W06-2.pdf",
+          "startPage": 44,
+          "endPage": 70,
+          "totalPages": 72
+        }
+      ]
     },
     {
       "id": "ch5-A",
@@ -966,6 +1414,16 @@
       "formulas": [],
       "traps": [
         "Phân biệt cặp giải pháp: `priority inversion` → **`priority inheritance protocol`**; `starvation` trong định thời ưu tiên → **`aging`**."
+      ],
+      "slideLinks": [
+        {
+          "label": "W06-2 tr.41–43",
+          "code": "W06-2",
+          "file": "slides/W06-2.pdf",
+          "startPage": 41,
+          "endPage": 43,
+          "totalPages": 72
+        }
       ]
     },
     {
@@ -990,6 +1448,16 @@
       "traps": [
         "Đề hay tráo định nghĩa giữa 3 điều kiện đầu (`CK-2324-1` c.1), hoặc bỏ thiếu 1 điều kiện (`CK-2223-2` c.5).",
         "'Yêu cầu tài nguyên theo thứ tự tăng dần' là **biện pháp NGĂN** chu trình đợi, KHÔNG phải điều kiện cần gây deadlock (`CK-2324-2` c.4D)!"
+      ],
+      "slideLinks": [
+        {
+          "label": "W08 tr.4–12",
+          "code": "W08",
+          "file": "slides/W08.pdf",
+          "startPage": 4,
+          "endPage": 12,
+          "totalPages": 67
+        }
       ]
     },
     {
@@ -1013,6 +1481,16 @@
         "Phát biểu *'RAG có chu trình thì có deadlock'* là **SAI** vì thiếu điều kiện *'mỗi loại tài nguyên chỉ có 1 thực thể'* (`CK-2425-1` c.9, `CK-2223-1` c.4)!",
         "Chiều cạnh yêu cầu là $P_i \\to R_j$ (KHÔNG phải $R_j \\to P_i$, bẫy `CK-2324-1` c.18C).",
         "**Mẹo xét câu 3 hệ thống `(1),(2),(3)`:** luôn tìm tiến trình không xin thêm hoặc chỉ xin tài nguyên còn rảnh để nó chạy xong trả tài nguyên trước; chỉ deadlock nếu phần còn lại khóa chặt toàn bộ thực thể trong chu trình."
+      ],
+      "slideLinks": [
+        {
+          "label": "W08 tr.13–24",
+          "code": "W08",
+          "file": "slides/W08.pdf",
+          "startPage": 13,
+          "endPage": 24,
+          "totalPages": 67
+        }
       ]
     },
     {
@@ -1035,6 +1513,16 @@
       "formulas": [],
       "traps": [
         "**Ngăn deadlock** KHÔNG kiểm tra trạng thái an toàn và KHÔNG tối đa hóa hiệu suất dùng tài nguyên (`CK-2223-1` c.22, `CK-2324-2` TL c.1b)."
+      ],
+      "slideLinks": [
+        {
+          "label": "W08 tr.25–31",
+          "code": "W08",
+          "file": "slides/W08.pdf",
+          "startPage": 25,
+          "endPage": 31,
+          "totalPages": 67
+        }
       ]
     },
     {
@@ -1056,6 +1544,16 @@
       "formulas": [],
       "traps": [
         "**Bẫy Đúng/Sai kinh điển (`CK-2425-1` TL c.1b):** *'Nếu hệ thống ở trạng thái không an toàn thì có deadlock xảy ra'* là **SAI** (chỉ là *có thể* xảy ra)!"
+      ],
+      "slideLinks": [
+        {
+          "label": "W08 tr.32–40",
+          "code": "W08",
+          "file": "slides/W08.pdf",
+          "startPage": 32,
+          "endPage": 40,
+          "totalPages": 67
+        }
       ]
     },
     {
@@ -1080,6 +1578,16 @@
       ],
       "traps": [
         "Một hệ thống có thể có **nhiều chuỗi an toàn** khác nhau; khi làm trắc nghiệm hỏi *'KHÔNG phải chuỗi an toàn'*, hãy thử kiểm từng tiến trình ngay từ đầu chuỗi!"
+      ],
+      "slideLinks": [
+        {
+          "label": "W08 tr.41–44",
+          "code": "W08",
+          "file": "slides/W08.pdf",
+          "startPage": 41,
+          "endPage": 44,
+          "totalPages": 67
+        }
       ]
     },
     {
@@ -1105,6 +1613,16 @@
       "traps": [
         "Đừng bao giờ quên kiểm **cả 2 điều kiện đầu** (`<= Need` và `<= Available`) trước khi trừ giả định!",
         "Lỗi in slide `W08 tr.47 & 49`: tr.47 chữ ghi `Need 1 = (1,1,2)` khác bảng `(1,2,2)`; tr.49 bảng giữ nhầm `Allocation[P1]=(3,0,2)` từ ví dụ trước."
+      ],
+      "slideLinks": [
+        {
+          "label": "W08 tr.45–49",
+          "code": "W08",
+          "file": "slides/W08.pdf",
+          "startPage": 45,
+          "endPage": 49,
+          "totalPages": 67
+        }
       ]
     },
     {
@@ -1128,6 +1646,16 @@
       "traps": [
         "Đề `CK-2324-1` c.23B gài sai wait-for thành $O(n^3)$; đề `CK-2223-1` c.20C gài sai 'đỉnh là loại tài nguyên'.",
         "Đề `CK-2425-1` c.18 tráo vai trò $m$ và $n$ trong $O(m \\cdot n^2)$! Nhớ: **$n$ luôn là số tiến trình** (bình phương)."
+      ],
+      "slideLinks": [
+        {
+          "label": "W08 tr.50–58",
+          "code": "W08",
+          "file": "slides/W08.pdf",
+          "startPage": 50,
+          "endPage": 58,
+          "totalPages": 67
+        }
       ]
     },
     {
@@ -1147,6 +1675,16 @@
       "formulas": [],
       "traps": [
         "Lỗi in slide `W08 tr.61–62`: in nhầm 'Lấy tại tài nguyên' và chân trang 62 ghi nhầm 'Chấm dứt tiến trình bị deadlock' trên slide nói về thu hồi tài nguyên."
+      ],
+      "slideLinks": [
+        {
+          "label": "W08 tr.59–62",
+          "code": "W08",
+          "file": "slides/W08.pdf",
+          "startPage": 59,
+          "endPage": 62,
+          "totalPages": 67
+        }
       ]
     },
     {
@@ -1167,7 +1705,17 @@
         "**Bố cục vùng nhớ tiến trình Linux 32-bit (`tr.8`):** `Text` → `Data` → `BSS` → `Heap` ← trống → `Stack` (3 GB user space) + 1 GB `OS Kernel Space`."
       ],
       "formulas": [],
-      "traps": []
+      "traps": [],
+      "slideLinks": [
+        {
+          "label": "W09 tr.5–10",
+          "code": "W09",
+          "file": "slides/W09.pdf",
+          "startPage": 5,
+          "endPage": 10,
+          "totalPages": 72
+        }
+      ]
     },
     {
       "id": "ch7-2",
@@ -1188,6 +1736,16 @@
       "formulas": [],
       "traps": [
         "`Địa chỉ luận lý` $\\equiv$ `địa chỉ ảo` (`CK-2324-1` c.6); `Địa chỉ tuyệt đối` $\\equiv$ `địa chỉ thực` (`CK-2223-2` c.2)."
+      ],
+      "slideLinks": [
+        {
+          "label": "W09 tr.11–16",
+          "code": "W09",
+          "file": "slides/W09.pdf",
+          "startPage": 11,
+          "endPage": 16,
+          "totalPages": 72
+        }
       ]
     },
     {
@@ -1211,6 +1769,16 @@
       "traps": [
         "Đổi địa chỉ nạp: `compile time` → **biên dịch lại**; `load time` → **nạp lại (`reload`)**.",
         "Phân biệt nhanh: nhắc tới `external module` / `stub` / cần HĐH → **Dynamic linking**; nhắc tới thủ tục chỉ nạp khi gọi → **Dynamic loading** (`CK-2324-1` c.12)."
+      ],
+      "slideLinks": [
+        {
+          "label": "W09 tr.17–27",
+          "code": "W09",
+          "file": "slides/W09.pdf",
+          "startPage": 17,
+          "endPage": 27,
+          "totalPages": 72
+        }
       ]
     },
     {
@@ -1234,6 +1802,16 @@
       "traps": [
         "**Bẫy con trỏ kinh điển ở đề UIT (`CK-2223-1` c.8, `CK-2324-1` c.22):** Đề cho nhiễu *'con trỏ đang ở vùng 3...'* rồi hỏi **First-fit** → vẫn phải quét từ **vùng 1**! Chỉ **Next-fit** mới xuất phát từ con trỏ.",
         "`Compaction` chỉ trị **phân mảnh ngoại**, KHÔNG trị phân mảnh nội (`CK-2324-2` TL c.1c, `CK-2425-1` TL c.3)."
+      ],
+      "slideLinks": [
+        {
+          "label": "W09 tr.28–39",
+          "code": "W09",
+          "file": "slides/W09.pdf",
+          "startPage": 28,
+          "endPage": 39,
+          "totalPages": 72
+        }
       ]
     },
     {
@@ -1259,6 +1837,16 @@
       ],
       "traps": [
         "**Quy ước đề thi UIT (`CK-2223-1` c.3, `CK-2425-1` c.5):** Giữ nguyên số hiệu trang/khung đề cho để nhân trực tiếp `index × S + d` (KHÔNG trừ đi 1)."
+      ],
+      "slideLinks": [
+        {
+          "label": "W09 tr.40–47",
+          "code": "W09",
+          "file": "slides/W09.pdf",
+          "startPage": 40,
+          "endPage": 47,
+          "totalPages": 72
+        }
       ]
     },
     {
@@ -1286,6 +1874,16 @@
         "Đừng đảo `PTBR` (vị trí) và `PTLR` (kích thước) (`CK-2223-1` c.1)!",
         "`TLB miss` chỉ là hụt cache TLB (phải tra bảng trang trong RAM), khác hẳn `Page fault` ở Ch8 (trang chưa có trong RAM phải đọc đĩa).",
         "Lỗi in hình `W09 tr.62`: cột Process 3 lặp nhãn `ed 2` hai lần thay vì `ed 3`."
+      ],
+      "slideLinks": [
+        {
+          "label": "W09 tr.48–62",
+          "code": "W09",
+          "file": "slides/W09.pdf",
+          "startPage": 48,
+          "endPage": 62,
+          "totalPages": 72
+        }
       ]
     },
     {
@@ -1304,7 +1902,17 @@
         "**Chính sách `Roll out, roll in`**: dùng trong định thời **độ ưu tiên (`priority-based`)** — `swap out` tiến trình ưu tiên thấp nhường chỗ cho tiến trình ưu tiên cao hơn."
       ],
       "formulas": [],
-      "traps": []
+      "traps": [],
+      "slideLinks": [
+        {
+          "label": "W09 tr.63–65",
+          "code": "W09",
+          "file": "slides/W09.pdf",
+          "startPage": 63,
+          "endPage": 65,
+          "totalPages": 72
+        }
+      ]
     },
     {
       "id": "ch8-1",
@@ -1326,6 +1934,16 @@
       "formulas": [],
       "traps": [
         "Cài bộ nhớ ảo **KHÔNG** yêu cầu kích thước tiến trình cố định biết trước và **KHÔNG** yêu cầu nhỏ hơn RAM (`CK-2223-1` c.9, `CK-2223-2` c.1)."
+      ],
+      "slideLinks": [
+        {
+          "label": "W10 tr.5–11",
+          "code": "W10",
+          "file": "slides/W10.pdf",
+          "startPage": 5,
+          "endPage": 11,
+          "totalPages": 50
+        }
       ]
     },
     {
@@ -1347,6 +1965,16 @@
       "formulas": [],
       "traps": [
         "`Demand paging` nạp **trang** (kỹ thuật bộ nhớ ảo của HĐH); `Dynamic loading` nạp **thủ tục** (lập trình viên cài đặt — `CK-2223-1` c.11)."
+      ],
+      "slideLinks": [
+        {
+          "label": "W10 tr.12–20",
+          "code": "W10",
+          "file": "slides/W10.pdf",
+          "startPage": 12,
+          "endPage": 20,
+          "totalPages": 50
+        }
       ]
     },
     {
@@ -1371,6 +1999,16 @@
       "traps": [
         "Đề `CK-2425-1` c.3D sửa ngược Nghịch lý Belady thành *'số lỗi trang giảm'* (SAI!); c.13A gán *'cần hỗ trợ phần cứng'* cho FIFO thay vì LRU (SAI!).",
         "Lưu ý hình `W10 tr.33` chỉ đánh chữ `F` tại lượt thay trang, bỏ qua 3 lượt nạp đầu; khi đi thi luôn tính cả lượt nạp vào khung trống!"
+      ],
+      "slideLinks": [
+        {
+          "label": "W10 tr.21–33",
+          "code": "W10",
+          "file": "slides/W10.pdf",
+          "startPage": 21,
+          "endPage": 33,
+          "totalPages": 50
+        }
       ]
     },
     {
@@ -1393,6 +2031,16 @@
       ],
       "traps": [
         "Bẫy `CK-2324-2` c.11D: khi tỉ lệ lỗi trang cao trong cấp phát động, HĐH **cấp thêm** frame (KHÔNG phải giảm bớt!)."
+      ],
+      "slideLinks": [
+        {
+          "label": "W10 tr.34–37",
+          "code": "W10",
+          "file": "slides/W10.pdf",
+          "startPage": 34,
+          "endPage": 37,
+          "totalPages": 50
+        }
       ]
     },
     {
@@ -1419,6 +2067,16 @@
       "traps": [
         "**Bẫy chiều dấu (`CK-2223-1` c.17A):** Tạm dừng tiến trình khi $D$ **LỚN HƠN** $m$ ($D > m$), KHÔNG phải nhỏ hơn!",
         "Đề hay tráo định nghĩa giữa **`Locality`** (nhóm trang tham chiếu gần nhau) và **`Working set`** (tập trang trong $\\Delta$ lần tham chiếu gần nhất)."
+      ],
+      "slideLinks": [
+        {
+          "label": "W10 tr.38–47",
+          "code": "W10",
+          "file": "slides/W10.pdf",
+          "startPage": 38,
+          "endPage": 47,
+          "totalPages": 50
+        }
       ]
     }
   ]

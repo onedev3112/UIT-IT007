@@ -1,10 +1,13 @@
 import { Store } from './store.js';
 import { escapeHtml, renderInline } from './math.js';
+import { mountSlideViewer } from './pdfviewer.js';
 
 let learnState = {
   chapter: 'ch5',
   lessonId: 'ch5-0',
-  search: ''
+  search: '',
+  viewTab: 'summary', // 'summary' | 'slides'
+  slideStates: {} // { [lessonId]: { linkIdx, page, zoom } }
 };
 
 export function setLearnParams(params = {}, lessons = []) {
@@ -173,16 +176,27 @@ export function renderLearn(container, ctx) {
 
         ${videoHtml}
 
-        <div class="callout callout-tip">
-          <div class="callout-title">💡 Bức tranh lớn (hiểu nhanh)</div>
-          <div>${renderInline(activeLesson.bigPicture)}</div>
+        <div class="lesson-subtabs" role="tablist" aria-label="Chế độ xem bài học">
+          <button class="lesson-subtab ${learnState.viewTab === 'summary' ? 'active' : ''}" data-vtab="summary" role="tab" aria-selected="${learnState.viewTab === 'summary'}" type="button">📝 Tóm tắt &amp; Bẫy đề</button>
+          <button class="lesson-subtab ${learnState.viewTab === 'slides' ? 'active' : ''}" data-vtab="slides" role="tab" aria-selected="${learnState.viewTab === 'slides'}" type="button">📄 Slide PDF gốc</button>
         </div>
 
-        <h2 class="section-title" style="margin-top:14px;">Kiến thức cốt lõi cần nhớ</h2>
-        <ul class="rich-list">${keyPointsHtml}</ul>
+        ${
+          learnState.viewTab === 'slides'
+            ? `<div id="slideViewerMount"></div>`
+            : `
+          <div class="callout callout-tip">
+            <div class="callout-title">💡 Bức tranh lớn (hiểu nhanh)</div>
+            <div>${renderInline(activeLesson.bigPicture)}</div>
+          </div>
 
-        ${formulasHtml}
-        ${trapsHtml}
+          <h2 class="section-title" style="margin-top:14px;">Kiến thức cốt lõi cần nhớ</h2>
+          <ul class="rich-list">${keyPointsHtml}</ul>
+
+          ${formulasHtml}
+          ${trapsHtml}
+        `
+        }
 
         <div class="lesson-footer-nav">
           <button class="btn btn-sm" id="prevLessonBtn" type="button" ${prevLesson ? '' : 'disabled'}>
@@ -196,6 +210,30 @@ export function renderLearn(container, ctx) {
       </article>
     </div>
   `;
+
+  container.querySelectorAll('[data-vtab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextTab = btn.getAttribute('data-vtab');
+      if (nextTab === learnState.viewTab) return;
+      learnState.viewTab = nextTab;
+      renderLearn(container, ctx);
+    });
+  });
+
+  if (learnState.viewTab === 'slides') {
+    const mountEl = container.querySelector('#slideViewerMount');
+    if (mountEl) {
+      const firstLink = (activeLesson.slideLinks || [])[0];
+      const vState = learnState.slideStates[activeLesson.id] || {
+        linkIdx: 0,
+        page: firstLink?.startPage || 1,
+        zoom: 1
+      };
+      mountSlideViewer(mountEl, activeLesson, vState, (updated) => {
+        learnState.slideStates[activeLesson.id] = updated;
+      });
+    }
+  }
 
   container.querySelectorAll('[data-ch]').forEach((btn) => {
     btn.addEventListener('click', () => {
