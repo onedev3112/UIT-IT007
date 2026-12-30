@@ -1,4 +1,5 @@
 import { Store } from './store.js';
+import { Sync } from './sync.js';
 import { renderDashboard } from './dashboard.js';
 import { renderLearn, setLearnParams } from './learn.js';
 import { renderPractice, setPracticeParams, stopMockTimer } from './practice.js';
@@ -104,6 +105,21 @@ async function boot() {
     // Wait briefly for deferred KaTeX if still loading
     if (!window.katex) {
       await new Promise((r) => setTimeout(r, 120));
+    }
+
+    // Wire GitHub Gist Auto-Sync (pull on boot, debounced push on progress changes)
+    Store.subscribe(() => {
+      Sync.scheduleAutoPush();
+    });
+    if (Sync.isConfigured() && Sync.getConfig().autoSync) {
+      Sync.syncNow(false)
+        .then((res) => {
+          if (res.changedLocal && currentTab === 'dashboard') {
+            renderDashboard(document.getElementById('app'), appCtx);
+          }
+          if (res.changedLocal) showToast('Đã tự đồng bộ tiến độ mới từ GitHub Gist!');
+        })
+        .catch(() => {});
     }
 
     navigate('dashboard');

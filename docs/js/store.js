@@ -5,6 +5,7 @@ const STORAGE_KEY = 'it007_study_progress_v1';
 const DEFAULT_STATE = {
   version: 1,
   theme: 'auto', // 'light' | 'dark' | 'auto'
+  updatedAt: 0,
   watchedLessons: {}, // { [lessonId]: timestamp }
   lastLessonId: 'ch5-0',
   questionStats: {}, // { [questionId]: { status: 'correct'|'wrong', attempts, correctCount, wrongCount, lastAnswer, lastAt } }
@@ -45,13 +46,18 @@ export const Store = {
     return this._state;
   },
 
-  _save() {
+  _save(notify = true, touchUpdatedAt = true) {
+    if (touchUpdatedAt) {
+      this._state.updatedAt = Date.now();
+    }
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(this._state));
     } catch (err) {
       console.warn('Could not save progress to localStorage:', err);
     }
-    this._listeners.forEach((fn) => fn(this._state));
+    if (notify) {
+      this._listeners.forEach((fn) => fn(this._state));
+    }
   },
 
   subscribe(fn) {
@@ -61,7 +67,8 @@ export const Store = {
 
   setTheme(theme) {
     this.get().theme = theme;
-    this._save();
+    // Theme stays device-local, don't trigger cloud sync for theme toggle
+    this._save(false, false);
   },
 
   setLastLesson(lessonId) {
@@ -178,6 +185,73 @@ export const Store = {
     };
     this._save();
     return this._state;
+  },
+
+  mergeRemote(remote) {
+    if (!remote || typeof remote !== 'object') return false;
+    const s = this.get();
+    let changed = false;
+
+    // 1. Merge watchedLessons (union, keep latest timestamp)
+    const rw = remote.watchedLessons && typeof remote.watchedLessons === 'object' ? remote.watchedLessons : {};
+    for (const [id, ts] of Object.entries(rw)) {
+      if (!s.watchedLessons[id] || (Number(ts) || 0) > (Number(s.watchedLessons[id]) || 0)) {
+        s.watchedLessons[id] = Number(ts) || Date.now();
+        changed = true;
+      }
+    }
+
+    // 2. Merge questionStats (keep newest status/lastAnswer, max counters)
+    const rq = remote.questionStats && typeof remote.questionStats === 'object' ? remote.questionStats : {};
+    for (const [id, rStat] of Object.entries(rq)) {
+      if (!rStat || typeof rStat !== 'object') continue;
+      const lStat = s.questionStats[id];
+      if (!lStat) {
+        s.questionStats[id] = clone(rStat);
+        changed = true;
+        continue;
+      }
+      const rTime = Number(rStat.lastAt) || 0;
+      const lTime = Number(lStat.lastAt) || 0;
+      const merged = {
+        ...(rTime > lTime ? rStat : lStat),
+        attempts: Math.max(Number(lStat.attempts) || 0, Number(rStat.attempts) || 0),
+        correctCount: Math.max(Number(lStat.correctCount) || 0, Number(rStat.correctCount) || 0),
+        wrongCount: Math.max(Number(lStat.wrongCount) || 0, Number(rStat.wrongCount) || 0)
+      };
+      if (JSON.stringify(merged) !== JSON.stringify(lStat)) {
+        s.questionStats[id] = merged;
+        changed = true;
+      }
+    }
+
+    // 3. Merge examHistory (dedupe by id, sort newest first, cap at 30)
+    const rh = Array.isArray(remote.examHistory) ? remote.examHistory : [];
+    const byId = new Map();
+    for (const item of [...s.examHistory, ...rh]) {
+      if (item && item.id) byId.set(item.id, item);
+    }
+    const mergedHist = [...byId.values()]
+      .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0))
+      .slice(0, 30);
+    if (mergedHist.length !== s.examHistory.length) {
+      s.examHistory = mergedHist;
+      changed = true;
+    }
+
+    // 4. lastLessonId from newer state
+    const rUpdated = Number(remote.updatedAt) || 0;
+    const lUpdated = Number(s.updatedAt) || 0;
+    if (rUpdated > lUpdated && remote.lastLessonId && remote.lastLessonId !== s.lastLessonId) {
+      s.lastLessonId = remote.lastLessonId;
+      s.updatedAt = rUpdated;
+      changed = true;
+    }
+
+    if (changed) {
+      this._save(true, false);
+    }
+    return changed;
   },
 
   resetAll() {

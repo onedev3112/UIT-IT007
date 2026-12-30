@@ -1,4 +1,5 @@
 import { Store } from './store.js';
+import { Sync } from './sync.js';
 import { escapeHtml } from './math.js';
 
 export function renderDashboard(container, ctx) {
@@ -15,6 +16,30 @@ export function renderDashboard(container, ctx) {
   const accuracy = qCounts.answered ? Math.round((qCounts.correct / qCounts.answered) * 100) : 0;
 
   const lastLesson = lessons.find((l) => l.id === state.lastLessonId) || lessons.find((l) => l.chapter === 'ch5') || lessons[0];
+  const syncCfg = Sync.getConfig();
+  const syncSt = Sync.getStatus();
+  const syncConfigured = Sync.isConfigured();
+  const syncBadgeCls =
+    syncSt.state === 'ok'
+      ? 'badge-success'
+      : syncSt.state === 'error'
+      ? 'badge-danger'
+      : syncSt.state === 'syncing'
+      ? 'badge-warn'
+      : '';
+  const syncBadgeText =
+    syncSt.state === 'syncing'
+      ? 'Đang đồng bộ…'
+      : syncSt.state === 'ok'
+      ? 'Đã đồng bộ'
+      : syncSt.state === 'error'
+      ? 'Lỗi đồng bộ'
+      : syncConfigured
+      ? 'Đã kết nối'
+      : 'Chưa bật';
+  const lastSyncStr = syncSt.lastSyncAt
+    ? new Date(syncSt.lastSyncAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+    : '';
 
   const chapterCardsHtml = chapters
     .map((ch) => {
@@ -130,15 +155,47 @@ export function renderDashboard(container, ctx) {
       </div>
 
       <div class="card">
-        <h2 class="section-title">Đồng bộ Laptop ↔ Điện thoại</h2>
-        <p class="soft" style="margin-top:0;">Tiến độ xem video, số câu đúng/sai và lịch sử điểm được lưu trực tiếp trên trình duyệt máy này. Dùng nút bên dưới để sao lưu hoặc chuyển sang thiết bị khác.</p>
-        <div class="row-wrap mt-12">
-          <button class="btn btn-sm btn-primary" id="exportBtn" type="button">⬇ Xuất tiến độ (.json)</button>
-          <label class="btn btn-sm" for="importFileInput" style="margin:0;">⬆ Nhập tiến độ (.json)</label>
-          <input id="importFileInput" type="file" accept="application/json,.json" hidden>
+        <div class="row-between" style="margin-bottom:8px;">
+          <h2 class="section-title mb-0">Đồng bộ Laptop ↔ Điện thoại</h2>
+          <span class="badge ${syncBadgeCls}" id="syncStatusBadge">${syncBadgeText}</span>
         </div>
-        <div class="mt-16" style="padding-top:12px;border-top:1px solid var(--border);">
-          <button class="btn btn-sm" id="resetBtn" type="button" style="color:var(--danger);border-color:var(--danger-border);">🗑 Đặt lại toàn bộ tiến độ</button>
+        ${syncSt.message ? `<p class="soft" style="margin:0 0 10px;color:${syncSt.state === 'error' ? 'var(--danger)' : 'var(--text-muted)'};">${escapeHtml(syncSt.message)}${lastSyncStr ? ` (${lastSyncStr})` : ''}</p>` : '<p class="soft" style="margin:0 0 10px;">Kết nối <strong>GitHub Gist (Secret)</strong> để tự động đồng bộ tiến độ giữa laptop và điện thoại. Token chỉ lưu cục bộ trong trình duyệt máy này.</p>'}
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div>
+            <label class="field-label" for="gistTokenInput">GitHub Token (quyền Gists: Read and write)</label>
+            <input id="gistTokenInput" class="fill-input" type="password" placeholder="ghp_... hoặc github_pat_..." value="${escapeHtml(syncCfg.token)}" autocomplete="off">
+          </div>
+          <div>
+            <label class="field-label" for="gistIdInput">Gist ID (để trống nếu muốn app tự tạo mới)</label>
+            <input id="gistIdInput" class="fill-input" type="text" placeholder="VD: a1b2c3d4e5f6..." value="${escapeHtml(syncCfg.gistId)}" autocomplete="off">
+          </div>
+          <label class="soft" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input id="gistAutoToggle" type="checkbox" ${syncCfg.autoSync ? 'checked' : ''}>
+            Tự động đồng bộ mỗi khi xem video / làm bài
+          </label>
+          <div class="row-wrap">
+            <button class="btn btn-sm btn-primary" id="gistSaveSyncBtn" type="button">${syncConfigured ? '🔄 Đồng bộ ngay' : '☁️ Kết nối &amp; Đồng bộ'}</button>
+            ${!syncConfigured ? '<button class="btn btn-sm btn-soft" id="gistCreateBtn" type="button">✨ Tự tạo Secret Gist mới</button>' : ''}
+            ${syncConfigured ? '<button class="btn btn-sm" id="gistDisconnectBtn" type="button">Ngắt kết nối</button>' : ''}
+          </div>
+        </div>
+
+        <details class="mt-12" style="font-size:0.84rem;">
+          <summary style="cursor:pointer;font-weight:600;color:var(--primary);">Hướng dẫn lấy Token nhanh (1 phút)</summary>
+          <ol class="rich-list soft" style="margin:6px 0 0;padding-left:18px;">
+            <li>Vào GitHub → <strong>Settings → Developer settings → Personal access tokens → Tokens (classic)</strong> → Generate new token.</li>
+            <li>Chỉ tick duy nhất quyền <strong><code>gist</code></strong> → bấm Generate và copy mã token.</li>
+            <li>Trên <strong>máy 1</strong>: dán Token → bấm <strong>✨ Tự tạo Secret Gist mới</strong> → copy <strong>Gist ID</strong> hiện ra.</li>
+            <li>Trên <strong>máy 2</strong>: dán cùng Token + Gist ID đó → bấm <strong>Kết nối &amp; Đồng bộ</strong>.</li>
+          </ol>
+        </details>
+
+        <div class="row-wrap mt-12" style="padding-top:12px;border-top:1px solid var(--border);">
+          <button class="btn btn-sm" id="exportBtn" type="button">⬇ Xuất JSON</button>
+          <label class="btn btn-sm" for="importFileInput" style="margin:0;">⬆ Nhập JSON</label>
+          <input id="importFileInput" type="file" accept="application/json,.json" hidden>
+          <button class="btn btn-sm" id="resetBtn" type="button" style="color:var(--danger);border-color:var(--danger-border);">🗑 Đặt lại</button>
         </div>
       </div>
     </section>
@@ -205,6 +262,55 @@ export function renderDashboard(container, ctx) {
     if (!window.confirm('Xóa toàn bộ tiến độ xem video và lịch sử làm bài trên máy này?')) return;
     Store.resetAll();
     showToast('Đã đặt lại tiến độ về 0.');
+    renderDashboard(container, ctx);
+  });
+
+  container.querySelector('#gistCreateBtn')?.addEventListener('click', async () => {
+    const token = container.querySelector('#gistTokenInput')?.value.trim() || '';
+    if (!token) {
+      showToast('Hãy dán GitHub Token trước khi tạo Gist.');
+      return;
+    }
+    try {
+      const id = await Sync.createGist(token);
+      showToast(`Đã tạo Secret Gist mới: ${id.slice(0, 8)}…`);
+      renderDashboard(container, ctx);
+    } catch (err) {
+      showToast(err.message || 'Không thể tạo Gist.');
+      renderDashboard(container, ctx);
+    }
+  });
+
+  container.querySelector('#gistSaveSyncBtn')?.addEventListener('click', async () => {
+    const token = container.querySelector('#gistTokenInput')?.value.trim() || '';
+    const gistId = container.querySelector('#gistIdInput')?.value.trim() || '';
+    const autoSync = !!container.querySelector('#gistAutoToggle')?.checked;
+    if (!token || !gistId) {
+      showToast('Nhập đủ Token và Gist ID (hoặc bấm "Tự tạo Secret Gist mới").');
+      return;
+    }
+    Sync.saveConfig({ token, gistId, autoSync });
+    try {
+      const res = await Sync.syncNow(true);
+      showToast(res.changedLocal ? 'Đã gộp tiến độ mới từ Gist!' : 'Đã đồng bộ xong với GitHub Gist!');
+    } catch (err) {
+      showToast(err.message || 'Lỗi đồng bộ.');
+    }
+    renderDashboard(container, ctx);
+  });
+
+  container.querySelector('#gistAutoToggle')?.addEventListener('change', (e) => {
+    const cfg = Sync.getConfig();
+    if (cfg.token && cfg.gistId) {
+      Sync.saveConfig({ ...cfg, autoSync: e.target.checked });
+      showToast(e.target.checked ? 'Đã bật tự động đồng bộ Gist.' : 'Đã tạm tắt tự động đồng bộ.');
+    }
+  });
+
+  container.querySelector('#gistDisconnectBtn')?.addEventListener('click', () => {
+    if (!window.confirm('Ngắt kết nối GitHub Gist trên thiết bị này? (Dữ liệu trên Gist vẫn được giữ nguyên.)')) return;
+    Sync.clearConfig();
+    showToast('Đã ngắt kết nối Gist.');
     renderDashboard(container, ctx);
   });
 }
