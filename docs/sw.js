@@ -1,4 +1,4 @@
-const CACHE_NAME = 'it007-study-v4';
+const CACHE_NAME = 'it007-study-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -11,6 +11,12 @@ const ASSETS = [
   './js/dashboard.js',
   './js/learn.js',
   './js/pdfviewer.js',
+  './js/simhub.js',
+  './js/sims/engine.js',
+  './js/sims/ch0-ch4.js',
+  './js/sims/ch5.js',
+  './js/sims/ch6-ch8.js',
+  './js/sims/index.js',
   './js/practice.js',
   './js/app.js',
   './data/lessons.json',

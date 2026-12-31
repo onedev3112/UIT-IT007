@@ -112,8 +112,9 @@ export function renderDashboard(container, ctx) {
       <p>Trọn bộ ${lessons.length} bài giảng đồng bộ slide Ch5–Ch8 &amp; Ch4 + ${allQuestions.length} câu hỏi chuẩn đề thi thật (đã loại Chương 9).</p>
       <div class="hero-actions">
         <button class="hero-btn" id="dashContinueBtn" type="button">▶ Học tiếp: ${escapeHtml(lastLesson.code)}</button>
-        <button class="hero-btn hero-btn-ghost" id="dashMockBtn" type="button">⏱ Thi thử chuẩn UIT (60p)</button>
-        ${wrongIds.length ? `<button class="hero-btn hero-btn-ghost" id="dashWrongBtn" type="button">🔁 Ôn ${wrongIds.length} câu từng sai</button>` : ''}
+        <button class="hero-btn hero-btn-ghost" id="dashSimHubBtn" type="button">🎮 14 Mô phỏng trực quan</button>
+        <button class="hero-btn hero-btn-ghost" id="dashMockBtn" type="button">⏱ Thi thử UIT (60p)</button>
+        ${wrongIds.length ? `<button class="hero-btn hero-btn-ghost" id="dashWrongBtn" type="button">🔁 Ôn ${wrongIds.length} câu sai</button>` : ''}
       </div>
     </section>
 
@@ -203,6 +204,10 @@ export function renderDashboard(container, ctx) {
 
   container.querySelector('#dashContinueBtn')?.addEventListener('click', () => {
     navigate('learn', { chapter: lastLesson.chapter, lessonId: lastLesson.id });
+  });
+
+  container.querySelector('#dashSimHubBtn')?.addEventListener('click', () => {
+    navigate('sims');
   });
 
   container.querySelector('#dashMockBtn')?.addEventListener('click', () => {

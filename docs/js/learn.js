@@ -1,12 +1,14 @@
 import { Store } from './store.js';
 import { escapeHtml, renderInline } from './math.js';
 import { mountSlideViewer } from './pdfviewer.js';
+import { getSimsForLesson, cleanupActiveSims } from './sims/index.js';
 
 let learnState = {
   chapter: 'ch5',
   lessonId: 'ch5-0',
   search: '',
-  viewTab: 'summary', // 'summary' | 'slides'
+  viewTab: 'summary', // 'summary' | 'slides' | 'sim'
+  simPickIdx: 0,
   slideStates: {} // { [lessonId]: { linkIdx, page, zoom } }
 };
 
@@ -17,11 +19,16 @@ export function setLearnParams(params = {}, lessons = []) {
     if (found) {
       learnState.lessonId = found.id;
       learnState.chapter = found.chapter;
+      learnState.simPickIdx = 0;
     }
   } else if (params.chapter) {
     const first = lessons.find((l) => l.chapter === params.chapter);
-    if (first) learnState.lessonId = first.id;
+    if (first) {
+      learnState.lessonId = first.id;
+      learnState.simPickIdx = 0;
+    }
   }
+  if (params.viewTab) learnState.viewTab = params.viewTab;
 }
 
 export function renderLearn(container, ctx) {
@@ -64,7 +71,7 @@ export function renderLearn(container, ctx) {
             <span class="lesson-check ${isW ? 'watched' : ''}" aria-hidden="true">${isW ? '✓' : ''}</span>
             <span class="lesson-item-body">
               <span class="lesson-item-top">
-                <span>Bài ${escapeHtml(l.code)}</span>
+                <span>Bài ${escapeHtml(l.code)}${getSimsForLesson(l.id).length ? ' · 🎮' : ''}</span>
                 <span>${escapeHtml(l.duration)}</span>
               </span>
               <span class="lesson-item-title">${escapeHtml(l.title)}</span>
@@ -147,6 +154,49 @@ export function renderLearn(container, ctx) {
     `
     : '';
 
+  const activeSims = getSimsForLesson(activeLesson.id);
+  if (learnState.viewTab === 'sim' && !activeSims.length) {
+    learnState.viewTab = 'summary';
+  }
+  const safeSimIdx = activeSims.length ? Math.min(learnState.simPickIdx, activeSims.length - 1) : 0;
+
+  const subTabsHtml = `
+        <div class="lesson-subtabs" role="tablist" aria-label="Chế độ xem bài học">
+          <button class="lesson-subtab ${learnState.viewTab === 'summary' ? 'active' : ''}" data-vtab="summary" role="tab" aria-selected="${learnState.viewTab === 'summary'}" type="button">📝 Tóm tắt</button>
+          <button class="lesson-subtab ${learnState.viewTab === 'slides' ? 'active' : ''}" data-vtab="slides" role="tab" aria-selected="${learnState.viewTab === 'slides'}" type="button">📄 Slide PDF</button>
+          ${activeSims.length ? `<button class="lesson-subtab ${learnState.viewTab === 'sim' ? 'active' : ''}" data-vtab="sim" role="tab" aria-selected="${learnState.viewTab === 'sim'}" type="button">🎮 Mô phỏng${activeSims.length > 1 ? ` (${activeSims.length})` : ''}</button>` : ''}
+        </div>
+  `;
+
+  const simPanelHtml = activeSims.length > 1
+    ? `
+      <div class="pill-row" style="margin-bottom:10px;">
+        ${activeSims.map((s, idx) => `<button class="pill ${idx === safeSimIdx ? 'active' : ''}" data-lsim="${idx}" type="button">🎮 ${escapeHtml(s.shortTitle || s.title)}</button>`).join('')}
+      </div>
+      <div id="lessonSimMount"></div>
+    `
+    : `<div id="lessonSimMount"></div>`;
+
+  const tabBodyHtml =
+    learnState.viewTab === 'slides'
+      ? `<div id="slideViewerMount"></div>`
+      : learnState.viewTab === 'sim'
+        ? simPanelHtml
+        : `
+          <div class="callout callout-tip">
+            <div class="callout-title">💡 Bức tranh lớn (hiểu nhanh)</div>
+            <div>${renderInline(activeLesson.bigPicture)}</div>
+          </div>
+
+          <h2 class="section-title" style="margin-top:14px;">Kiến thức cốt lõi cần nhớ</h2>
+          <ul class="rich-list">${keyPointsHtml}</ul>
+
+          ${formulasHtml}
+          ${trapsHtml}
+        `;
+
+  cleanupActiveSims();
+
   container.innerHTML = `
     <div class="pill-row">${pillsHtml}</div>
 
@@ -176,27 +226,9 @@ export function renderLearn(container, ctx) {
 
         ${videoHtml}
 
-        <div class="lesson-subtabs" role="tablist" aria-label="Chế độ xem bài học">
-          <button class="lesson-subtab ${learnState.viewTab === 'summary' ? 'active' : ''}" data-vtab="summary" role="tab" aria-selected="${learnState.viewTab === 'summary'}" type="button">📝 Tóm tắt &amp; Bẫy đề</button>
-          <button class="lesson-subtab ${learnState.viewTab === 'slides' ? 'active' : ''}" data-vtab="slides" role="tab" aria-selected="${learnState.viewTab === 'slides'}" type="button">📄 Slide PDF gốc</button>
-        </div>
+        ${subTabsHtml}
 
-        ${
-          learnState.viewTab === 'slides'
-            ? `<div id="slideViewerMount"></div>`
-            : `
-          <div class="callout callout-tip">
-            <div class="callout-title">💡 Bức tranh lớn (hiểu nhanh)</div>
-            <div>${renderInline(activeLesson.bigPicture)}</div>
-          </div>
-
-          <h2 class="section-title" style="margin-top:14px;">Kiến thức cốt lõi cần nhớ</h2>
-          <ul class="rich-list">${keyPointsHtml}</ul>
-
-          ${formulasHtml}
-          ${trapsHtml}
-        `
-        }
+        ${tabBodyHtml}
 
         <div class="lesson-footer-nav">
           <button class="btn btn-sm" id="prevLessonBtn" type="button" ${prevLesson ? '' : 'disabled'}>
@@ -233,6 +265,15 @@ export function renderLearn(container, ctx) {
         learnState.slideStates[activeLesson.id] = updated;
       });
     }
+  } else if (learnState.viewTab === 'sim' && activeSims.length) {
+    container.querySelectorAll('[data-lsim]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        learnState.simPickIdx = Number(btn.getAttribute('data-lsim')) || 0;
+        renderLearn(container, ctx);
+      });
+    });
+    const simMount = container.querySelector('#lessonSimMount');
+    if (simMount) activeSims[safeSimIdx].mount(simMount);
   }
 
   container.querySelectorAll('[data-ch]').forEach((btn) => {

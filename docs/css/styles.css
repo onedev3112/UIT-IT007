@@ -203,7 +203,7 @@ button {
   background: var(--surface);
   border-top: 1px solid var(--border);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
 }
 
 @media (min-width: 820px) {
@@ -1237,7 +1237,8 @@ code {
 /* ==================== LESSON SUB-TABS & PDF SLIDE VIEWER ==================== */
 .lesson-subtabs {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 6px;
   background: var(--surface-2);
   padding: 4px;
@@ -1254,7 +1255,19 @@ code {
   font-size: 0.88rem;
   color: var(--text-muted);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   padding: 6px 10px;
+}
+
+@media (max-width: 520px) {
+  .lesson-subtabs {
+    gap: 4px;
+  }
+  .lesson-subtab {
+    font-size: 0.78rem;
+    padding: 6px 4px;
+  }
 }
 
 .lesson-subtab.active {
@@ -1372,5 +1385,355 @@ code {
   padding: 36px 16px;
   color: var(--text-muted);
   font-size: 0.9rem;
+}
+
+/* ==================== INTERACTIVE SIMULATIONS ==================== */
+.sim-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.sim-title {
+  margin: 6px 0 0;
+  font-size: 1.06rem;
+  line-height: 1.35;
+}
+
+.sim-why {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  background: var(--warn-soft);
+  border: 1px solid var(--warn-border);
+  border-radius: 9px;
+  padding: 8px 11px;
+}
+
+.sim-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sim-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.sim-step-counter {
+  margin-left: auto;
+}
+
+.sim-progress-track {
+  height: 6px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.sim-progress-fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.25s ease;
+}
+
+.sim-stage {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.sim-caption {
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 13px;
+  font-size: 0.9rem;
+}
+
+.sim-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sim-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 560px) {
+  .sim-grid-2,
+  .sim-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sim-ph-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 8px;
+}
+
+.sim-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sim-box {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  min-width: 0;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.sim-box.hi-ok { border-color: var(--success); background: var(--success-soft); }
+.sim-box.hi-bad { border-color: var(--danger); background: var(--danger-soft); }
+.sim-box.hi-warn { border-color: var(--warn); background: var(--warn-soft); }
+.sim-box.hi-pri { border-color: var(--primary); background: var(--primary-soft); }
+
+.sim-box-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  margin-bottom: 4px;
+}
+
+.sim-box-val {
+  font-size: 0.9rem;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.sim-big-num {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 2px 0;
+}
+
+.sim-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sim-summary-strip {
+  margin-top: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 0.88rem;
+}
+
+.sim-summary-strip.strip-bad {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger);
+}
+
+.sim-note {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.sim-code-line {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  margin: 2px 0;
+  background: var(--surface-2);
+}
+
+.sim-code-line.sim-code-active {
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.sim-slot {
+  min-width: 44px;
+  height: 44px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 0 8px;
+}
+
+.sim-slot.hi-ok { border-color: var(--success); background: var(--success-soft); color: var(--success); }
+.sim-slot.hi-warn { border-color: var(--warn); background: var(--warn-soft); color: var(--warn); }
+.sim-slot.hi-pri { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+
+.sim-seq-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.sim-seq-cell {
+  min-width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.sim-seq-cell.past { opacity: 0.55; }
+.sim-seq-cell.in-win { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+.sim-seq-cell.cur { background: var(--primary); border-color: var(--primary); color: #ffffff; transform: scale(1.08); }
+
+.gantt-track {
+  display: flex;
+  width: 100%;
+  min-height: 46px;
+  border-radius: 9px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin-bottom: 10px;
+}
+
+.gantt-seg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.78rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 4px 5px;
+  min-width: 36px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.gantt-seg small { font-size: 0.65rem; opacity: 0.9; font-weight: 600; }
+.gantt-seg.mem-os { background: #475569; }
+.gantt-seg.mem-used { background: #2563eb; }
+.gantt-seg.mem-free { background: #94a3b8; color: #0f172a; }
+.gantt-seg.mem-free-ok { background: #059669; }
+
+.sim-pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.sim-pipeline .sim-box { flex: 1 1 120px; }
+.sim-arrow { font-weight: 800; color: var(--primary); font-size: 1.15rem; }
+
+.row-ok { background: var(--success-soft); }
+.row-active { background: var(--warn-soft); font-weight: 700; }
+
+/* SVG Diagrams */
+.sim-svg {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  color: var(--text-soft);
+}
+
+.sim-node rect,
+.sim-node circle {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 2;
+}
+
+.sim-node text {
+  fill: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  stroke: none;
+}
+
+.sim-node.sim-node-active rect,
+.sim-node.sim-node-active circle {
+  fill: var(--primary-soft);
+  stroke: var(--primary);
+  stroke-width: 3;
+}
+
+.sim-node.sim-node-bad rect,
+.sim-node.sim-node-bad circle {
+  fill: var(--danger-soft);
+  stroke: var(--danger);
+  stroke-width: 3;
+}
+
+.sim-node.sim-node-warn rect,
+.sim-node.sim-node-warn circle {
+  fill: var(--warn-soft);
+  stroke: var(--warn);
+  stroke-width: 3;
+}
+
+.sim-edge line,
+.sim-edge path {
+  stroke: var(--text-soft);
+  stroke-width: 2;
+}
+
+.sim-edge text {
+  fill: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.sim-edge.sim-edge-active line,
+.sim-edge.sim-edge-active path {
+  stroke: var(--primary);
+  stroke-width: 3;
+  color: var(--primary);
+}
+
+.sim-edge.sim-edge-bad line,
+.sim-edge.sim-edge-bad path {
+  stroke: var(--danger);
+  stroke-width: 3;
+  color: var(--danger);
+}
+
+.sim-edge.sim-edge-dashed line,
+.sim-edge.sim-edge-dashed path {
+  stroke: var(--warn);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 4;
+  color: var(--warn);
 }
 

@@ -2,7 +2,9 @@ import { Store } from './store.js';
 import { Sync } from './sync.js';
 import { renderDashboard } from './dashboard.js';
 import { renderLearn, setLearnParams } from './learn.js';
+import { renderSimHub, setSimHubParams } from './simhub.js';
 import { renderPractice, setPracticeParams, stopMockTimer } from './practice.js';
+import { cleanupActiveSims } from './sims/index.js';
 
 let currentTab = 'dashboard';
 let appCtx = null;
@@ -34,8 +36,8 @@ function updateNavActive(tab) {
 }
 
 function navigate(tab, params = {}) {
-  if (currentTab === 'practice' && tab !== 'practice') {
-    // Keep timer safe if user leaves practice; stop only if needed? Better: keep clean and stop if not active
+  if (tab !== 'learn' && tab !== 'sims') {
+    cleanupActiveSims();
   }
   currentTab = tab;
   updateNavActive(tab);
@@ -44,8 +46,12 @@ function navigate(tab, params = {}) {
   if (!root || !appCtx) return;
 
   if (tab === 'learn') {
+    cleanupActiveSims();
     setLearnParams(params, appCtx.lessonsData.lessons);
     renderLearn(root, appCtx);
+  } else if (tab === 'sims') {
+    setSimHubParams(params);
+    renderSimHub(root, appCtx);
   } else if (tab === 'practice') {
     setPracticeParams(params, appCtx.allQuestions);
     renderPractice(root, appCtx);
