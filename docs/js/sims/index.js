@@ -1,11 +1,11 @@
-import { mountProcessStatesSim, mountCpuGanttSim, mountMlfqSmpSim } from './ch0-ch4.js';
+import { mountProcessStatesSim, mountCpuGanttSim, mountMlfqSmpSim } from './ch0-ch4.js?v=7';
 import {
   mountRaceConditionSim,
   mountPetersonSim,
   mountSemaphoreQueueSim,
   mountMonitorQueuesSim,
   mountClassicSyncSim
-} from './ch5.js';
+} from './ch5.js?v=7';
 import {
   mountRagWaitForSim,
   mountBankerSim,
@@ -13,9 +13,9 @@ import {
   mountPagingTlbSim,
   mountPfsrSim,
   mountPageReplaceSim
-} from './ch6-ch8.js';
+} from './ch6-ch8.js?v=7';
 
-export { cleanupActiveSims } from './engine.js';
+export { cleanupActiveSims } from './engine.js?v=7';
 
 export const SIM_REGISTRY = [
   { id: 'process-states', chapter: 'ch0', title: '5 trạng thái tiến trình & Context Switch', slideRef: 'W03 sl.12–14, 27', lessonIds: ['ch0-2'], mount: mountProcessStatesSim },

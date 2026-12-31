@@ -1,5 +1,5 @@
-import { escapeHtml } from './math.js';
-import { SIM_REGISTRY, cleanupActiveSims } from './sims/index.js';
+import { escapeHtml } from './math.js?v=7';
+import { SIM_REGISTRY, cleanupActiveSims } from './sims/index.js?v=7';
 
 let hubState = {
   chapter: 'all',

@@ -1,6 +1,6 @@
-import { Store } from './store.js';
-import { Sync } from './sync.js';
-import { escapeHtml } from './math.js';
+import { Store } from './store.js?v=7';
+import { Sync } from './sync.js?v=7';
+import { escapeHtml } from './math.js?v=7';
 
 export function renderDashboard(container, ctx) {
   const { lessonsData, allQuestions, navigate, showToast } = ctx;

@@ -1,4 +1,4 @@
-import { mountStepperSim } from './engine.js';
+import { mountStepperSim } from './engine.js?v=7';
 
 // ======================== 1. PROCESS STATES & CONTEXT SWITCH (W03 sl.12-14, 27) ========================
 export function mountProcessStatesSim(mountEl) {

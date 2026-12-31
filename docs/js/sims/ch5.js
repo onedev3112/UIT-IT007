@@ -1,4 +1,4 @@
-import { mountStepperSim } from './engine.js';
+import { mountStepperSim } from './engine.js?v=7';
 
 // ======================== 4. RACE CONDITION INTERLEAVING (W06-1 tr.7-13) ========================
 export function mountRaceConditionSim(mountEl) {

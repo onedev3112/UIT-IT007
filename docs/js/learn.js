@@ -1,7 +1,7 @@
-import { Store } from './store.js';
-import { escapeHtml, renderInline } from './math.js';
-import { mountSlideViewer } from './pdfviewer.js';
-import { getSimsForLesson, cleanupActiveSims } from './sims/index.js';
+import { Store } from './store.js?v=7';
+import { escapeHtml, renderInline } from './math.js?v=7';
+import { mountSlideViewer } from './pdfviewer.js?v=7';
+import { getSimsForLesson, cleanupActiveSims } from './sims/index.js?v=7';
 
 let learnState = {
   chapter: 'ch5',

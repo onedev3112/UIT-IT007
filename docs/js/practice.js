@@ -1,5 +1,5 @@
-import { Store } from './store.js';
-import { escapeHtml, renderInline, renderRichText, matchAccepted } from './math.js';
+import { Store } from './store.js?v=7';
+import { escapeHtml, renderInline, renderRichText, matchAccepted } from './math.js?v=7';
 
 const TYPE_LABELS = {
   mcq: 'Trắc nghiệm',

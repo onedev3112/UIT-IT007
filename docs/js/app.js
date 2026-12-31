@@ -1,10 +1,10 @@
-import { Store } from './store.js';
-import { Sync } from './sync.js';
-import { renderDashboard } from './dashboard.js';
-import { renderLearn, setLearnParams } from './learn.js';
-import { renderSimHub, setSimHubParams } from './simhub.js';
-import { renderPractice, setPracticeParams, stopMockTimer } from './practice.js';
-import { cleanupActiveSims } from './sims/index.js';
+import { Store } from './store.js?v=7';
+import { Sync } from './sync.js?v=7';
+import { renderDashboard } from './dashboard.js?v=7';
+import { renderLearn, setLearnParams } from './learn.js?v=7';
+import { renderSimHub, setSimHubParams } from './simhub.js?v=7';
+import { renderPractice, setPracticeParams, stopMockTimer } from './practice.js?v=7';
+import { cleanupActiveSims } from './sims/index.js?v=7';
 
 let currentTab = 'dashboard';
 let appCtx = null;
@@ -143,7 +143,10 @@ async function boot() {
   }
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    navigator.serviceWorker
+      .register('./sw.js', { updateViaCache: 'none' })
+      .then((reg) => reg.update().catch(() => {}))
+      .catch(() => {});
   }
 }
 

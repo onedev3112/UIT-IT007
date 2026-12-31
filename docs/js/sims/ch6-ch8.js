@@ -1,4 +1,4 @@
-import { mountStepperSim, registerSimCleanup, cleanupActiveSims } from './engine.js';
+import { mountStepperSim, registerSimCleanup, cleanupActiveSims } from './engine.js?v=7';
 
 // ======================== 9. RAG -> WAIT-FOR GRAPH & CLAIM EDGE (W08 tr.19-23, 39, 52-53) ========================
 export function mountRagWaitForSim(mountEl) {

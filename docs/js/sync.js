@@ -1,7 +1,7 @@
 // GitHub Gist Auto-Sync for IT007 Study App
 // Token and Gist ID are stored ONLY in this browser's localStorage (never exported or committed).
 
-import { Store } from './store.js';
+import { Store } from './store.js?v=7';
 
 const SYNC_CONFIG_KEY = 'it007_gist_sync_config_v1';
 const GIST_FILENAME = 'it007-progress.json';
